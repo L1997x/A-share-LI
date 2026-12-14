@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 import json
+import time
+from functools import lru_cache
+if __package__:
+    from . import market_clock as clock, strategy_lab
+else:
+    import market_clock as clock, strategy_lab
 import math
 import os
 import re
@@ -25,6 +31,8 @@ os.environ.setdefault("no_proxy", "*")
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+LAB_PATH = DATA_DIR / "strategy_lab.json"
+SECTOR_PATH = DATA_DIR / "industry_map.json"
 LATEST_PATH = DATA_DIR / "latest.json"
 REVIEW_PATH = DATA_DIR / "review.json"
 UNIVERSE_PATH = DATA_DIR / "universe_scan.json"
@@ -280,26 +288,14 @@ def normalize_code(value: Any) -> str:
 
 
 def is_mainboard_code(code: str) -> bool:
-    return code.startswith(MAINBOARD_PREFIXES)
+    return clock.mainboard(code)
 
 
 def latest_a_share_trade_date() -> str:
-    today = datetime.now(CN_TZ).date()
-    try:
-        import akshare as ak
-
-        calendar = ak.tool_trade_date_hist_sina()
-        trade_dates = pd.to_datetime(calendar["trade_date"], errors="coerce").dt.date.dropna().tolist()
-        past_dates = [trade_date for trade_date in trade_dates if trade_date <= today]
-        if past_dates:
-            return max(past_dates).isoformat()
-    except Exception:
-        pass
-
-    if today.weekday() < 5:
-        return today.isoformat()
-    days_back = today.weekday() - 4
-    return (today - timedelta(days=days_back)).isoformat()
+    today = datetime.now(CN_TZ)
+    if today.date().isoformat() >= clock.DAYS[-1]:
+        clock.refresh_calendar()
+    return clock.expected_date(today)
 
 
 def percentile_rank(series: pd.Series) -> pd.Series:
@@ -1352,11 +1348,30 @@ def build_theme_strength(candidate_library: list[Candidate], universe_by_code: d
     }
 
 
+def industry_map(day):
+    cached = json.loads(SECTOR_PATH.read_text(encoding="utf-8")) if SECTOR_PATH.exists() else {}
+    if cached.get("day") == day:
+        return cached["mapping"], day
+    try:
+        import akshare as ak
+        frame = ak.stock_industry_clf_hist_sw()
+        frame = frame[frame.start_date.astype(str) <= day].sort_values("start_date")
+        mapping = {str(r.symbol).zfill(6): str(r.industry_code)[:2] for r in frame.itertuples()
+                   if is_mainboard_code(str(r.symbol).zfill(6))}
+        if len(mapping) > 2000:
+            SECTOR_PATH.write_text(json.dumps({"day":day, "mapping":mapping}), encoding="utf-8")
+            return mapping, day
+    except Exception as exc:
+        print("Industry mapping unavailable:", compact_error(exc))
+    return cached.get("mapping", {}), cached.get("day")
+
+
 def build_universe_scan(candidate_library: list[Candidate]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
     import akshare as ak
 
     fund_flow_by_code, fund_flow_payload = fetch_market_fund_flow()
-    df = ak.stock_zh_a_spot()
+    spot = getattr(ak, "stock_zh_a_spot_sina", None) or ak.stock_zh_a_spot
+    df = spot()
     if df.empty:
         raise RuntimeError("stock_zh_a_spot returned empty data")
     market_date = latest_a_share_trade_date()
@@ -1451,6 +1466,8 @@ def build_universe_scan(candidate_library: list[Candidate]) -> tuple[dict[str, d
             **fund_meta_from_record(row._asdict()),
         }
 
+    mapping, mapping_day = industry_map(market_date)
+    industry_strength = strategy_lab.industry_scan(mainboard, mapping)
     library_codes = {candidate.code for candidate in candidate_library}
     theme_strength = build_theme_strength(candidate_library, universe_by_code, int(len(mainboard)))
     matched = [record for code, record in universe_by_code.items() if code in library_codes]
@@ -1475,8 +1492,9 @@ def build_universe_scan(candidate_library: list[Candidate]) -> tuple[dict[str, d
         "generated_at": datetime.now(CN_TZ).isoformat(timespec="seconds"),
         "market_date": market_date,
         "quote_snapshot_at": quote_snapshot_at,
-        "source": "akshare.stock_zh_a_spot / Sina intraday snapshot",
+        "source": "AKShare / Sina intraday snapshot",
         "scope": "全A股主板",
+        "industry_strength": industry_strength, "industry_date": mapping_day,
         "raw_count": int(len(normalized)),
         "mainboard_count": int(len(mainboard)),
         "strategic_library_count": len(library_codes),
@@ -1492,6 +1510,20 @@ def build_universe_scan(candidate_library: list[Candidate]) -> tuple[dict[str, d
         "matched_library": sorted(matched, key=lambda item: item["layer_one_rank"])[:UNIVERSE_EXPORT_LIMIT],
     }
     return universe_by_code, payload
+
+
+def fetch_benchmarks(expected):
+    try:
+        res = requests.get("https://hq.sinajs.cn/list=sh000300,sh000905",
+                           headers={"Referer":"https://finance.sina.com.cn/"}, timeout=8)
+        prices = {}
+        for line in res.content.decode("gb18030").splitlines():
+            parts = line.split('"')[1].split(",")
+            if len(parts) > 31 and parts[30] == expected:
+                prices[parts[0]] = float(parts[3])
+        return prices
+    except (requests.RequestException, ValueError, IndexError):
+        return {}
 
 
 def fetch_sina_live_quotes(codes: list[str]) -> tuple[dict[str, dict[str, Any]], list[str]]:
@@ -1511,7 +1543,7 @@ def fetch_sina_live_quotes(codes: list[str]) -> tuple[dict[str, dict[str, Any]],
         try:
             response = requests.get(url, headers=headers, timeout=15)
             response.raise_for_status()
-            response.encoding = response.apparent_encoding or "gb18030"
+            response.encoding = "gb18030"
         except Exception as exc:
             warnings.append(f"Sina逐股实时行情获取失败：{compact_error(exc)}")
             continue
@@ -1530,11 +1562,30 @@ def fetch_sina_live_quotes(codes: list[str]) -> tuple[dict[str, dict[str, Any]],
                 "live_quote_date": quote_date,
                 "live_quote_snapshot_at": quote_snapshot_at,
                 "live_quote_time": quote_time,
+                "bid": safe_float(parts[6]), "ask": safe_float(parts[7]),
+                "volume": safe_float(parts[8]), "quote_status": parts[32] if len(parts) > 32 else "",
+                "low": safe_float(parts[5]), "high": safe_float(parts[4]),
             }
+    # Secondary marks never provide an executable order book.
+    missing = [ak_symbol(c) for c in codes if c not in quotes]
+    for start in range(0, len(missing), 60):
+        try:
+            res = requests.get("https://qt.gtimg.cn/q=" + ",".join(missing[start:start+60]), timeout=6)
+            res.raise_for_status()
+            for line in res.content.decode("gb18030", errors="replace").splitlines():
+                fields = line.split("~")
+                if len(fields) < 35 or (safe_float(fields[3]) or 0) <= 0:
+                    continue
+                dt = datetime.strptime(fields[30], "%Y%m%d%H%M%S")
+                quotes[fields[2]] = {"live_close": float(fields[3]), "live_quote_date": dt.date().isoformat(),
+                    "live_quote_time": dt.strftime("%H:%M:%S"), "live_quote_snapshot_at": quote_snapshot_at,
+                    "low": safe_float(fields[34]), "high": safe_float(fields[33]), "quote_status": "mark_only"}
+        except (requests.RequestException, ValueError) as exc:
+            warnings.append("备用估值缺失 " + compact_error(exc))
     return quotes, warnings
 
 
-def select_candidates_from_universe(candidate_library: list[Candidate]) -> tuple[list[Candidate], dict[str, dict[str, Any]], dict[str, Any], list[str]]:
+def select_candidates_from_universe(candidate_library: list[Candidate], held_codes=()) -> tuple[list[Candidate], dict[str, dict[str, Any]], dict[str, Any], list[str]]:
     warnings: list[str] = []
     try:
         universe_by_code, universe_payload = build_universe_scan(candidate_library)
@@ -1624,6 +1675,8 @@ def select_candidates_from_universe(candidate_library: list[Candidate]) -> tuple
             )
         )
     analysis_library = [*candidate_library, *dynamic_candidates]
+    extra = set(held_codes) - {c.code for c in analysis_library}
+    analysis_library.extend(Candidate(c, c, "动态强势候选", "持仓复核", 4.4, [], []) for c in extra)
 
     scored: list[tuple[float, Candidate]] = []
     meta_by_code: dict[str, dict[str, Any]] = {}
@@ -1654,7 +1707,8 @@ def select_candidates_from_universe(candidate_library: list[Candidate]) -> tuple
             "theme_strength_bonus": round_or_none(theme_bonus, 3),
             **fund_meta_from_record(scan),
         }
-        scored.append((combined_score, candidate))
+        if candidate.code not in extra:
+            scored.append((combined_score, candidate))
 
     if len(scored) < min(FINAL_POOL_SIZE, 6):
         warnings.append("全主板扫描匹配到的战略候选不足，已用主题库兜底补齐。")
@@ -1739,6 +1793,7 @@ def snapshot_sort_key(snapshot: dict[str, Any]) -> tuple[Any, str]:
     return fallback_dt, str(snapshot.get("snapshot_id") or "")
 
 
+@lru_cache(maxsize=1)
 def load_history_snapshots() -> list[dict[str, Any]]:
     if not HISTORY_DIR.exists():
         return []
@@ -1755,7 +1810,7 @@ def load_history_snapshots() -> list[dict[str, Any]]:
             continue
 
         stocks = data.get("stocks")
-        if not isinstance(stocks, list):
+        if not isinstance(stocks, list) or (data.get("source_status") or {}).get("fallback"):
             continue
 
         as_of_date = data.get("as_of_date") or path.stem[:10]
@@ -1769,6 +1824,10 @@ def load_history_snapshots() -> list[dict[str, Any]]:
             "as_of_date": as_of_date,
             "generated_at": generated_at,
             "snapshot_id": snapshot_id,
+            "outcomes": {r["code"]: {"code": r["code"], "close": r["latest_price"],
+                          "low": r.get("session_low"), "high": r.get("session_high")}
+                         for r in (data.get("review") or {}).get("records", [])
+                         if r.get("latest_date") == as_of_date and r.get("latest_price") and r.get("code")},
             "update_phase": data.get("update_phase"),
             "update_phase_label": data.get("update_phase_label"),
             "universe_scan": data.get("universe_scan") or {},
@@ -1790,15 +1849,15 @@ TRACKING_SOURCE_ORDER = {
 }
 
 
-def tracking_sort_key(item: dict[str, Any]) -> tuple[Any, int]:
+def tracking_sort_key(item: dict[str, Any]) -> tuple[str, int, Any]:
     dt = parse_datetime_value(item.get("generated_at"))
     if dt is None:
         parsed_date = parse_date_value(item.get("date"))
         dt = datetime.combine(parsed_date or datetime.min.date(), datetime.min.time(), tzinfo=CN_TZ)
-    return (
-        dt,
-        TRACKING_SOURCE_ORDER.get(str(item.get("source") or ""), 50),
-    )
+    source = item.get("source")
+    # Current marks supersede older intraday captures, even without an explicit time.
+    priority = 2 if source in {"latest_quote", "current_pool"} else 0 if source == "review_first" else 1
+    return (str(item.get("date") or ""), priority, dt)
 
 
 def attach_tracking(rows: list[dict[str, Any]], as_of_date: str) -> None:
@@ -2197,68 +2256,23 @@ def entry_reference_meta(stock: dict[str, Any], future_lows: list[float]) -> dic
     }
 
 
-def future_closes_for_code(snapshots: list[dict[str, Any]], start_index: int, horizon: int, code: str) -> list[float]:
-    closes: list[float] = []
-    end_index = min(len(snapshots) - 1, start_index + horizon)
-    for index in range(start_index + 1, end_index + 1):
-        for stock in snapshots[index].get("stocks", []):
-            if stock.get("code") != code:
-                continue
-            close = safe_float(stock.get("close"))
-            if close is not None:
-                closes.append(close)
-            break
-    return closes
+def future_snapshot_index_for_horizon(snapshots, start_index, horizon):
+    target = clock.shift(snapshots[start_index]["as_of_date"], horizon)
+    return next((i for i in range(start_index + 1, len(snapshots))
+                 if snapshots[i]["as_of_date"] == target), None)
 
 
-def future_snapshot_index_for_horizon(snapshots: list[dict[str, Any]], start_index: int, horizon: int) -> int | None:
-    start_date = parse_date_value(snapshots[start_index].get("as_of_date"))
-    future_dates: list[Any] = []
-    date_to_latest_index: dict[Any, int] = {}
-    for index in range(start_index + 1, len(snapshots)):
-        snapshot_date = parse_date_value(snapshots[index].get("as_of_date"))
-        if snapshot_date is None:
-            continue
-        if start_date is not None and snapshot_date <= start_date:
-            continue
-        if snapshot_date not in date_to_latest_index:
-            future_dates.append(snapshot_date)
-        date_to_latest_index[snapshot_date] = index
-
-    if len(future_dates) < horizon:
-        return None
-    return date_to_latest_index.get(future_dates[horizon - 1])
-
-
-def future_lows_for_code(
-    snapshots: list[dict[str, Any]],
-    start_index: int,
-    horizon: int,
-    code: str,
-    daily_cache: dict[str, pd.DataFrame],
-) -> list[float]:
-    start_date = parse_date_value(snapshots[start_index].get("as_of_date"))
-    end_index = min(len(snapshots) - 1, start_index + horizon)
-    end_date = parse_date_value(snapshots[end_index].get("as_of_date"))
-    lows: list[float] = []
-
-    if start_date and end_date:
-        try:
-            if code not in daily_cache:
-                daily_cache[code] = load_daily(code)
-            df = daily_cache[code]
-            dates = pd.to_datetime(df["date"]).dt.date
-            window = df[(dates > start_date) & (dates <= end_date)]
-            lows = [
-                value
-                for value in (safe_float(item) for item in window.get("low", []))
-                if value is not None
-            ]
-        except Exception:
-            lows = []
-
-    if not lows:
-        lows = future_closes_for_code(snapshots, start_index, horizon, code)
+def future_lows_for_code(snapshots, start_index, horizon, code, daily_cache):
+    # A missing low cannot be treated as an untouched limit order.
+    lows = []
+    for day in range(1, horizon + 1):
+        i = future_snapshot_index_for_horizon(snapshots, start_index, day)
+        if i is None:
+            return []
+        low = safe_float(snapshots[i].get("outcomes", {}).get(code, {}).get("low"))
+        if low is None or low <= 0:
+            return []
+        lows.append(low)
     return lows
 
 
@@ -2340,26 +2354,19 @@ def build_feedback_snapshots(
                     "as_of_date": snapshot_date,
                     "generated_at": snapshot.get("generated_at"),
                     "snapshot_id": snapshot.get("snapshot_id"),
+                    "outcomes": snapshot.get("outcomes", {}),
                     "stocks": rows,
                 }
             )
-    current_context = feedback_context_meta(market_environment, datetime.now(CN_TZ))
-    current_cleaned = feedback_snapshot_rows(current_rows, current_context)
-    if current_cleaned:
-        current_id = datetime.now(CN_TZ).isoformat(timespec="seconds")
-        snapshots_for_feedback.append(
-            {
-                "as_of_date": as_of_date,
-                "generated_at": current_id,
-                "snapshot_id": current_id,
-                "stocks": current_cleaned,
-            }
-        )
-    deduped: dict[str, dict[str, Any]] = {}
-    for snapshot in snapshots_for_feedback:
-        key = f"{snapshot.get('as_of_date')}|{snapshot.get('generated_at') or snapshot.get('snapshot_id') or ''}"
-        deduped[key] = snapshot
-    return sorted(deduped.values(), key=snapshot_sort_key)
+    # One completed close per trading day. Never use a partial current day as a label.
+    daily = {}
+    for snap in sorted(snapshots_for_feedback, key=snapshot_sort_key):
+        dt = parse_datetime_value(snap.get("generated_at"))
+        day = snap["as_of_date"]
+        if (dt and dt.date().isoformat() == day and dt.hour >= 15
+                and day in clock.DAYS and day < as_of_date):
+            daily[day] = snap
+    return list(daily.values())
 
 
 def finalize_feedback_factor(raw: dict[str, Any]) -> dict[str, Any]:
@@ -2500,6 +2507,8 @@ def build_model_feedback(
     aggregates: dict[str, dict[str, Any]] = {}
     entry_aggregates: dict[str, dict[str, Any]] = {}
     observations = 0
+    missing_outcomes = 0
+    exited_outcomes = 0
     entry_observations = 0
     entry_touched_observations = 0
     entry_untouched_observations = 0
@@ -2517,12 +2526,15 @@ def build_model_feedback(
             future_index = future_snapshot_index_for_horizon(snapshots, index, horizon)
             if future_index is None:
                 continue
-            future_stocks = snapshots[future_index].get("stocks", [])
+            future = snapshots[future_index]
+            retained = {r["code"] for r in future["stocks"]}
+            future_stocks = list(future.get("outcomes", {}).values())
             future_by_code = {stock.get("code"): stock for stock in future_stocks if stock.get("code")}
+            missing_outcomes += sum(r["code"] not in future_by_code for r in start_stocks)
             if not future_by_code:
                 continue
             benchmark = snapshot_benchmark_return(start_stocks, future_stocks)
-            recency_weight = 0.88 ** max(0, len(snapshots) - future_index - 1)
+            recency_weight = 0.97 ** clock.elapsed(future["as_of_date"], as_of_date)
             horizon_weight = 1 / math.sqrt(horizon)
             weight = recency_weight * horizon_weight
             for stock in start_stocks:
@@ -2535,6 +2547,7 @@ def build_model_feedback(
                     continue
                 excess_return = return_pct - benchmark
                 observations += 1
+                exited_outcomes += int(code not in retained)
                 market_key = clean_feedback_value(stock.get("feedback_market_regime") or stock.get("market_regime") or "unknown")
                 phase_key = clean_feedback_value(stock.get("update_phase_label") or stock.get("update_phase") or "unknown")
                 market_regime_counts[market_key] = market_regime_counts.get(market_key, 0) + 1
@@ -2661,6 +2674,8 @@ def build_model_feedback(
         "horizons": list(FEEDBACK_HORIZONS),
         "snapshot_count": len(snapshots),
         "observation_count": observations,
+        "excluded_missing": missing_outcomes, "exited_observations": exited_outcomes,
+        "mode": "shadow",
         "confidence": confidence,
         "score_cap": FEEDBACK_SCORE_CAP,
         "min_strong_samples": FEEDBACK_MIN_STRONG_SAMPLES,
@@ -3754,7 +3769,7 @@ def build_review_center(
                     "board": board_for(code),
                     "source": "latest_quote",
                 }
-            else:
+            elif not review_quotes_by_code:
                 try:
                     df = load_daily(code)
                     latest_quote = {
@@ -3916,6 +3931,8 @@ def build_review_center(
                 "last_seen_in_pool_date": last_seen.get("date"),
                 "last_seen_rank": last_seen.get("rank"),
                 "latest_date": latest.get("date"),
+                "session_low": review_quotes_by_code.get(code, {}).get("low"),
+                "session_high": review_quotes_by_code.get(code, {}).get("high"),
                 "latest_price": round_or_none(latest_close),
                 "latest_source": latest.get("source"),
                 "tracking_days": tracking_days,
@@ -4079,7 +4096,8 @@ def calculate_trend_metrics(close: pd.Series, latest_close: float) -> dict[str, 
 def load_daily(code: str) -> pd.DataFrame:
     import akshare as ak
 
-    df = ak.stock_zh_a_daily(symbol=ak_symbol(code), adjust="qfq")
+    hist = getattr(ak, "stock_zh_a_hist_sina", None) or ak.stock_zh_a_daily
+    df = hist(symbol=ak_symbol(code), adjust="qfq")
     if df.empty:
         raise RuntimeError(f"{code} daily data is empty")
 
@@ -4278,6 +4296,13 @@ def analyze_candidate(candidate: Candidate, live_quote: dict[str, Any] | None = 
         "live_quote_date": live_quote_date,
         "live_quote_snapshot_at": live_quote.get("live_quote_snapshot_at"),
         "live_quote_price": round_or_none(live_close),
+        **{k: live_quote.get(k) for k in ("live_quote_time", "ask", "bid", "volume", "quote_status")},
+        "rs_returns": {str(n): round((latest_close / float(close.iloc[-n-1]) - 1)*100, 3)
+                       for n in (5, 20, 60, 120) if len(close) > n and close.iloc[-n-1] > 0},
+        "prior_high": round_or_none(previous_high20),
+        "prior_close": round_or_none(close.iloc[-2] if daily_as_of_date == as_of_date else close.iloc[-1]),
+        "recent_low": round_or_none(low.tail(4).min()),
+        "volume_ratio": round_or_none(float(df.volume.iloc[-1]) / max(float(df.volume.iloc[-21:-1].mean()), 1)) if "volume" in df else None,
         "ma20": round_or_none(ma20),
         "ma60": round_or_none(ma60),
         "atr14": round_or_none(atr14),
@@ -4323,31 +4348,65 @@ def fallback_latest(error: Exception) -> dict[str, Any]:
     if not LATEST_PATH.exists():
         raise error
     data = json.loads(LATEST_PATH.read_text(encoding="utf-8"))
-    data["generated_at"] = datetime.now(CN_TZ).isoformat(timespec="seconds")
+    data["last_attempt_at"] = datetime.now(CN_TZ).isoformat(timespec="seconds")
     data["source_status"] = {
         "quotes": "fallback seeded/latest json",
         "fallback": True,
-        "note": f"自动刷新失败，沿用上一版数据。错误：{error}",
+        "note": f"自动刷新失败，沿用上一版数据。错误：{compact_error(error, 350)}",
     }
     return data
 
 
-def build_payload() -> dict[str, Any]:
+def update_quotes(rows, quotes):
+    for row in rows:
+        quote = quotes.get(row["code"], {})
+        row.update({k: quote.get(k) for k in ("live_quote_date", "live_quote_time", "ask", "bid",
+                                            "volume", "quote_status", "live_quote_snapshot_at")})
+        row["live_quote_price"] = quote.get("live_close")
+
+
+def build_payload(positions=None) -> dict[str, Any]:
+    load_history_snapshots.cache_clear()
+    positions = positions or {}
+    expected = latest_a_share_trade_date()
     rows = []
     errors = []
     candidate_library = all_candidates()
-    selected_candidates, candidate_meta, universe_payload, universe_warnings = select_candidates_from_universe(candidate_library)
+    selected_candidates, candidate_meta, universe_payload, universe_warnings = select_candidates_from_universe(candidate_library, positions)
     errors.extend(universe_warnings)
-
+    if universe_payload.get("mainboard_count", 0) < 300:
+        raise ValueError("全主板扫描不完整，暂停决策 " + " ".join(errors[:2]))
+    original = {c.code for c in selected_candidates}
+    mapping = json.loads(SECTOR_PATH.read_text(encoding="utf-8"))["mapping"] if SECTOR_PATH.exists() else {}
+    benchmark_prices = fetch_benchmarks(expected)
+    library = {c.code: c for c in candidate_library}
+    for code, pos in positions.items():
+        if code not in original and is_mainboard_code(code):
+            selected_candidates.append(library.get(code) or Candidate(
+                code, pos.get("name", code), pos.get("themeGroup") or "动态强势候选", "持仓持续评分", 4.4, [], []))
+    # Batch marks cover the entire review pool, including names no longer shortlisted.
+    tracked = {r["code"] for r in load_existing_review_records()}
+    tracked.update(positions)
+    tracked.update(original)
+    quotes, errors_q = fetch_sina_live_quotes(sorted(tracked))
+    errors.extend(errors_q)
+    quotes = {c:q for c,q in quotes.items() if q["live_quote_date"] == expected}
+    if len(original.intersection(quotes)) < min(FINAL_POOL_SIZE, len(original)):
+        raise ValueError(f"缺少 {expected} 的有效逐股报价，停止刷新")
     for candidate in selected_candidates:
         try:
-            meta = candidate_meta.get(candidate.code, {})
+            if candidate.code not in quotes:
+                continue
+            meta = {**candidate_meta.get(candidate.code, {}), **quotes[candidate.code]}
             row = analyze_candidate(candidate, meta)
+            if row["daily_as_of_date"] not in (expected, clock.shift(expected, -1)):
+                raise ValueError("日线过期")
             layer_one_bonus = safe_float(meta.get("layer_one_bonus")) or 0.0
             fund_flow_bonus = safe_float(meta.get("fund_flow_bonus")) or 0.0
             chip_bonus = safe_float(row.get("chip_bonus")) or 0.0
             row["score"] = round(row["score"] + layer_one_bonus + fund_flow_bonus + chip_bonus, 1)
             row["base_model_score"] = row["score"]
+            row["industry"] = mapping.get(candidate.code)
             row["candidate_source"] = meta.get("candidate_source") or "主题库"
             row["layer_one_score"] = meta.get("layer_one_score")
             row["layer_one_rank"] = meta.get("layer_one_rank")
@@ -4364,8 +4423,8 @@ def build_payload() -> dict[str, Any]:
         except Exception as exc:  # network/free data sources are not always stable
             errors.append(f"{candidate.code} {candidate.name}: {exc}")
 
-    if not rows:
-        raise RuntimeError("; ".join(errors) or "no rows generated")
+    if len([r for r in rows if r["code"] in original]) < FINAL_POOL_SIZE:
+        raise RuntimeError("可分析股票不足10只 " + "; ".join(errors[:4]))
 
     as_of_date = max(row["as_of_date"] for row in rows)
     generated_at = datetime.now(CN_TZ).isoformat(timespec="seconds")
@@ -4393,18 +4452,19 @@ def build_payload() -> dict[str, Any]:
     universe_payload["update_phase_label"] = current_feedback_context["update_phase_label"]
     feedback_payload = build_model_feedback(rows, as_of_date, market_environment)
     for row in rows:
-        feedback_meta = feedback_effect_for_row(row, feedback_payload)
-        entry_safety_meta = entry_safety_effect_for_row(row, feedback_payload)
-        row.update(feedback_meta)
-        row.update(entry_safety_meta)
-        apply_feedback_price_adjustment(row, feedback_meta, entry_safety_meta)
-        feedback_bonus = safe_float(feedback_meta.get("feedback_bonus")) or 0.0
-        trend_bonus = safe_float(row.get("trend_score_bonus")) or 0.0
-        row["score"] = round(row["score"] + feedback_bonus + trend_bonus, 1)
+        meta = feedback_effect_for_row(row, feedback_payload)
+        row["shadow_bonus"] = safe_float(meta.get("feedback_bonus")) or 0.0
+        row["feedback_bonus"] = 0.0
+        row["feedback_label"] = "仅研究，不调整主策略"
+        row["score"] = round(row["score"] + (safe_float(row.get("trend_score_bonus")) or 0), 1)
         apply_trend_context(row)
         apply_market_theme_context(row, market_environment)
-        apply_feedback_decision_calibration(row)
 
+    holdings = {r["code"]: dict(r) for r in rows if r["code"] in positions}
+    for code, pos in positions.items():
+        holdings.setdefault(code, {"code": code, "name": pos.get("name"), "score": None})
+    rows = [r for r in rows if r["code"] in original]
+    research_rows = [dict(r) for r in rows]
     concentration_payload = apply_portfolio_concentration_control(rows)
     rows.sort(
         key=lambda row: (
@@ -4416,17 +4476,22 @@ def build_payload() -> dict[str, Any]:
     )
     rows = rows[:FINAL_POOL_SIZE]
     feedback_payload["application"] = feedback_application_summary(rows)
+    feedback_payload["application"]["note"] = "仅在 F 账户测试反馈排序，主账户不自动调参。"
     for index, row in enumerate(rows, start=1):
         row["rank"] = index
 
     attach_tracking(rows, as_of_date)
     tracking_summary = build_tracking_summary(rows)
-    review_quotes_by_code = {
-        code: meta
-        for code, meta in candidate_meta.items()
-        if safe_float(meta.get("live_close")) is not None and meta.get("live_quote_date")
-    }
-    review_payload = build_review_center(rows, as_of_date, review_quotes_by_code)
+    review_payload = build_review_center(rows, as_of_date, quotes)
+    signal_at = datetime.now(CN_TZ)
+    if clock.session(signal_at) and expected == signal_at.date().isoformat():
+        time.sleep(4)
+        quotes, quote_errors = fetch_sina_live_quotes(sorted(original | set(positions)))
+        errors.extend(quote_errors)
+    update_quotes(rows + research_rows + list(holdings.values()), quotes)
+    generated_at = datetime.now(CN_TZ).isoformat(timespec="seconds")
+    if expected != clock.expected_date(clock.local_time(generated_at)):
+        raise ValueError("行情采集跨越交易日边界，请重新刷新")
     counts = {
         "total": len(rows),
         "watch": sum(1 for row in rows if row["status_key"] == "watch"),
@@ -4478,12 +4543,17 @@ def build_payload() -> dict[str, Any]:
         "schema_version": "1.0",
         "generated_at": generated_at,
         "as_of_date": as_of_date,
+        "signal_at": signal_at.isoformat(timespec="seconds"),
+        "holdings": holdings,
+        "disable_atr_trial": True,
+        "research_rows": research_rows,
+        "benchmark_prices": benchmark_prices,
         "refresh_trigger": os.getenv("GITHUB_TRIGGER_SOURCE") or os.getenv("GITHUB_EVENT_NAME") or "local",
         "update_phase": current_feedback_context["update_phase"],
         "update_phase_label": current_feedback_context["update_phase_label"],
         "market": "A股主板",
         "source_status": {
-            "quotes": "akshare.stock_zh_a_spot intraday snapshot + stock_zh_a_daily qfq / Sina + Eastmoney/Tonghuashun fund flow + Sina turnover chip estimate + Sina global indices/futures/FX",
+            "quotes": "AKShare 新浪主板快照与前复权日线 / Sina + Eastmoney/Tonghuashun fund flow + Sina turnover chip estimate + Sina global indices/futures/FX",
             "fallback": False,
             "degraded": bool((universe_payload.get("fund_flow") or {}).get("degraded") or errors),
             "note": "免费数据源可能延迟或限流；关键决策请复核实时行情。",
@@ -4540,7 +4610,7 @@ def prune_history_snapshots() -> None:
         return
     files = sorted(
         HISTORY_SNAPSHOT_DIR.glob("*.json"),
-        key=lambda path: path.stat().st_mtime,
+        key=lambda path: path.name,
         reverse=True,
     )
     for path in files[HISTORY_SNAPSHOT_RETENTION:]:
@@ -4556,6 +4626,8 @@ def write_payload(payload: dict[str, Any]) -> None:
     HISTORY_SNAPSHOT_DIR.mkdir(exist_ok=True)
     text = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)
     LATEST_PATH.write_text(text + "\n", encoding="utf-8")
+    if (payload.get("source_status") or {}).get("fallback"):
+        return
     review_payload = payload.get("review")
     if isinstance(review_payload, dict):
         REVIEW_PATH.write_text(json.dumps(review_payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -4569,30 +4641,43 @@ def write_payload(payload: dict[str, Any]) -> None:
     if isinstance(cloud_simulation, dict):
         CLOUD_SIMULATION_PATH.write_text(json.dumps(cloud_simulation, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     history_path = HISTORY_DIR / f"{payload['as_of_date']}.json"
-    history_path.write_text(text + "\n", encoding="utf-8")
+    # Never overwrite the prior close with a next-day pre-open plan.
+    if payload["generated_at"][:10] == payload["as_of_date"] or not history_path.exists():
+        history_path.write_text(text + "\n", encoding="utf-8")
     snapshot_path = HISTORY_SNAPSHOT_DIR / history_snapshot_filename(payload)
     snapshot_path.write_text(text + "\n", encoding="utf-8")
-    prune_history_snapshots()
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        prune_history_snapshots()
 
 
 def main() -> None:
     cloud_simulation = load_cloud_simulation_state()
+    lab = json.loads(LAB_PATH.read_text(encoding="utf-8")) if LAB_PATH.exists() else {}
+    positions = dict(cloud_simulation["positions"])
+    for account in lab.get("accounts", {}).values():
+        positions.update(account["state"]["positions"])
     try:
-        payload = build_payload()
+        payload = build_payload(positions)
     except Exception as exc:
         payload = fallback_latest(exc)
-    if not (payload.get("source_status") or {}).get("fallback"):
-        cloud_simulation = run_cloud_simulation(payload, cloud_simulation)
+    if payload["source_status"].get("fallback"):
+        write_payload(payload)
+        print("WARNING:", payload["source_status"]["note"])
+        return
+    lab = strategy_lab.advance(payload, lab)
+    cloud_simulation = run_cloud_simulation(payload, cloud_simulation)
     exit_feedback = cloud_simulation.get("exitFeedback") or {}
     if isinstance(payload.get("model_feedback"), dict):
         payload["model_feedback"]["exit_effectiveness"] = exit_feedback
     if isinstance(payload.get("model"), dict):
         payload["model"]["exit_feedback_factor"] = (
             "卖出后回访层按每笔模拟卖出的成交价追踪3/5/20/30个交易日表现；"
-            "同类成熟样本至少3笔后，才小幅调整评分退出、止损、止盈、移动止盈或最长持有期。"
+            "退出反馈仅供观察，自动调参已暂停。"
         )
     payload["cloud_simulation"] = cloud_simulation
     write_payload(payload)
+    if not payload["source_status"].get("fallback"):
+        LAB_PATH.write_text(json.dumps(lab, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     print(f"wrote {LATEST_PATH}")
     print(f"as_of_date={payload.get('as_of_date')} fallback={payload.get('source_status', {}).get('fallback')}")
 

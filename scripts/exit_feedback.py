@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from copy import deepcopy
+if __package__:
+    from . import market_clock as clock
+else:
+    import market_clock as clock
 from statistics import median
 from typing import Any
 
@@ -193,7 +197,11 @@ def update_exit_reviews(state: dict[str, Any], payload: dict[str, Any]) -> None:
     reviews = ensure_exit_reviews(state)
     current_date = str(payload.get("as_of_date") or "")[:10]
     generated_at = str(payload.get("generated_at") or "")
-    is_evening = _phase(payload) == "evening_watch"
+    if (payload.get("source_status") or {}).get("fallback"):
+        return
+    is_evening = _phase(payload) in {"evening_watch", "overnight_watch"}
+    if payload.get("signal_at") and (not is_evening or generated_at[:10] != current_date):
+        return
     if not current_date:
         return
 
@@ -201,7 +209,11 @@ def update_exit_reviews(state: dict[str, Any], payload: dict[str, Any]) -> None:
         exit_date = str(review.get("exitDate") or "")[:10]
         if not exit_date or current_date <= exit_date:
             continue
-        row = _payload_stock(payload, str(review.get("code") or ""))
+        if current_date not in clock.DAYS or clock.elapsed(exit_date, current_date) > max(EXIT_HORIZONS):
+            continue
+        row = (payload.get("holdings") or {}).get(review.get("code")) or _payload_stock(payload, str(review.get("code") or ""))
+        if not row or (row.get("live_quote_date") or row.get("latest_date")) != current_date:
+            continue
         current_price = _price(row)
         current_return = _return_from_exit(review, current_price)
         daily_prices = review.get("dailyPrices")
@@ -227,8 +239,9 @@ def update_exit_reviews(state: dict[str, Any], payload: dict[str, Any]) -> None:
         finalized = [observation for observation in observations if observation.get("finalized")]
         milestones = review.get("milestones") if isinstance(review.get("milestones"), dict) else {}
         for horizon in EXIT_HORIZONS:
-            if len(finalized) >= horizon:
-                observation = finalized[horizon - 1]
+            target = clock.shift(exit_date, horizon)
+            observation = daily_prices.get(target)
+            if observation and observation.get("finalized"):
                 milestones[str(horizon)] = {
                     "horizon": horizon,
                     "date": observation.get("date"),

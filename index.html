@@ -4,17 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f4c81" />
-    <title>A-share-LI 主板观察池</title>
+    <title>主板研究室 · A-share LI</title>
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/desk.css" />
   </head>
   <body>
+    <aside class="rail">
+      <div class="wordmark"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#4166ef"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M6 25 14 9l6 13 7-14M9 20h9"/></svg>主板研究室</div>
+      <nav class="workspace-nav" aria-label="功能模块">
+        <button class="workspace-tab active" type="button" data-view="overview">总览</button>
+        <button class="workspace-tab" type="button" data-view="stocks">选股池</button>
+        <button class="workspace-tab" type="button" data-view="simulation">模拟交易</button>
+        <button class="workspace-tab" type="button" data-view="review">回访中心</button>
+        <button class="workspace-tab" type="button" data-view="model">策略说明</button>
+      </nav>
+      <div class="rail-foot">沪深主板 · 模拟环境<small>仅用于研究，不连接券商</small></div>
+    </aside>
     <header class="topbar">
-      <div>
-        <p class="eyebrow">A-share-LI</p>
-        <h1>主板 Serenity 观察池</h1>
-      </div>
+      <div><h1 id="pageName">账户总览</h1><p id="quoteStamp">正在核对行情</p></div>
       <div class="topbar-actions">
         <button id="manualRefreshButton" class="primary-button" type="button">手动更新</button>
         <button id="installButton" class="ghost-button" hidden>安装</button>
@@ -22,7 +31,9 @@
     </header>
 
     <main>
-      <section class="summary-band dashboard-module" aria-live="polite">
+      <div id="dataAlert" role="status" hidden></div>
+      <section class="workspace-section" data-view-section="overview" id="desk"></section>
+      <section class="summary-band dashboard-module" hidden>
         <div>
           <span class="label">数据时间</span>
           <strong id="asOfDate">加载中</strong>
@@ -52,19 +63,6 @@
           <strong id="globalMarketImpact">-</strong>
         </div>
       </section>
-
-      <section class="notice">
-        <strong>使用边界：</strong>
-        这是研究观察和模拟交易工具，不是自动下单系统。模拟收益用于检验模型和交易纪律，不代表真实账户收益。真实下单前，请复核实时行情、公告、财报、交易费用和个人风险承受能力。
-      </section>
-
-      <nav class="workspace-nav" aria-label="功能模块">
-        <button class="workspace-tab active" type="button" data-view="overview">总览</button>
-        <button class="workspace-tab" type="button" data-view="stocks">选股池</button>
-        <button class="workspace-tab" type="button" data-view="simulation">模拟交易</button>
-        <button class="workspace-tab" type="button" data-view="review">回访中心</button>
-        <button class="workspace-tab" type="button" data-view="model">模型说明</button>
-      </nav>
 
       <section class="market-panel dashboard-module workspace-section" data-view-section="overview">
         <div class="section-head">
@@ -97,7 +95,7 @@
         <div class="section-head">
           <div>
             <h2>模拟交易</h2>
-            <p>初始资金 100000 元。云端会随每个数据快照自动检查买卖，即使手机和电脑关闭也会继续运行；观察计划只有升级为明确可买或小仓试买信号后才可能成交，并计入手续费、滑点和T+1限制。</p>
+            <p>原账户保留历史记录。仅模拟沪深主板 A 股，按整手、T+1、费用及滑点计算。旧版历史含异常报价，研究时请分开看。</p>
           </div>
           <span id="simulationBadge" class="section-badge">初始 10 万</span>
         </div>
@@ -259,12 +257,24 @@
       </section>
 
       <section class="model-panel workspace-section" data-view-section="model">
+        <h2>六个独立模拟账户</h2>
+        <p>每个账户初始 10 万元，仅允许沪深主板普通 A 股。按最新可成交报价估算，计入双边滑点、佣金、过户费及卖出印花税。买入当日不可卖出，涨跌停无对手报价时不成交。</p>
+        <div class="rules">
+          <article><b>A · 原策略修复版</b><p>沿用原选股逻辑，关闭 ATR 缓冲试买与自动调参，修复缺失评分和过期成交。与旧账户分账。</p></article>
+          <article><b>B · 相对强度</b><p>按 5、20、60、120 日表现，在深度分析候选中排名，观察前 15% 的趋势延续性。</p></article>
+          <article><b>C · 行业突破</b><p>行业强度靠前，价格超过前 20 日高点，成交量达到前期均量的 1.2 倍。</p></article>
+          <article><b>D · 行业回踩</b><p>强势行业中，近期低点接近 20 日均线，价格重新站上均线且高于上一交易日收盘价。</p></article>
+          <article><b>E · 综合风险预算</b><p>组合突破与回踩信号。单笔计划风险 0.5%，组合 2%，单一行业市值上限 30%。回撤达 5% 减半单笔预算，达 8% 暂停开仓。</p></article>
+          <article><b>F · 综合＋反馈排序</b><p>沿用 E 的风控，只用已完成的历史回访修正候选排序。与 E 对照，检验反馈能否改善扣费后收益。</p></article>
+        </div>
+        <p>回撤按有效快照计算，非盘中逐笔最低点。跳空和流动性不足可能导致实际损失超过计划风险。没有足够样本时不自动切换策略。</p>
         <h2>模型思路</h2>
         <p id="modelDescription">长期趋势确认 → 产业链瓶颈 → 供需验证 → 低关注度/锁定价 → 催化剂 → 估值重估。</p>
         <div id="feedbackStatus" class="source-status"></div>
         <div id="feedbackApplication" class="feedback-application" aria-live="polite"></div>
         <div id="sourceStatus" class="source-status"></div>
       </section>
+      <footer>沪深主板 A 股 · 仅模拟研究，不连接券商。过往表现不能预示未来收益。</footer>
     </main>
 
     <template id="stockCardTemplate">

@@ -1,8 +1,10 @@
-const CACHE_NAME = "a-share-li-v30";
+const CACHE_NAME = "a-share-li-v31";
 const CACHE_ASSETS = [
   "./",
   "./index.html",
   "./assets/styles.css",
+  "./assets/desk.css",
+  "./assets/desk.js",
   "./assets/app.js",
   "./manifest.webmanifest",
   "./assets/icon.svg"

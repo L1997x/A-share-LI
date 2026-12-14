@@ -51,7 +51,7 @@ def quote_payload(date: str, phase: str, price: float) -> dict:
                 {
                     "code": "601899",
                     "name": "紫金矿业",
-                    "live_quote_price": price,
+                    "live_quote_price": price, "live_quote_date": date,
                     "close": price,
                 }
             ]

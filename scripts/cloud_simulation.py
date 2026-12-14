@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from copy import deepcopy
+if __package__:
+    from . import market_clock as clock
+else:
+    import market_clock as clock
 from datetime import date, datetime, timedelta
 from typing import Any, Iterable
 
@@ -10,7 +14,7 @@ except ImportError:
     from exit_feedback import BASE_EXIT_SETTINGS, refresh_exit_feedback
 
 INITIAL_CASH = 100_000.0
-STATE_SCHEMA_VERSION = 7
+STATE_SCHEMA_VERSION = 8
 MAX_POSITION_PCT = 0.20
 TRIAL_POSITION_PCT = 0.10
 RISK_PROBE_POSITION_PCT = 0.05
@@ -168,6 +172,9 @@ def sanitize_simulation(raw: dict[str, Any] | None) -> dict[str, Any]:
     ):
         if key in raw:
             state[key] = deepcopy(raw[key])
+    if raw.get("schemaVersion", 0) < 8:
+        for pos in state["positions"].values():
+            pos.pop("scoreExitStreak", None)
     state["schemaVersion"] = STATE_SCHEMA_VERSION
     state["cloudManaged"] = True
     state["initialCash"] = INITIAL_CASH
@@ -186,6 +193,8 @@ def sanitize_simulation(raw: dict[str, Any] | None) -> dict[str, Any]:
     diagnostics["cancelReasonCounts"] = dict(diagnostics.get("cancelReasonCounts") or {})
     state["diagnostics"] = diagnostics
     refresh_exit_feedback(state)
+    state["effectiveExitSettings"] = deepcopy(BASE_EXIT_SETTINGS)
+    state["exitFeedback"]["applied"] = False
     return state
 
 
@@ -210,7 +219,8 @@ def _stock_price(stock: dict[str, Any] | None) -> float | None:
 def _stock_maps(payload: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     stocks = {str(row.get("code")): row for row in payload.get("stocks") or [] if row.get("code")}
     review = payload.get("review") or {}
-    reviews = {str(row.get("code")): row for row in review.get("records") or [] if row.get("code")}
+    reviews = {str(row.get("code")): row for row in review.get("records") or [] if row.get("code") and row.get("latest_date") == payload.get("as_of_date")}
+    reviews.update(payload.get("holdings") or {})
     return stocks, reviews
 
 
@@ -240,19 +250,14 @@ def _trend_trade_eligible(stock: dict[str, Any]) -> bool:
 
 
 def _trade_execution_window_open(payload: dict[str, Any]) -> bool:
-    try:
-        generated = datetime.fromisoformat(str(payload.get("generated_at") or ""))
-    except (TypeError, ValueError):
-        return False
-    if generated.weekday() >= 5:
-        return False
-    minutes = generated.hour * 60 + generated.minute
-    return 9 * 60 + 30 <= minutes <= 11 * 60 + 30 or 13 * 60 <= minutes <= 15 * 60
+    return clock.can_trade(payload)
 
 
 def _hard_blocked(stock: dict[str, Any]) -> bool:
     return bool(
-        stock.get("entry_safety_block_buy")
+        not clock.mainboard(stock.get("code"))
+        or any(tag in str(stock.get("name", "")).upper() for tag in ("ST", "退"))
+        or stock.get("entry_safety_block_buy")
         or stock.get("market_context_block_buy")
         or stock.get("trend_block_buy")
         or stock.get("global_market_hard_risk")
@@ -288,7 +293,7 @@ def _trial_ceiling(stock: dict[str, Any]) -> float | None:
 def _plan_for_stock(stock: dict[str, Any], payload: dict[str, Any], run_key: str) -> dict[str, Any] | None:
     market = _market(payload)
     actionable = _actionable(stock)
-    trial = _trial_eligible(stock, market)
+    trial = not payload.get("disable_atr_trial") and _trial_eligible(stock, market)
     feedback_trial = bool(stock.get("feedback_trial_eligible"))
     planned = _first_price(
         stock.get("buyable_price") if actionable else None,
@@ -345,7 +350,7 @@ def _plan_for_stock(stock: dict[str, Any], payload: dict[str, Any], run_key: str
         "signalPhase": _phase(payload),
         "createdRunKey": run_key,
         "plannedExecutionPhase": "morning_entry",
-        "validUntilDate": (parsed + timedelta(days=PLAN_VALID_DAYS)).isoformat(),
+        "validUntilDate": clock.shift(parsed.isoformat(), PLAN_VALID_DAYS) or parsed.isoformat(),
         "plannedEntryPrice": _round(planned, 2),
         "maxBuyPrice": _round(max_buy, 2),
         "noChasePrice": _round(no_chase, 2),
@@ -512,6 +517,8 @@ def _stop_take_prices(stock: dict[str, Any], entry: float, state: dict[str, Any]
 
 
 def _buy(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any], order: dict[str, Any], price: float, quantity: int, reason: str) -> None:
+    if not clock.mainboard(stock.get("code")):
+        raise ValueError("仅允许沪深主板 A 股")
     gross = price * quantity
     fees = _fees("buy", gross)
     total = gross + fees["total"]
@@ -541,6 +548,8 @@ def _buy(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any], 
         "takeProfitPrice": take,
         "highestPrice": round(price, 2),
         "entryReason": reason,
+        "industry": stock.get("industry"),
+        "strategy": stock.get("strategy_kind"),
         "themeGroup": stock.get("portfolio_theme_group") or stock.get("theme_group") or "",
         "updatedAt": str(payload.get("generated_at") or ""),
     }
@@ -550,6 +559,8 @@ def _buy(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any], 
         "at": str(payload.get("generated_at") or ""),
         "tradeDate": str(payload.get("as_of_date") or ""),
         "type": "buy",
+        "quoteAt": stock.get("live_quote_time"),
+        "signalAt": payload.get("signal_at"),
         "source": "cloud_auto",
         "reason": reason,
         "code": code,
@@ -564,7 +575,6 @@ def _buy(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any], 
         "takeProfitPrice": take,
     }
     state["trades"].insert(0, trade)
-    state["trades"] = state["trades"][:200]
     order["status"] = "executed"
     order["executedAt"] = _run_key(payload)
     order["executionPrice"] = round(price, 2)
@@ -633,14 +643,14 @@ def _execute_buys(state: dict[str, Any], payload: dict[str, Any], events: list[d
             _count_reason(state, "cancel", reason)
             continue
         actionable = _actionable(stock)
-        trial = _trial_eligible(stock, market)
+        trial = not payload.get("disable_atr_trial") and _trial_eligible(stock, market)
         feedback_trial = bool(stock.get("feedback_trial_eligible"))
         if not actionable and not trial and not feedback_trial:
             reason = "观察计划尚未升级为可执行信号"
             _count_reason(state, "wait", reason)
             _record(state, payload, {"type": "buy_deferred", "status": "pending", "code": order["code"], "name": order["name"], "summary": "继续观察", "reason": reason, "plannedEntryPrice": order.get("plannedEntryPrice"), "maxBuyPrice": order.get("maxBuyPrice"), "score": order.get("score")})
             continue
-        snapshot_price = _stock_price(stock)
+        snapshot_price = clock.execution_price(payload, stock, "buy")
         if snapshot_price is None:
             reason = "当前快照缺少有效价格"
             _count_reason(state, "wait", reason)
@@ -671,13 +681,24 @@ def _execute_buys(state: dict[str, Any], payload: dict[str, Any], events: list[d
             _count_reason(state, "wait", reason)
             _record(state, payload, {"type": "buy_deferred", "status": "pending", "code": order["code"], "name": order["name"], "summary": "价格未触发", "reason": reason, "plannedEntryPrice": order.get("plannedEntryPrice"), "maxBuyPrice": _round(max_buy, 2), "snapshotPrice": _round(snapshot_price, 2), "score": order.get("score")})
             continue
-        if executed >= max_buys:
+        if any(t["type"] == "sell" and t["code"] == order["code"] and t["tradeDate"] == str(today) for t in state["trades"]):
+            continue
+        if executed >= max_buys or len(state["positions"]) >= MAX_POSITIONS:
             reason = "本次快照买入数量已达上限"
             _count_reason(state, "wait", reason)
             continue
         position_cap = RISK_PROBE_POSITION_PCT if order.get("planType") in {"probe", "feedback_trial"} else MAX_POSITION_PCT if actionable else TRIAL_POSITION_PCT
         target_pct = min(position_cap, _num(order.get("targetPositionPct")) or position_cap)
         quantity = _affordable_quantity(state, execution_price, target_pct, portfolio_value)
+        if payload.get("budget"):
+            if __package__:
+                from .strategy_lab import risk_quantity
+            else:
+                from strategy_lab import risk_quantity
+            quantity = risk_quantity(state, stock, execution_price, quantity, portfolio_value, payload["budget"])
+            if quantity < 100:
+                _count_reason(state, "wait", "风险预算、行业仓位或扣费后盈亏比未通过")
+                continue
         if quantity < 100:
             reason = "10万元资金与单票仓位限制下不足一手"
             order["status"] = "cancelled"
@@ -685,7 +706,7 @@ def _execute_buys(state: dict[str, Any], payload: dict[str, Any], events: list[d
             _count_reason(state, "cancel", reason)
             continue
         reason = "回访风险小仓试探验证通过" if order.get("planType") == "probe" else "回访接入证据试探验证通过" if order.get("planType") == "feedback_trial" else "明确可买信号验证通过" if actionable else "偏暖市场高分标的进入1.5个ATR缓冲区并通过止跌过滤，小仓试买"
-        _buy(state, payload, stock, order, execution_price, quantity, reason)
+        _buy(state, payload, stock, order, execution_price, quantity, stock.get("strategy_kind") or reason)
         events.append({"type": "buy", "summary": f"云端买入{stock.get('name')}{quantity}股，成交{execution_price:.2f}"})
         executed += 1
     if not executed:
@@ -693,13 +714,13 @@ def _execute_buys(state: dict[str, Any], payload: dict[str, Any], events: list[d
 
 
 def _available_quantity(position: dict[str, Any], today: str) -> int:
-    return sum(int(_num(lot.get("quantity")) or 0) for lot in position.get("lots") or [] if str(lot.get("tradeDate")) != today)
+    return sum(int(_num(lot.get("quantity")) or 0) for lot in position.get("lots") or [] if lot.get("tradeDate") and str(lot["tradeDate"]) < today)
 
 
 def _hold_days(position: dict[str, Any], today: str) -> int:
     dates = sorted(_parse_date(lot.get("tradeDate")) for lot in position.get("lots") or [] if _parse_date(lot.get("tradeDate")))
     current = _parse_date(today)
-    return max(0, (current - dates[0]).days) if dates and current else 0
+    return clock.elapsed(dates[0].isoformat(), today) if dates and current else 0
 
 
 def _sell(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any], position: dict[str, Any], price: float, quantity: int, reason: str) -> None:
@@ -709,7 +730,7 @@ def _sell(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any],
     next_lots = []
     for lot in position.get("lots") or []:
         lot_qty = int(_num(lot.get("quantity")) or 0)
-        if remaining <= 0 or str(lot.get("tradeDate")) == today:
+        if remaining <= 0 or str(lot.get("tradeDate")) >= today:
             next_lots.append(lot)
             continue
         take = min(lot_qty, remaining)
@@ -739,10 +760,10 @@ def _sell(state: dict[str, Any], payload: dict[str, Any], stock: dict[str, Any],
     state["trades"].insert(0, {
         "id": f"sell-{code}-{payload.get('generated_at')}", "at": str(payload.get("generated_at") or ""), "tradeDate": today,
         "type": "sell", "source": "cloud_auto", "reason": reason, "code": code, "name": position.get("name") or code,
+        "quoteAt": stock.get("live_quote_time"), "signalAt": payload.get("signal_at"),
         "price": round(price, 2), "quantity": quantity, "amount": round(gross, 2), "grossAmount": round(gross, 2),
         "netAmount": round(net, 2), "fees": fees, "realizedPnl": round(realized, 2),
     })
-    state["trades"] = state["trades"][:200]
     state["diagnostics"]["sellsExecuted"] = int(state["diagnostics"].get("sellsExecuted", 0)) + 1
     _record(state, payload, {"type": "sell_executed", "status": "executed", "code": code, "name": position.get("name") or code, "summary": f"云端自动卖出{quantity}股", "reason": reason, "snapshotPrice": _stock_price(stock), "executionPrice": round(price, 2), "quantity": quantity, "feeTotal": fees["total"], "realizedPnl": round(realized, 2)})
 
@@ -756,9 +777,10 @@ def _execute_sells(state: dict[str, Any], payload: dict[str, Any], events: list[
     exit_score_threshold = _num(policy.get("exitScoreThreshold")) or BASE_EXIT_SETTINGS["exitScoreThreshold"]
     max_hold_days = int(_num(policy.get("maxHoldDays")) or MAX_HOLD_DAYS)
     for code, position in list(state["positions"].items()):
-        stock = stocks.get(code) or reviews.get(code)
-        price = _stock_price(stock)
+        stock = (payload.get("holdings") or {}).get(code) or stocks.get(code)
+        price = clock.execution_price(payload, stock, "sell")
         if not stock or price is None:
+            state["diagnostics"].setdefault("blockedMarks", []).append(code)
             continue
         position["highestPrice"] = max(_num(position.get("highestPrice")) or 0.0, price)
         for lot in position.get("lots") or []:
@@ -772,18 +794,26 @@ def _execute_sells(state: dict[str, Any], payload: dict[str, Any], events: list[
         avg_cost = (_num(position.get("costBasis")) or 0.0) / max(1, int(_num(position.get("quantity")) or 0))
         trailing = highest * (1 - trailing_stop_pct)
         reason = ""
+        score = _num(stock.get("score"))
+        if phase == "afternoon_risk" and position.get("scoreExitDate") != today:
+            last = position.get("scoreExitDate")
+            previous = int(position.get("scoreExitStreak", 0)) if last == clock.shift(today, -1) else 0
+            position["scoreExitStreak"] = previous + 1 if score is not None and score < exit_score_threshold else 0
+            position["scoreExitDate"] = today
+        if score is None or score >= exit_score_threshold:
+            position["scoreExitStreak"] = 0
         if stop and price <= stop:
             reason = f"触发硬止损{stop:.2f}"
         elif take and price >= take:
             reason = f"触发止盈{take:.2f}"
         elif highest > avg_cost * 1.04 and price <= trailing:
             reason = f"触发移动止盈{trailing:.2f}"
-        elif phase in {"afternoon_risk", "evening_watch"} and (_num(stock.get("score")) or 0.0) < exit_score_threshold:
-            score_streak = int(_num(position.get("scoreExitStreak")) or 0) + 1
-            position["scoreExitStreak"] = score_streak
-            if score_streak >= 2:
-                reason = "评分连续两次跌破退出阈值"
-        elif phase in {"afternoon_risk", "evening_watch"} and stock.get("status_key") == "avoid":
+        elif (position.get("strategy") and phase == "afternoon_risk"
+              and _hold_days(position, today) >= 4 and highest < avg_cost * 1.02 and price <= avg_cost):
+            reason = "趋势未延续，时间退出"
+        elif phase == "afternoon_risk" and not position.get("strategy") and position.get("scoreExitStreak", 0) >= 2:
+            reason = "评分连续两个交易日跌破退出阈值"
+        elif phase in {"afternoon_risk", "evening_watch"} and not position.get("strategy") and stock.get("status_key") == "avoid":
             reason = "模型状态转为不追高/退出"
         elif phase in {"afternoon_risk", "evening_watch"} and _hold_days(position, today) >= max_hold_days:
             reason = f"持仓达到{max_hold_days}天上限"
@@ -801,17 +831,25 @@ def _execute_sells(state: dict[str, Any], payload: dict[str, Any], events: list[
 
 def run_cloud_simulation(payload: dict[str, Any], raw_state: dict[str, Any] | None = None) -> dict[str, Any]:
     state = sanitize_simulation(raw_state)
-    run_key = _run_key(payload)
-    if not run_key or state.get("lastAutoRunKey") == run_key:
+    if (payload.get("source_status") or {}).get("fallback"):
         return state
+    run_key = _run_key(payload)
+    if not run_key or state.get("lastAutoRunKey", "") >= run_key:
+        return state
+    state["diagnostics"]["blockedMarks"] = []
     events: list[dict[str, Any]] = []
     planning_only = _phase(payload) in {"preopen_watch", "overnight_watch", "evening_watch"} or not _trade_execution_window_open(payload)
     refresh_exit_feedback(state, payload)
+    state["effectiveExitSettings"] = deepcopy(BASE_EXIT_SETTINGS)
     if not planning_only:
         _execute_sells(state, payload, events)
     refresh_exit_feedback(state)
+    state["effectiveExitSettings"] = deepcopy(BASE_EXIT_SETTINGS)
+    state["exitFeedback"]["applied"] = False
     if planning_only:
         _create_plans(state, payload, events)
+    elif state["diagnostics"]["blockedMarks"]:
+        events.append({"type": "risk", "summary": "持仓缺少可成交报价，暂停新开仓"})
     else:
         _execute_buys(state, payload, events)
     diagnostics = state["diagnostics"]

@@ -83,7 +83,7 @@ def decide_watchdog(latest: dict[str, Any] | None, now: datetime | None = None) 
 
     schedule, slot, target = due_slots[-1]
     latest = latest or {}
-    latest_generated = parse_datetime(latest.get("generated_at"))
+    latest_generated = None if (latest.get("source_status") or {}).get("fallback") else parse_datetime(latest.get("generated_at"))
     latest_phase = str(latest.get("update_phase") or "")
     if (
         latest_generated
@@ -129,7 +129,7 @@ def decide_refresh(
     earliest = target - timedelta(minutes=12)
     deadline = target + timedelta(minutes=slot.max_delay_minutes)
     latest = latest or {}
-    latest_generated = parse_datetime(latest.get("generated_at"))
+    latest_generated = None if (latest.get("source_status") or {}).get("fallback") else parse_datetime(latest.get("generated_at"))
     latest_phase = str(latest.get("update_phase") or "")
 
     if local_now < earliest:

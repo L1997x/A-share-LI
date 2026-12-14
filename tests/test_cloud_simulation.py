@@ -34,6 +34,8 @@ def payload(
         "close": price,
         "live_quote_price": price,
         "live_quote_date": trade_date,
+        "live_quote_time": generated_at[11:19],
+        "ask": price, "bid": price, "quote_status": "00", "volume": 100000,
         "recommended_entry_price": 48.0,
         "entry_price_upper": entry_upper,
         "atr14": atr,
@@ -246,7 +248,7 @@ class CloudSimulationTests(unittest.TestCase):
         self.assertEqual(state["pendingBuyOrders"][0]["planType"], "feedback_trial")
 
         morning = payload("2026-07-14T10:00:00+08:00", "morning_entry", 49.0, score=8.4)
-        morning["stocks"][0].update(stock)
+        morning["stocks"][0].update({k: v for k, v in stock.items() if not k.startswith("live_quote")})
         state = run_cloud_simulation(morning, state)
         self.assertEqual(state["trades"][0]["reason"], "回访接入证据试探验证通过")
         self.assertEqual(state["positions"]["600001"]["quantity"], 100)

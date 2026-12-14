@@ -648,7 +648,7 @@ function stockOrReview(code) {
 }
 
 function latestPriceFor(code) {
-  const stock = findStock(code);
+  const stock = state.data?.holdings?.[code] || findStock(code);
   const review = findReviewRecord(code);
   const candidates = [stock?.live_quote_price, stock?.close, stock?.daily_close, review?.latest_price];
   const price = candidates.find((candidate) => isFiniteNumber(candidate) && Number(candidate) > 0);
@@ -851,6 +851,9 @@ function addTrade(trade) {
 }
 
 function buyPosition(stock, price, quantity, options = {}) {
+  if (!/^(000|001|002|003|600|601|603|605)\d{3}$/.test(String(stock?.code)) || /ST|退/i.test(stock?.name || "")) {
+    return { ok: false, message: "仅支持沪深主板普通 A 股" };
+  }
   const normalizedQuantity = normalizeQuantity(quantity);
   if (!stock || !isFiniteNumber(price) || Number(price) <= 0 || !normalizedQuantity) {
     return { ok: false, message: "买入参数无效。" };
@@ -1894,6 +1897,8 @@ async function loadPool(options = {}) {
   }
 }
 
+import { renderDesk, setPageTitle } from "./desk.js";
+
 function render() {
   const { data } = state;
   if (!data) return;
@@ -1918,11 +1923,11 @@ function render() {
     globalMarketImpactNode.textContent = `${globalMarket.label || "未知"} / ${formatSignedNumber(globalMarket.impact_score, 1)}`;
   }
   renderMarketPulse(data);
+  renderDesk(data, portfolioSnapshot());
   byId("modelDescription").textContent = data.model?.description || byId("modelDescription").textContent;
 
   renderModelStatus(data);
   renderStockList();
-  if (!state.simulation.cloudManaged) runAutoStrategy({ quiet: true });
   renderSimulationPanel();
   if (state.autoRunMessage) setSimulationMessage(state.autoRunMessage, "info");
   renderReviewCenter();
@@ -1930,6 +1935,7 @@ function render() {
 }
 
 function renderWorkspaceView() {
+  setPageTitle(state.activeView);
   document.querySelectorAll("[data-view-section]").forEach((section) => {
     const visible = section.dataset.viewSection === state.activeView;
     section.hidden = !visible;
@@ -2244,7 +2250,7 @@ function renderSimulationPanel() {
   byId("simLiquidationReturn").className = returnClass(snapshot.liquidationReturn);
   byId("simPositionCount").textContent = String(snapshot.positions.length);
   byId("simTotalFees").textContent = formatCurrency(totalTradeFees());
-  byId("simAutoStatus").textContent = state.simulation.cloudManaged
+  byId("simAutoStatus").textContent = state.data?.source_status?.fallback ? "行情异常，暂停成交" : state.simulation.cloudManaged
     ? `云端运行 · ${phaseLabel()}`
     : autoSettings().enabled
       ? `已启用 · ${phaseLabel()}`
@@ -2384,7 +2390,7 @@ function renderSimulationExitFeedback() {
   if (!container) return;
   const reviews = Array.isArray(state.simulation.exitReviews) ? state.simulation.exitReviews : [];
   const feedback = state.simulation.exitFeedback || {};
-  const settings = feedback.effectiveSettings || state.simulation.effectiveExitSettings || {};
+  const settings = state.simulation.effectiveExitSettings || feedback.effectiveSettings || {};
   const adjustment = feedback.parameterAdjustments || {};
   const settingText = [
     `评分退出 ${formatNumber(settings.exitScoreThreshold, 1)}`,
@@ -2407,7 +2413,7 @@ function renderSimulationExitFeedback() {
       <div>
         <span>模型动作</span>
         <strong>${escapeHtml(feedback.modelAction || "等待卖出后交易日样本。")}</strong>
-        <em>${adjustment.applied ? "已用于后续新仓和卖出判断" : "尚未触发参数调整"}</em>
+        <em>仅作研究，自动调参已暂停</em>
       </div>
     </article>`;
 
