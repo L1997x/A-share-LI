@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-15T19:58:10+08:00|2026-12-15|20点次日关注",
+  "lastAutoRunKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
   "autoLog": [
+    {
+      "runKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
+      "at": "2026-12-15T23:15:51+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：双环传动(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-15T19:58:10+08:00|2026-12-15|20点次日关注",
       "at": "2026-12-15T19:58:10+08:00",
@@ -2501,30 +2514,17 @@
           "summary": "当前没有符合资金和风控约束的新计划"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-09T17:40:39+08:00|2026-11-09|14:30尾盘风控",
-      "at": "2026-11-09T17:40:39+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：上海沪工(watch)、雪人集团(watch)、邮储银行(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "002472-2026-12-15T19:58:10+08:00|2026-12-15|20点次日关注",
+      "id": "002472-2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
       "code": "002472",
       "name": "双环传动",
       "status": "pending",
       "signalDate": "2026-12-15",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-15T19:58:10+08:00|2026-12-15|20点次日关注",
+      "signalPhase": "overnight_watch",
+      "createdRunKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-16",
       "plannedEntryPrice": 39.6,
@@ -3576,6 +3576,24 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002472-2026-12-15T23:15:51+08:00",
+      "at": "2026-12-15T23:15:51+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002472",
+      "name": "双环传动",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 39.6,
+      "maxBuyPrice": 39.85,
+      "noChasePrice": 47.83,
+      "validUntilDate": "2026-12-16",
+      "score": 8.7
+    },
     {
       "id": "buy_plan_created-002472-2026-12-15T19:58:10+08:00",
       "at": "2026-12-15T19:58:10+08:00",
@@ -5295,24 +5313,6 @@
       "noChasePrice": 9.36,
       "validUntilDate": "2026-11-11",
       "score": 8.6
-    },
-    {
-      "id": "buy_plan_created-600556-2026-11-10T14:26:39+08:00",
-      "at": "2026-11-10T14:26:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600556",
-      "name": "天下秀",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 4.79,
-      "maxBuyPrice": 5.21,
-      "noChasePrice": 5.8,
-      "validUntilDate": "2026-11-11",
-      "score": 8.9
     }
   ],
   "exitReviews": [
@@ -5379,10 +5379,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 61.86,
           "returnPct": -4.271,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5431,10 +5431,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 59.89,
           "returnPct": -3.992,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5507,10 +5507,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 16.85,
           "returnPct": -4.098,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5613,10 +5613,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 95.06,
           "returnPct": 8.864,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5725,10 +5725,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 25.34,
           "returnPct": 17.587,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5845,10 +5845,10 @@
         },
         "2026-12-15": {
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 27.11,
           "returnPct": 9.359,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5871,7 +5871,7 @@
         "30": {
           "horizon": 30,
           "date": "2026-12-15",
-          "at": "2026-12-15T19:58:10+08:00",
+          "at": "2026-12-15T23:15:51+08:00",
           "price": 27.11,
           "returnPct": 9.359
         }
@@ -19240,8 +19240,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 844,
-    "plansCreated": 1496,
+    "snapshotsProcessed": 845,
+    "plansCreated": 1497,
     "buyChecks": 1885,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19258,7 +19258,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 239
     },
-    "lastRunAt": "2026-12-15T19:58:10+08:00",
+    "lastRunAt": "2026-12-15T23:15:51+08:00",
     "lastRunSummary": "更新云端计划1只：双环传动(watch)",
     "blockedMarks": []
   }
