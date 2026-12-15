@@ -2,38 +2,33 @@
   "schemaVersion": 8,
   "cloudManaged": true,
   "initialCash": 100000.0,
-  "cash": 73471.4513,
-  "positions": {
-    "002697": {
+  "cash": 89779.4194,
+  "positions": {},
+  "trades": [
+    {
+      "id": "sell-002697-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "type": "sell",
+      "source": "cloud_auto",
+      "reason": "触发硬止损5.06",
       "code": "002697",
       "name": "红旗连锁",
+      "quoteAt": "09:56:51",
+      "signalAt": "2026-12-15T09:56:49+08:00",
+      "price": 4.8,
       "quantity": 3400,
-      "costBasis": 18266.11,
-      "lots": [
-        {
-          "quantity": 3400,
-          "price": 5.37,
-          "grossAmount": 18260.45,
-          "fees": 5.6607,
-          "costBasis": 18266.11,
-          "tradeDate": "2026-11-11",
-          "at": "2026-11-11T13:26:23+08:00",
-          "stopLossPrice": 5.06,
-          "takeProfitPrice": 6.02,
-          "highestPrice": 5.37,
-          "entryReason": "明确可买信号验证通过",
-          "source": "cloud_auto"
-        }
-      ],
-      "stopLossPrice": 5.06,
-      "takeProfitPrice": 6.02,
-      "highestPrice": 5.37,
-      "entryReason": "明确可买信号验证通过",
-      "themeGroup": "动态强势候选",
-      "updatedAt": "2026-11-11T13:26:23+08:00"
-    }
-  },
-  "trades": [
+      "amount": 16321.29,
+      "grossAmount": 16321.29,
+      "netAmount": 16307.97,
+      "fees": {
+        "commission": 5.0,
+        "stampDuty": 8.1606,
+        "transferFee": 0.1632,
+        "total": 13.3239
+      },
+      "realizedPnl": -1958.14
+    },
     {
       "id": "sell-603119-2026-11-12T14:26:09+08:00",
       "at": "2026-11-12T14:26:09+08:00",
@@ -1796,8 +1791,29 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
+  "lastAutoRunKey": "2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
   "autoLog": [
+    {
+      "runKey": "2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "sell",
+          "summary": "云端卖出红旗连锁3400股，原因：触发硬止损5.06"
+        },
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：格力电器(watch)"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
       "at": "2026-12-15T07:49:53+08:00",
@@ -2502,31 +2518,46 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-09T09:56:31+08:00|2026-11-09|10点早盘接入",
-      "at": "2026-11-09T09:56:31+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：浙江荣泰(watch)、引力传媒(watch)、冰山冷热(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
+      "id": "000651-2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
+      "code": "000651",
+      "name": "格力电器",
+      "status": "pending",
+      "signalDate": "2026-12-15",
+      "signalPhase": "morning_entry",
+      "createdRunKey": "2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-16",
+      "plannedEntryPrice": 39.38,
+      "maxBuyPrice": 39.6,
+      "noChasePrice": 43.9,
+      "score": 7.9,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金平稳",
+      "globalMarketLabel": "外盘偏弱",
+      "contextPositionMultiplier": 0.884,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.0884,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
+    {
       "id": "601668-2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
       "code": "601668",
       "name": "中国建筑",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-14",
       "signalPhase": "preopen_watch",
       "createdRunKey": "2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
@@ -2550,7 +2581,7 @@
       "planType": "executable",
       "targetPositionPct": 0.1908,
       "reason": "明确可买信号：可突破试探",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2558,7 +2589,7 @@
       "id": "600089-2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
       "code": "600089",
       "name": "特变电工",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-14",
       "signalPhase": "preopen_watch",
       "createdRunKey": "2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
@@ -2582,7 +2613,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0954,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2590,7 +2621,7 @@
       "id": "605577-2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
       "code": "605577",
       "name": "龙版传媒",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-14",
       "signalPhase": "preopen_watch",
       "createdRunKey": "2026-12-15T07:49:53+08:00|2026-12-14|08:50开盘前外盘复核",
@@ -2614,7 +2645,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0954,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2622,7 +2653,7 @@
       "id": "600177-2026-12-15T07:43:01+08:00|2026-12-14|08:50开盘前外盘复核",
       "code": "600177",
       "name": "雅戈尔",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-14",
       "signalPhase": "preopen_watch",
       "createdRunKey": "2026-12-15T07:43:01+08:00|2026-12-14|08:50开盘前外盘复核",
@@ -2646,7 +2677,7 @@
       "planType": "executable",
       "targetPositionPct": 0.1906,
       "reason": "明确可买信号：可突破试探",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2654,7 +2685,7 @@
       "id": "000895-2026-12-15T07:43:01+08:00|2026-12-14|08:50开盘前外盘复核",
       "code": "000895",
       "name": "双汇发展",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-14",
       "signalPhase": "preopen_watch",
       "createdRunKey": "2026-12-15T07:43:01+08:00|2026-12-14|08:50开盘前外盘复核",
@@ -2678,7 +2709,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0953,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3643,24 +3674,140 @@
       "executionPrice": null
     }
   ],
-  "sellPlans": {
-    "002697": {
+  "sellPlans": {},
+  "decisionJournal": [
+    {
+      "id": "buy_cancelled-000895-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "000895",
+      "name": "双汇发展",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 25.93,
+      "maxBuyPrice": 26.28,
+      "score": 7.8
+    },
+    {
+      "id": "buy_cancelled-600177-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "600177",
+      "name": "雅戈尔",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 9.93,
+      "maxBuyPrice": 9.93,
+      "score": 8.2
+    },
+    {
+      "id": "buy_cancelled-605577-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "605577",
+      "name": "龙版传媒",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 17.12,
+      "maxBuyPrice": 18.1,
+      "score": 8.0
+    },
+    {
+      "id": "buy_cancelled-600089-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "600089",
+      "name": "特变电工",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 18.12,
+      "maxBuyPrice": 18.28,
+      "score": 8.7
+    },
+    {
+      "id": "buy_cancelled-601668-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "601668",
+      "name": "中国建筑",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 4.89,
+      "maxBuyPrice": 4.89,
+      "score": 7.5
+    },
+    {
+      "id": "buy_deferred-000651-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_deferred",
+      "status": "pending",
+      "code": "000651",
+      "name": "格力电器",
+      "summary": "继续观察",
+      "reason": "观察计划尚未升级为可执行信号",
+      "plannedEntryPrice": 39.38,
+      "maxBuyPrice": 39.6,
+      "score": 7.9
+    },
+    {
+      "id": "buy_plan_created-000651-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "000651",
+      "name": "格力电器",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 39.38,
+      "maxBuyPrice": 39.6,
+      "noChasePrice": 43.9,
+      "validUntilDate": "2026-12-16",
+      "score": 7.9
+    },
+    {
+      "id": "sell_executed-002697-2026-12-15T09:56:53+08:00",
+      "at": "2026-12-15T09:56:53+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "sell_executed",
+      "status": "executed",
       "code": "002697",
       "name": "红旗连锁",
-      "status": "pending",
-      "createdRunKey": "2026-11-12T09:57:10+08:00|2026-11-12|10点早盘接入",
-      "updatedRunKey": "2026-11-13T13:27:34+08:00|2026-11-13|13:30午后买入复检",
-      "plannedCheckPhase": "afternoon_risk",
-      "hardStopPrice": 5.06,
-      "takeProfitPrice": 6.02,
-      "trailingStopPct": 0.06,
-      "maxHoldDays": 10,
-      "sellPriority": "normal",
-      "warning": "",
-      "lastDecision": "继续持有"
-    }
-  },
-  "decisionJournal": [
+      "summary": "云端自动卖出3400股",
+      "reason": "触发硬止损5.06",
+      "snapshotPrice": 4.82,
+      "executionPrice": 4.8,
+      "quantity": 3400,
+      "feeTotal": 13.3239,
+      "realizedPnl": -1958.14
+    },
     {
       "id": "buy_plan_created-605577-2026-12-15T07:49:53+08:00",
       "at": "2026-12-15T07:49:53+08:00",
@@ -5260,155 +5407,44 @@
       "plannedEntryPrice": 14.56,
       "maxBuyPrice": 14.66,
       "score": 8.5
-    },
-    {
-      "id": "buy_deferred-603901-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603901",
-      "name": "永创智能",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 9.72,
-      "maxBuyPrice": 9.83,
-      "score": 7.5
-    },
-    {
-      "id": "buy_deferred-603533-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603533",
-      "name": "掌阅科技",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 26.7,
-      "maxBuyPrice": 28.23,
-      "score": 7.6
-    },
-    {
-      "id": "buy_deferred-603466-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 13.13,
-      "maxBuyPrice": 13.74,
-      "score": 8.5
-    },
-    {
-      "id": "buy_executed-603119-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_executed",
-      "status": "executed",
-      "code": "603119",
-      "name": "浙江荣泰",
-      "summary": "云端自动买入200股",
-      "reason": "明确可买信号验证通过",
-      "plannedEntryPrice": 69.13,
-      "maxBuyPrice": 69.13,
-      "snapshotPrice": 67.0,
-      "executionPrice": 67.13,
-      "stopLossPrice": 63.31,
-      "takeProfitPrice": 75.19,
-      "quantity": 200,
-      "feeTotal": 5.1343,
-      "score": 7.6
-    },
-    {
-      "id": "buy_executed-603286-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_executed",
-      "status": "executed",
-      "code": "603286",
-      "name": "日盈电子",
-      "summary": "云端自动买入300股",
-      "reason": "明确可买信号验证通过",
-      "plannedEntryPrice": 60.81,
-      "maxBuyPrice": 60.81,
-      "snapshotPrice": 59.8,
-      "executionPrice": 59.92,
-      "stopLossPrice": 56.5,
-      "takeProfitPrice": 67.11,
-      "quantity": 300,
-      "feeTotal": 5.5725,
-      "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-603901-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603901",
-      "name": "永创智能",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 9.72,
-      "maxBuyPrice": 9.83,
-      "noChasePrice": 11.84,
-      "validUntilDate": "2026-11-11",
-      "score": 7.5
-    },
-    {
-      "id": "buy_plan_created-603533-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603533",
-      "name": "掌阅科技",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 26.7,
-      "maxBuyPrice": 28.23,
-      "noChasePrice": 34.9,
-      "validUntilDate": "2026-11-11",
-      "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 13.13,
-      "maxBuyPrice": 13.74,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.5
     }
   ],
   "exitReviews": [
+    {
+      "id": "sell-002697-2026-12-15T09:56:53+08:00",
+      "tradeId": "sell-002697-2026-12-15T09:56:53+08:00",
+      "code": "002697",
+      "name": "红旗连锁",
+      "exitAt": "2026-12-15T09:56:53+08:00",
+      "exitDate": "2026-12-15",
+      "exitPrice": 4.8,
+      "quantity": 3400,
+      "reason": "触发硬止损5.06",
+      "reasonKey": "hard_stop",
+      "reasonLabel": "硬止损",
+      "realizedPnl": -1958.14,
+      "realizedReturnPct": -10.725,
+      "entryAt": "2026-11-11T13:26:23+08:00",
+      "entryPrice": 5.37,
+      "entryReason": "明确可买信号验证通过",
+      "dailyPrices": {},
+      "milestones": {
+        "3": null,
+        "5": null,
+        "20": null,
+        "30": null
+      },
+      "observedTradingDays": 0,
+      "currentDate": null,
+      "currentPrice": null,
+      "currentReturnPct": null,
+      "maxPostExitReturnPct": null,
+      "minPostExitReturnPct": null,
+      "latestMatureHorizon": null,
+      "qualityLabel": "等待3个交易日样本",
+      "modelAction": "样本尚未成熟，不调整卖出参数。",
+      "feedbackEligible": false
+    },
     {
       "id": "sell-603119-2026-11-12T14:26:09+08:00",
       "tradeId": "sell-603119-2026-11-12T14:26:09+08:00",
@@ -19019,7 +19055,7 @@
       20,
       30
     ],
-    "exitCount": 38,
+    "exitCount": 39,
     "maturedExitCount": 36,
     "minSamplesForAdjustment": 3,
     "confidence": "高",
@@ -19061,7 +19097,7 @@
       {
         "reasonKey": "hard_stop",
         "reasonLabel": "硬止损",
-        "exitCount": 3,
+        "exitCount": 4,
         "horizons": [
           {
             "horizon": 3,
@@ -19244,13 +19280,13 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 839,
-    "plansCreated": 1489,
-    "buyChecks": 1873,
+    "snapshotsProcessed": 840,
+    "plansCreated": 1490,
+    "buyChecks": 1879,
     "buysExecuted": 39,
-    "sellsExecuted": 38,
+    "sellsExecuted": 39,
     "waitReasonCounts": {
-      "观察计划尚未升级为可执行信号": 793,
+      "观察计划尚未升级为可执行信号": 794,
       "股票不在最新池，云端继续观察但不执行": 684,
       "价格高于MA20超过5%，避免追涨后回撤": 68,
       "含滑点价格高于最高买入价": 5,
@@ -19260,10 +19296,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 31,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 232
+      "股票已调出最新池，取消旧买入计划": 237
     },
-    "lastRunAt": "2026-12-15T07:49:53+08:00",
-    "lastRunSummary": "更新云端计划3只：中国建筑(executable)、特变电工(watch)、龙版传媒(watch)",
+    "lastRunAt": "2026-12-15T09:56:53+08:00",
+    "lastRunSummary": "云端卖出红旗连锁3400股，原因：触发硬止损5.06；更新云端计划1只：格力电器(watch)；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
