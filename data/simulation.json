@@ -1791,8 +1791,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
+  "lastAutoRunKey": "2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
   "autoLog": [
+    {
+      "runKey": "2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：中国广核(watch)、中国核电(watch)"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
       "at": "2026-12-15T12:31:07+08:00",
@@ -2493,35 +2510,78 @@
           "summary": "更新云端计划3只：上海沪工(watch)、雪人集团(watch)、邮储银行(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-09T14:26:21+08:00|2026-11-09|14:30尾盘风控",
-      "at": "2026-11-09T14:26:21+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "sell",
-          "summary": "云端卖出华海药业1000股，原因：评分连续两次跌破退出阈值"
-        },
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
+      "id": "003816-2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
+      "code": "003816",
+      "name": "中国广核",
+      "status": "pending",
+      "signalDate": "2026-12-15",
+      "signalPhase": "morning_entry",
+      "createdRunKey": "2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-16",
+      "plannedEntryPrice": 4.67,
+      "maxBuyPrice": 4.71,
+      "noChasePrice": 5.28,
+      "score": 7.7,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金偏冷",
+      "globalMarketLabel": "外盘偏弱",
+      "contextPositionMultiplier": 0.876,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.08760000000000001,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
+    {
+      "id": "601985-2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
+      "code": "601985",
+      "name": "中国核电",
+      "status": "pending",
+      "signalDate": "2026-12-15",
+      "signalPhase": "morning_entry",
+      "createdRunKey": "2026-12-15T13:30:28+08:00|2026-12-15|13:30午后买入复检",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-16",
+      "plannedEntryPrice": 9.69,
+      "maxBuyPrice": 9.77,
+      "noChasePrice": 10.67,
+      "score": 7.5,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金偏冷",
+      "globalMarketLabel": "外盘偏弱",
+      "contextPositionMultiplier": 0.876,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.08760000000000001,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
+    {
       "id": "002415-2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
       "code": "002415",
       "name": "海康威视",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-15",
       "signalPhase": "morning_entry",
       "createdRunKey": "2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
@@ -2545,7 +2605,7 @@
       "planType": "watch",
       "targetPositionPct": 0.08700000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2553,7 +2613,7 @@
       "id": "000651-2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
       "code": "000651",
       "name": "格力电器",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-15",
       "signalPhase": "morning_entry",
       "createdRunKey": "2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
@@ -2577,7 +2637,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0884,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3544,6 +3604,106 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-000651-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "000651",
+      "name": "格力电器",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 39.38,
+      "maxBuyPrice": 39.6,
+      "score": 7.9
+    },
+    {
+      "id": "buy_cancelled-002415-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002415",
+      "name": "海康威视",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 34.16,
+      "maxBuyPrice": 34.57,
+      "score": 7.8
+    },
+    {
+      "id": "buy_deferred-601985-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_deferred",
+      "status": "pending",
+      "code": "601985",
+      "name": "中国核电",
+      "summary": "继续观察",
+      "reason": "观察计划尚未升级为可执行信号",
+      "plannedEntryPrice": 9.69,
+      "maxBuyPrice": 9.77,
+      "score": 7.5
+    },
+    {
+      "id": "buy_deferred-003816-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_deferred",
+      "status": "pending",
+      "code": "003816",
+      "name": "中国广核",
+      "summary": "继续观察",
+      "reason": "观察计划尚未升级为可执行信号",
+      "plannedEntryPrice": 4.67,
+      "maxBuyPrice": 4.71,
+      "score": 7.7
+    },
+    {
+      "id": "buy_plan_created-601985-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601985",
+      "name": "中国核电",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 9.69,
+      "maxBuyPrice": 9.77,
+      "noChasePrice": 10.67,
+      "validUntilDate": "2026-12-16",
+      "score": 7.5
+    },
+    {
+      "id": "buy_plan_created-003816-2026-12-15T13:30:28+08:00",
+      "at": "2026-12-15T13:30:28+08:00",
+      "tradeDate": "2026-12-15",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "003816",
+      "name": "中国广核",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 4.67,
+      "maxBuyPrice": 4.71,
+      "noChasePrice": 5.28,
+      "validUntilDate": "2026-12-16",
+      "score": 7.7
+    },
     {
       "id": "buy_plan_created-002415-2026-12-15T12:31:07+08:00",
       "at": "2026-12-15T12:31:07+08:00",
@@ -5175,108 +5335,6 @@
       "plannedEntryPrice": 8.42,
       "maxBuyPrice": 8.73,
       "score": 8.1
-    },
-    {
-      "id": "buy_deferred-603466-2026-11-10T13:27:11+08:00",
-      "at": "2026-11-10T13:27:11+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 13.06,
-      "maxBuyPrice": 13.66,
-      "score": 8.5
-    },
-    {
-      "id": "buy_plan_created-002343-2026-11-10T13:27:11+08:00",
-      "at": "2026-11-10T13:27:11+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002343",
-      "name": "慈文传媒",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 8.42,
-      "maxBuyPrice": 8.73,
-      "noChasePrice": 11.55,
-      "validUntilDate": "2026-11-11",
-      "score": 8.1
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T13:27:11+08:00",
-      "at": "2026-11-10T13:27:11+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 13.06,
-      "maxBuyPrice": 13.66,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.5
-    },
-    {
-      "id": "buy_plan_created-600556-2026-11-10T13:27:11+08:00",
-      "at": "2026-11-10T13:27:11+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600556",
-      "name": "天下秀",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 4.8,
-      "maxBuyPrice": 5.23,
-      "noChasePrice": 5.8,
-      "validUntilDate": "2026-11-11",
-      "score": 8.8
-    },
-    {
-      "id": "buy_cancelled-601658-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "601658",
-      "name": "邮储银行",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 5.35,
-      "maxBuyPrice": 5.55,
-      "score": 8.1
-    },
-    {
-      "id": "buy_cancelled-002639-2026-11-10T09:56:39+08:00",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "002639",
-      "name": "雪人集团",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 14.0,
-      "maxBuyPrice": 14.63,
-      "score": 8.4
     }
   ],
   "exitReviews": [
@@ -19150,13 +19208,13 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 841,
-    "plansCreated": 1491,
-    "buyChecks": 1879,
+    "snapshotsProcessed": 842,
+    "plansCreated": 1493,
+    "buyChecks": 1883,
     "buysExecuted": 39,
     "sellsExecuted": 39,
     "waitReasonCounts": {
-      "观察计划尚未升级为可执行信号": 794,
+      "观察计划尚未升级为可执行信号": 796,
       "股票不在最新池，云端继续观察但不执行": 684,
       "价格高于MA20超过5%，避免追涨后回撤": 68,
       "含滑点价格高于最高买入价": 5,
@@ -19166,10 +19224,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 31,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 237
+      "股票已调出最新池，取消旧买入计划": 239
     },
-    "lastRunAt": "2026-12-15T12:31:07+08:00",
-    "lastRunSummary": "更新云端计划1只：海康威视(watch)",
+    "lastRunAt": "2026-12-15T13:30:28+08:00",
+    "lastRunSummary": "更新云端计划2只：中国广核(watch)、中国核电(watch)；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
