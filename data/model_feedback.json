@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-15T13:30:20+08:00",
+  "generated_at": "2026-12-15T14:29:11+08:00",
   "as_of_date": "2026-12-15",
   "method": "历史推荐快照归因：按主题、买入信号、状态、个股资金流、市场资金热度、全球市场影响、有效筹码、全主板排名、接入价偏离、市场阶段和更新时间段等维度，计算后续收益相对同期推荐池均值的超额收益；样本少时做收缩，单股反馈分封顶；乱码/异常因子与缺失因子不参与惩罚。",
   "horizons": [
@@ -35,8 +35,7 @@
       "warm": 450
     },
     "update_phase_counts": {
-      "13:30午后买入复检": 130,
-      "14:30尾盘风控": 40,
+      "14:30尾盘风控": 170,
       "20点次日关注": 1210,
       "23:10隔夜外盘复核": 1910
     },
@@ -44,7 +43,7 @@
     "entry_update_phase_counts": {}
   },
   "summary": {
-    "factor_count": 68,
+    "factor_count": 67,
     "positive_factor_count": 21,
     "negative_factor_count": 24,
     "top_positive": [
@@ -1708,21 +1707,21 @@
       ]
     },
     {
-      "id": "update_phase:13:30午后买入复检",
+      "id": "update_phase:14:30尾盘风控",
       "dimension": "update_phase",
-      "value": "13:30午后买入复检",
-      "label": "更新时段=13:30午后买入复检",
-      "sample_count": 130,
-      "weighted_sample_count": 2.26,
-      "avg_return_pct": -2.02,
+      "value": "14:30尾盘风控",
+      "label": "更新时段=14:30尾盘风控",
+      "sample_count": 170,
+      "weighted_sample_count": 10.73,
+      "avg_return_pct": 0.61,
       "avg_excess_return_pct": 0.0,
       "shrunk_excess_return_pct": 0.0,
-      "hit_rate_pct": 47.65,
-      "confidence": 0.266,
+      "hit_rate_pct": 52.62,
+      "confidence": 0.955,
       "score_effect": 0.0,
-      "evidence_level": "insufficient",
-      "application_weight": 0.0,
-      "decision_eligible": false,
+      "evidence_level": "strong",
+      "application_weight": 1.0,
+      "decision_eligible": true,
       "horizons": [
         1,
         3,
@@ -1819,29 +1818,6 @@
         1,
         3,
         5
-      ]
-    },
-    {
-      "id": "update_phase:14:30尾盘风控",
-      "dimension": "update_phase",
-      "value": "14:30尾盘风控",
-      "label": "更新时段=14:30尾盘风控",
-      "sample_count": 40,
-      "weighted_sample_count": 8.47,
-      "avg_return_pct": 1.31,
-      "avg_excess_return_pct": 0.0,
-      "shrunk_excess_return_pct": 0.0,
-      "hit_rate_pct": 53.95,
-      "confidence": 0.833,
-      "score_effect": 0.0,
-      "evidence_level": "strong",
-      "application_weight": 1.0,
-      "decision_eligible": true,
-      "horizons": [
-        1,
-        3,
-        5,
-        10
       ]
     },
     {
