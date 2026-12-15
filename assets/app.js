@@ -2299,12 +2299,7 @@ function renderAutoStrategyControls() {
   byId("feeTransferRate").value = formatNumber(fees.transferFeeRate * 100, 4);
   if (state.simulation.cloudManaged) {
     const diagnostics = state.simulation.diagnostics || {};
-    const waitReasons = Object.entries(diagnostics.waitReasonCounts || {})
-      .sort((a, b) => Number(b[1]) - Number(a[1]))
-      .slice(0, 3)
-      .map(([reason, count]) => `${reason}${count}次`)
-      .join("；");
-    byId("autoStrategyNote").textContent = `云端策略最近执行：${diagnostics.lastRunAt || "等待首次运行"}。手机和电脑关闭后仍会随数据快照运行。累计处理${diagnostics.snapshotsProcessed || 0}个快照，生成计划${diagnostics.plansCreated || 0}条，买入${diagnostics.buysExecuted || 0}次，卖出${diagnostics.sellsExecuted || 0}次。${waitReasons ? `主要等待原因：${waitReasons}。` : ""}观察计划不会直接成交；只有明确可买信号，或偏暖市场高分标的进入1.5个ATR缓冲区且位于MA20的-3%至+5%区间，才会升级为10%仓位的小仓试买。`;
+    byId("autoStrategyNote").textContent = `最近检查 ${formatDataMinute(diagnostics.lastRunAt)} · 买入 ${diagnostics.buysExecuted || 0} 次 · 卖出 ${diagnostics.sellsExecuted || 0} 次。 ${diagnostics.blockedMarks?.length ? "持仓报价缺失，暂停新开仓。" : "已关闭 ATR 缓冲试买和自动调参。"}`;
     return;
   }
   const refreshText = `页面自动刷新：开启，每${AUTO_REFRESH_INTERVAL_LABEL}检查一次；最近检查 ${formatRefreshTime(
@@ -2370,6 +2365,7 @@ function renderSimulationTrades() {
           <div>
             <strong class="${isBuy ? "buy-now" : "buy-avoid"}">${sourceText}${isBuy ? "买入" : "卖出"} ${escapeHtml(trade.name)}</strong>
             <em>${escapeHtml(trade.tradeDate || "-")} · ${escapeHtml(trade.code)} · ${escapeHtml(trade.reason || "")}</em>
+            ${trade.quoteAt ? `<em>信号 ${escapeHtml(trade.signalAt?.slice(11,19) || "—")} → 报价 ${escapeHtml(trade.quoteAt)} → 记账 ${escapeHtml(trade.at?.slice(11,19))}</em>` : ""}
           </div>
           <div>
             <span>价格 / 数量</span>
@@ -2714,16 +2710,28 @@ function resetSimulation() {
   setSimulationMessage("模拟账户已重置。", "success");
 }
 
+let reviewLimit = 30;
+for (const id of ["reviewQuery", "reviewSort"]) {
+  byId(id).addEventListener("input", () => { reviewLimit = 30; renderReviewCenter(); });
+}
+byId("moreReviews").onclick = () => { reviewLimit += 30; renderReviewCenter(); };
 function renderReviewCenter() {
   const review = state.review;
   const list = byId("reviewList");
-  const records = [...(review?.records || [])].sort((a, b) => {
+  const query = byId("reviewQuery").value.trim().toUpperCase();
+  const mode = byId("reviewSort").value;
+  const records = (review?.records || []).filter(r => (mode !== "active" || r.active_in_current_pool)
+    && (r.code + r.name).toUpperCase().includes(query)).sort((a, b) => {
+    if (mode === "new") return String(b.first_recommend_date).localeCompare(String(a.first_recommend_date));
+    if (a.return_since_first_pct == null || b.return_since_first_pct == null)
+      return Number(a.return_since_first_pct == null) - Number(b.return_since_first_pct == null);
     const aReturn = Number.isFinite(Number(a.return_since_first_pct)) ? Number(a.return_since_first_pct) : -Infinity;
     const bReturn = Number.isFinite(Number(b.return_since_first_pct)) ? Number(b.return_since_first_pct) : -Infinity;
-    if (bReturn !== aReturn) return bReturn - aReturn;
+    if (bReturn !== aReturn) return mode === "worst" ? aReturn - bReturn : bReturn - aReturn;
     return String(a.code).localeCompare(String(b.code));
   });
   byId("reviewCount").textContent = `${records.length} 条`;
+  byId("moreReviews").hidden = records.length <= reviewLimit;
   list.innerHTML = "";
 
   if (!records.length) {
@@ -2731,7 +2739,7 @@ function renderReviewCenter() {
     return;
   }
 
-  records.forEach((record, index) => {
+  records.slice(0, reviewLimit).forEach((record, index) => {
     list.appendChild(createReviewRow({ ...record, display_rank: index + 1 }));
   });
 }
@@ -2748,17 +2756,11 @@ function createReviewRow(record) {
   node.querySelector(".review-return").textContent = formatPercent(reviewReturn);
   node.querySelector(".review-return").classList.add(returnClass(reviewReturn));
   node.querySelector(".review-first").textContent = `${record.first_recommend_date || "-"} / ${formatNumber(record.first_recommend_price)}`;
-  node.querySelector(".review-status").textContent = record.review_status || "-";
-  if (record.entry_return_from_first_entry_pct !== null && record.entry_return_from_first_entry_pct !== undefined) {
-    node.querySelector(".review-status").textContent += ` · 接入${formatPercent(
-      record.entry_return_from_first_entry_pct
-    )} / 回撤${formatPercent(record.entry_drawdown_from_first_entry_pct)}`;
-  }
-  if (record.review_primary_attribution || record.review_model_action) {
-    node.querySelector(".review-status").textContent += ` · 归因 ${record.review_primary_attribution || "-"} · ${
-      record.review_model_action || ""
-    }`;
-  }
+  node.querySelector(".review-status").textContent = formatPercent(record.drawdown_from_peak_pct);
+  const detail = document.createElement("details");
+  detail.className = "review-more";
+  detail.innerHTML = `<summary>回访明细</summary>报价 ${escapeHtml(record.latest_date)} · ${formatNumber(record.latest_price)} 元　首次接入参考价涨跌 ${formatPercent(record.entry_return_from_first_entry_pct)}　${escapeHtml(record.review_model_action || "")}`;
+  node.append(detail);
   node.title = record.comment || "";
 
   return node;

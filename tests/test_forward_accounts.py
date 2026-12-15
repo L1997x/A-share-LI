@@ -22,6 +22,23 @@ def snapshot(day="2026-07-14", at="10:00:00", price=49, score=9, code="600001"):
 
 
 class ForwardTests(unittest.TestCase):
+    def test_no_reward_for_merely_losing_less(self):
+        base = dict(key="E", return_pct=-4, return_20=-3, return_60=-4, closed=22, max_drawdown_pct=5)
+        trial = dict(base, key="F", return_pct=-1, return_20=-1, return_60=-1)
+        self.assertNotIn("通过初筛", lab.compare_feedback([base, trial]))
+        trial["return_pct"] = 1
+        trial["max_drawdown_pct"] = 7
+        self.assertIn("回撤更大", lab.compare_feedback([base, trial]))
+        trial["max_drawdown_pct"] = 4
+        self.assertIn("通过初筛", lab.compare_feedback([base, trial]))
+
+    def test_backup_fund_flow_uses_public_interface(self):
+        import pandas as pd
+        frame = pd.DataFrame([{"股票代码":"000001","股票简称":"测试股份","净额":"1亿","成交额":"5亿","资金流入净额":"-2万"}])
+        with patch("akshare.stock_fund_flow_individual_ths", return_value=frame, create=True):
+            self.assertEqual(pool.fetch_ths_fund_flow_rank("today")["000001"]["fund_today_main_net_pct"], 20)
+            self.assertEqual(pool.fetch_ths_fund_flow_rank("5d")["000001"]["fund_5d_main_net"], -20000)
+
     def test_mainboard_only_in_every_account(self):
         for code in ("300001", "301111", "688001", "920001", "510300", "900901", "60000", "000001x"):
             d = snapshot(code=code)

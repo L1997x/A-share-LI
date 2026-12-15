@@ -32,6 +32,14 @@ function chart(trades) {
     <div class="axis"><span>${esc(points[0][0])}</span><span>${points.length} 笔平仓</span><span>${esc(points.at(-1)[0])}</span></div>`;
 }
 
+function fills(row) {
+  return (row.recent || []).map(t => `<div class="fill-line">
+    <strong>${esc(t.name)} · ${t.type==="buy"?"买入":"卖出"} ${Number(t.quantity)} 股 × ${num(t.price)}</strong>
+    <span>${esc(t.at?.slice(0,10))} · ${esc(t.reason)}</span>
+    <span>信号 ${esc(t.signalAt?.slice(11,19))} → 报价 ${esc(t.quoteAt)} → 记账 ${esc(t.at?.slice(11,19))}</span>
+  </div>`).join("");
+}
+
 function comparison(lab) {
   if (!lab?.rows?.length) return '<section class="sheet">等待首个有效对照快照</section>';
   const bench = Object.entries(lab.benchmarks||{}).map(([k,v])=>esc(k)+" "+pct(v)).join("　");
@@ -41,8 +49,9 @@ function comparison(lab) {
     ${lab.rows.map(r=>`<details data-account="${esc(r.key)}"><summary class="compare-row"><span><i>${esc(r.key)}</i>${esc(r.name)}</span>
       <span>${num(r.equity)}</span><strong class="${tone(r.return_pct)}">${pct(r.return_pct)}</strong><span>${num(r.max_drawdown_pct)}%</span>
       <span>${r.win_pct==null?"—":num(r.win_pct)+"%"}</span><span>${num(r.payoff)}</span><span>${r.closed} 笔</span></summary>
-      <div class="account-info">持仓 · ${esc(r.names.join("、")||"空仓")}　 本轮信号 · ${r.signals}　 累计费用 · ${num(r.fees)} 元　 胜率 · ${r.win_pct==null?"暂无平仓":num(r.win_pct)+"%"}　 平仓 · ${r.closed} 笔　 盈亏比 · ${num(r.payoff)}<br>最大回撤 · ${num(r.max_drawdown_pct)}%　 近 20 日 · ${pct(r.return_20)}　 近 60 日 · ${pct(r.return_60)}</div></details>`).join("")}
+      <div class="account-info">持仓 · ${esc(r.names.join("、")||"空仓")}　 本轮信号 · ${r.signals}　 累计费用 · ${num(r.fees)} 元　 胜率 · ${r.win_pct==null?"暂无平仓":num(r.win_pct)+"%"}　 平仓 · ${r.closed} 笔　 盈亏比 · ${num(r.payoff)}<br>最大回撤 · ${num(r.max_drawdown_pct)}%　 近 20 日 · ${pct(r.return_20)}　 近 60 日 · ${pct(r.return_60)}${fills(r)}</div></details>`).join("")}
     <div class="compare-note">${bench || "基准行情暂缺"}　 ·　${lab.rs_count} 只候选参与强度排名　 ·　${lab.sectors} 个行业　 ·　点开账户查看持仓和费用</div>
+    <p class="test-progress">E / F 反馈验证　${esc(lab.feedback_review || "等待收盘数据")}</p>
   </section>`;
 }
 
@@ -51,7 +60,7 @@ export function renderDesk(data, portfolio) {
   const trades=data.cloud_simulation?.trades||[];
   const up=env.advancers||0,down=env.decliners||0, ratio=100*up/(up+down||1);
   const stamp=String(data.generated_at||"").slice(5,16).replace("T"," ");
-  $("quoteStamp").textContent="行情 "+data.as_of_date+"　·　更新 "+stamp+"　·　沪深主板";
+  $("quoteStamp").textContent="主板行情 "+data.as_of_date.slice(5)+" · 更新 "+stamp;
   const alert=$("dataAlert");
   alert.hidden=!source.fallback&&!source.degraded;
   alert.textContent=source.fallback?"行情刷新失败 · 展示上次有效数据，模拟成交与学习已暂停":

@@ -1,4 +1,4 @@
-const CACHE_NAME = "a-share-li-v31";
+const CACHE_NAME = "a-share-li-v32";
 const CACHE_ASSETS = [
   "./",
   "./index.html",

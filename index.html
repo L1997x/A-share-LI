@@ -248,12 +248,17 @@
       <section class="review-panel workspace-section" data-view-section="review">
         <div class="section-head">
           <div>
-            <h2>回访中心</h2>
-            <p>这里保留所有历史推荐，并按推荐后收益率从高到低排行。即使某只股票不在最新推荐池里，也会继续跟踪表现。</p>
+            <h2>历史推荐</h2>
+            <p>按首次入池价计算涨跌，包含已调出的股票。未扣交易费用。</p>
           </div>
           <span id="reviewCount" class="section-badge">-</span>
         </div>
+        <div class="review-tools">
+          <input type="search" id="reviewQuery" aria-label="搜索股票名称或代码" placeholder="搜索股票名称或代码" />
+          <select id="reviewSort" aria-label="回访排序"><option value="best">涨幅优先</option><option value="worst">跌幅优先</option><option value="new">最新入池</option><option value="active">仅当前池</option></select>
+        </div>
         <div id="reviewList" class="review-list"></div>
+        <button type="button" class="ghost-button" id="moreReviews">显示更多</button>
       </section>
 
       <section class="model-panel workspace-section" data-view-section="model">
@@ -287,7 +292,7 @@
           <span class="status-pill"></span>
         </button>
         <div class="metrics">
-          <div><span>收盘价</span><strong class="close-price"></strong></div>
+          <div><span>快照价</span><strong class="close-price"></strong></div>
           <div><span>买入信号</span><strong class="buy-signal"></strong></div>
           <div><span>趋势</span><strong class="trend-status"></strong></div>
           <div><span>当前可买价</span><strong class="buy-price"></strong></div>
@@ -342,7 +347,7 @@
           <strong class="review-first"></strong>
         </div>
         <div>
-          <span>状态</span>
+          <span>距跟踪高点</span>
           <strong class="review-status"></strong>
         </div>
       </article>

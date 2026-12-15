@@ -649,57 +649,12 @@ def fetch_fund_flow_rank(horizon: str) -> dict[str, dict[str, Any]]:
     return result
 
 
-def ths_fund_headers() -> dict[str, str]:
-    from akshare.stock_feature import stock_fund_flow as ths_mod
-
-    js_code = ths_mod.py_mini_racer.MiniRacer()
-    js_code.eval(ths_mod._get_file_content_ths("ths.js"))
-    v_code = js_code.call("v")
-    return {
-        "Accept": "text/html, */*; q=0.01",
-        "Accept-Encoding": "gzip, deflate",
-        "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-        "Cache-Control": "no-cache",
-        "Connection": "keep-alive",
-        "hexin-v": v_code,
-        "Host": "data.10jqka.com.cn",
-        "Pragma": "no-cache",
-        "Referer": "http://data.10jqka.com.cn/funds/hyzjl/",
-        "User-Agent": "Mozilla/5.0",
-        "X-Requested-With": "XMLHttpRequest",
-    }
-
-
 def fetch_ths_fund_flow_rank(horizon: str) -> dict[str, dict[str, Any]]:
-    from bs4 import BeautifulSoup
-    from io import StringIO
-
-    url_map = {
-        "today": "http://data.10jqka.com.cn/funds/ggzjl/field/zdf/order/desc/page/{}/ajax/1/free/1/",
-        "5d": "http://data.10jqka.com.cn/funds/ggzjl/board/5/field/zdf/order/desc/page/{}/ajax/1/free/1/",
-    }
-    url_template = url_map[horizon]
-    first = requests.get(url_template.format(1), headers=ths_fund_headers(), timeout=20)
-    first.raise_for_status()
-    soup = BeautifulSoup(first.text, features="lxml")
-    page_info = soup.find(name="span", attrs={"class": "page_info"})
-    total_pages = int(page_info.text.split("/")[1]) if page_info and "/" in page_info.text else 1
-    frames = []
-    for page in range(1, total_pages + 1):
-        if page == 1:
-            text = first.text
-        else:
-            response = requests.get(url_template.format(page), headers=ths_fund_headers(), timeout=20)
-            response.raise_for_status()
-            text = response.text
-        tables = pd.read_html(StringIO(text))
-        if tables:
-            frames.append(tables[0])
-
-    if not frames:
-        raise RuntimeError("Tonghuashun fund flow returned no tables")
-
-    df = pd.concat(frames, ignore_index=True)
+    import akshare as ak
+    fetch = getattr(ak, "stock_fund_flow_individual_ths", None) or ak.stock_fund_flow_individual
+    df = fetch(symbol={"today": "即时", "5d": "5日排行"}[horizon])
+    if df.empty:
+        raise RuntimeError("同花顺个股资金流为空")
     result: dict[str, dict[str, Any]] = {}
     for index, row in df.iterrows():
         code = normalize_code(row.get("股票代码"))
@@ -713,13 +668,13 @@ def fetch_ths_fund_flow_rank(horizon: str) -> dict[str, dict[str, Any]]:
             },
         )
         if horizon == "today":
-            net = parse_cn_money(row.get("净额(元)"))
-            amount = parse_cn_money(row.get("成交额(元)"))
+            net = parse_cn_money(row.get("净额"))
+            amount = parse_cn_money(row.get("成交额"))
             record["fund_today_main_net"] = net
             record["fund_today_main_net_pct"] = (net / amount * 100) if net is not None and amount else None
             record["today_rank"] = int(index + 1)
         else:
-            record["fund_5d_main_net"] = parse_cn_money(row.get("资金流入净额(元)"))
+            record["fund_5d_main_net"] = parse_cn_money(row.get("资金流入净额"))
             record["five_day_rank"] = int(index + 1)
     return result
 
@@ -748,6 +703,19 @@ def fetch_market_fund_flow() -> tuple[dict[str, dict[str, Any]], dict[str, Any]]
         provider = "Tonghuashun"
         merged, fetched, ths_warnings = collect(fetch_ths_fund_flow_rank, "Tonghuashun")
         warnings.extend(ths_warnings)
+    elif len(fetched) < 2:
+        for horizon in sorted({"today", "5d"} - set(fetched)):
+            try:
+                supplement = fetch_ths_fund_flow_rank(horizon)
+            except Exception as exc:
+                warnings.append(f"资金流Tonghuashun-{horizon}获取失败：{compact_error(exc)}")
+                continue
+            provider = "Eastmoney + Tonghuashun"
+            for code, record in supplement.items():
+                dest = merged.setdefault(code, {})
+                record["fund_flow_source"] = provider if dest else "Tonghuashun"
+                dest.update(record)
+            fetched.append(horizon)
 
     return merged, {
         "source": provider,
@@ -4133,7 +4101,9 @@ def analyze_candidate(candidate: Candidate, live_quote: dict[str, Any] | None = 
     ma60 = float(trend_meta.pop("ma60"))
     high20 = float(high.tail(20).max())
     low20 = float(low.tail(20).min())
-    previous_high_window = high.iloc[-21:-1] if len(high) > 1 else high.tail(1)
+    prior_count = 1 if daily_as_of_date == as_of_date else 0
+    prior_bars = df.iloc[:-1] if prior_count else df
+    previous_high_window = prior_bars.high.tail(20)
     previous_high20 = float(previous_high_window.max()) if not previous_high_window.empty else high20
     pct60 = (latest_close / float(close.iloc[-60]) - 1) * 100 if len(close) >= 60 else None
 
@@ -4297,12 +4267,13 @@ def analyze_candidate(candidate: Candidate, live_quote: dict[str, Any] | None = 
         "live_quote_snapshot_at": live_quote.get("live_quote_snapshot_at"),
         "live_quote_price": round_or_none(live_close),
         **{k: live_quote.get(k) for k in ("live_quote_time", "ask", "bid", "volume", "quote_status")},
-        "rs_returns": {str(n): round((latest_close / float(close.iloc[-n-1]) - 1)*100, 3)
-                       for n in (5, 20, 60, 120) if len(close) > n and close.iloc[-n-1] > 0},
+        "rs_returns": {str(n): round((latest_close / float(prior_bars.close.iloc[-n]) - 1)*100, 3)
+                       for n in (5, 20, 60, 120) if len(prior_bars) >= n and prior_bars.close.iloc[-n] > 0},
         "prior_high": round_or_none(previous_high20),
         "prior_close": round_or_none(close.iloc[-2] if daily_as_of_date == as_of_date else close.iloc[-1]),
-        "recent_low": round_or_none(low.tail(4).min()),
-        "volume_ratio": round_or_none(float(df.volume.iloc[-1]) / max(float(df.volume.iloc[-21:-1].mean()), 1)) if "volume" in df else None,
+        "recent_low": round_or_none(min(float(prior_bars.low.tail(3).min()), live_quote.get("low") or latest_close)),
+        "volume_ratio": round_or_none(float(live_quote["volume"]) / max(float(prior_bars.volume.tail(20).mean()), 1))
+                        if live_quote.get("volume") and "volume" in df else None,
         "ma20": round_or_none(ma20),
         "ma60": round_or_none(ma60),
         "atr14": round_or_none(atr14),
@@ -4485,7 +4456,7 @@ def build_payload(positions=None) -> dict[str, Any]:
     review_payload = build_review_center(rows, as_of_date, quotes)
     signal_at = datetime.now(CN_TZ)
     if clock.session(signal_at) and expected == signal_at.date().isoformat():
-        time.sleep(4)
+        time.sleep(7)
         quotes, quote_errors = fetch_sina_live_quotes(sorted(original | set(positions)))
         errors.extend(quote_errors)
     update_quotes(rows + research_rows + list(holdings.values()), quotes)

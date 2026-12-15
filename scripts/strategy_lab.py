@@ -120,7 +120,25 @@ def summary(key, account, marks):
             "closed": len(pnl), "win_pct": round(100 * len(wins) / len(pnl), 2) if pnl else None,
             "payoff": round(mean(wins) / mean(losses), 2) if wins and losses else None,
             "fees": round(sum(t["fees"]["total"] for t in state["trades"]), 2),
-            "names": [p["name"] for p in pos.values()], "signals": account["signals"]}
+            "names": [p["name"] for p in pos.values()], "signals": account["signals"],
+            "recent": [{k: t.get(k) for k in ("code","name","type","at","signalAt","quoteAt","price","quantity","reason","realizedPnl")}
+                       for t in state["trades"][:5]]}
+
+
+def compare_feedback(rows):
+    """A paired diagnostic only. Do not switch the production strategy."""
+    by_key = {r["key"]: r for r in rows}
+    base, trial = by_key["E"], by_key["F"]
+    metrics = ("return_pct", "return_20", "return_60")
+    if any(r.get(k) is None for r in (base, trial) for k in metrics):
+        return "等待完整的 20 日与 60 日对照数据"
+    if min(base["closed"], trial["closed"]) < 20:
+        return "等待 E、F 各完成至少 20 笔交易"
+    if trial["return_pct"] <= 0 or any(trial[k] <= base[k] for k in metrics):
+        return "反馈排序暂未同时实现累计盈利和多周期超额收益"
+    if trial["max_drawdown_pct"] > base["max_drawdown_pct"]:
+        return "反馈排序收益较高，但最大回撤更大"
+    return "反馈排序通过初筛，继续独立验证"
 
 
 def advance(payload, lab):
@@ -171,6 +189,7 @@ def advance(payload, lab):
             base = prior.get(row["key"])
             row[f"return_{period}"] = round(100 * (row["equity"]/base - 1), 2) if base and row["equity"] else None
     comparison = {"start": lab["start"], "rows": result, "cap": cap, "rs_count": len(ranks),
+                  "feedback_review": compare_feedback(result),
                   "sectors": len(sectors), "benchmarks": benchmarks, "sessions": len(lab["daily"])}
     lab["last"] = payload["generated_at"]
     lab["comparison"] = payload["strategy_comparison"] = comparison

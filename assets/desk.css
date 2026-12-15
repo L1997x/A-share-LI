@@ -53,6 +53,9 @@ main{padding-top:0}
 .compare details[open],.compare summary:hover{background:#f7f9ff}
 .compare-note,.account-info{padding:12px 8px 0}
 .account-info{font-size:13px;line-height:1.85;color:#425773;padding:4px 12px 14px}
+.fill-line{display:grid;gap:2px;border-top:1px solid #d9e1f4;margin-top:10px;padding:8px 0;font-size:12px}
+.test-progress{color:#385584;font-size:13px;line-height:1.7;background:#f2f6ff;border-radius:9px;margin-top:10px;padding:8px 12px}
+@media(max-width:430px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{font-size:13px}}
 .compare-note{border-top:1px solid var(--line)}
 .market-tile,.simulation-module,.review-row,.simulation-row,.metrics>div{border-radius:11px;box-shadow:none}
 .market-panel .module-kicker{display:none}
@@ -67,6 +70,21 @@ footer{padding:14px 0;text-align:center}
 .rules article{background:var(--bg);border-radius:12px;padding:18px}
 .rules b{color:var(--brand)}
 .model-panel h2:not(:first-child){margin-top:28px}
+.return-positive{color:var(--red)}
+.return-negative{color:var(--green)}
+.stock-card .metrics{background:white;gap:0;padding:6px 8px}
+.stock-card .metrics>div{background:white;padding:9px 10px}
+.stock-card .metrics>div:last-child{grid-column:span 2}
+.stock-card .status-pill::after{content:"  ﹀";font-size:11px}
+.stock-list{align-items:start}
+.review-tools{display:flex;gap:10px;margin:12px 0}
+.review-tools input,.review-tools select{min-width:0;padding:11px;border:1px solid #cdd6e7;border-radius:10px;color:var(--text);font:inherit;font-size:14px;background:white;min-height:44px}
+.review-tools input{flex:1}
+.review-row{background:white;border-radius:0;padding:16px;gap:12px;font-size:14px}
+.review-more{grid-column:1/-1;color:var(--muted);line-height:1.7;font-size:13px}
+.review-more summary{color:var(--brand)}
+#moreReviews{margin-top:16px;width:100%;min-height:44px}
+.simulation-module .simulation-list,.auto-log-panel .simulation-list{max-height:370px;overflow:auto}
 @media(max-width:1120px){
 :root{--rail:172px}
 .rail{padding-inline:10px}.wordmark{font-size:16px}
