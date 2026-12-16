@@ -1791,8 +1791,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-16T09:58:31+08:00|2026-12-16|10点早盘接入",
+  "lastAutoRunKey": "2026-12-16T13:29:04+08:00|2026-12-16|13:30午后买入复检",
   "autoLog": [
+    {
+      "runKey": "2026-12-16T13:29:04+08:00|2026-12-16|13:30午后买入复检",
+      "at": "2026-12-16T13:29:04+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-16T09:58:31+08:00|2026-12-16|10点早盘接入",
       "at": "2026-12-16T09:58:31+08:00",
@@ -2496,19 +2513,6 @@
     {
       "runKey": "2026-11-09T22:04:08+08:00|2026-11-09|20点次日关注",
       "at": "2026-11-09T22:04:08+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：上海沪工(watch)、雪人集团(watch)、邮储银行(watch)"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-11-09T19:56:39+08:00|2026-11-09|20点次日关注",
-      "at": "2026-11-09T19:56:39+08:00",
       "tradeDate": "2026-11-09",
       "phase": "20点次日关注",
       "phaseKey": "evening_watch",
@@ -3476,102 +3480,6 @@
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
       "targetPositionPct": 0.1,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "601658-2026-11-09T23:13:23+08:00|2026-11-09|23:10隔夜外盘复核",
-      "code": "601658",
-      "name": "邮储银行",
-      "status": "cancelled",
-      "signalDate": "2026-11-09",
-      "signalPhase": "overnight_watch",
-      "createdRunKey": "2026-11-09T23:13:23+08:00|2026-11-09|23:10隔夜外盘复核",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-11-10",
-      "plannedEntryPrice": 5.35,
-      "maxBuyPrice": 5.55,
-      "noChasePrice": 6.19,
-      "score": 8.1,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金平稳",
-      "globalMarketLabel": "外盘明显支持",
-      "contextPositionMultiplier": 1.0,
-      "feedbackPositionMultiplier": 1.0,
-      "feedbackEvidenceLevel": "strong",
-      "entryEvidenceLevel": "insufficient",
-      "planType": "watch",
-      "targetPositionPct": 0.1,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "603131-2026-11-09T13:27:31+08:00|2026-11-09|13:30午后买入复检",
-      "code": "603131",
-      "name": "上海沪工",
-      "status": "cancelled",
-      "signalDate": "2026-11-09",
-      "signalPhase": "morning_entry",
-      "createdRunKey": "2026-11-09T13:27:31+08:00|2026-11-09|13:30午后买入复检",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-11-10",
-      "plannedEntryPrice": 14.14,
-      "maxBuyPrice": 14.15,
-      "noChasePrice": 20.48,
-      "score": 8.8,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏暖",
-      "globalMarketLabel": "外盘偏暖",
-      "contextPositionMultiplier": 1.0,
-      "feedbackPositionMultiplier": 0.7,
-      "feedbackEvidenceLevel": "strong",
-      "entryEvidenceLevel": "usable",
-      "planType": "watch",
-      "targetPositionPct": 0.06999999999999999,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "002639-2026-11-09T13:27:31+08:00|2026-11-09|13:30午后买入复检",
-      "code": "002639",
-      "name": "雪人集团",
-      "status": "cancelled",
-      "signalDate": "2026-11-09",
-      "signalPhase": "morning_entry",
-      "createdRunKey": "2026-11-09T13:27:31+08:00|2026-11-09|13:30午后买入复检",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-11-10",
-      "plannedEntryPrice": 13.59,
-      "maxBuyPrice": 14.15,
-      "noChasePrice": 17.32,
-      "score": 8.7,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏暖",
-      "globalMarketLabel": "外盘偏暖",
-      "contextPositionMultiplier": 1.0,
-      "feedbackPositionMultiplier": 0.7,
-      "feedbackEvidenceLevel": "strong",
-      "entryEvidenceLevel": "usable",
-      "planType": "watch",
-      "targetPositionPct": 0.06999999999999999,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
@@ -19240,7 +19148,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 846,
+    "snapshotsProcessed": 847,
     "plansCreated": 1497,
     "buyChecks": 1888,
     "buysExecuted": 39,
@@ -19258,7 +19166,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 241
     },
-    "lastRunAt": "2026-12-16T09:58:31+08:00",
+    "lastRunAt": "2026-12-16T13:29:04+08:00",
     "lastRunSummary": "当前没有符合资金和风控约束的新计划；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
