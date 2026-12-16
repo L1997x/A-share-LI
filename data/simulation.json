@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-16T14:27:53+08:00|2026-12-16|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+      "at": "2026-12-16T19:59:01+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：拓普集团(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-16T14:27:53+08:00|2026-12-16|14:30尾盘风控",
       "at": "2026-12-16T14:27:53+08:00",
@@ -2513,22 +2526,41 @@
           "summary": "云端买入浙江荣泰200股，成交67.13"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-09T23:13:23+08:00|2026-11-09|23:10隔夜外盘复核",
-      "at": "2026-11-09T23:13:23+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：上海沪工(watch)、雪人集团(watch)、邮储银行(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
+    {
+      "id": "601689-2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+      "code": "601689",
+      "name": "拓普集团",
+      "status": "pending",
+      "signalDate": "2026-12-16",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-17",
+      "plannedEntryPrice": 47.84,
+      "maxBuyPrice": 49.72,
+      "noChasePrice": 59.71,
+      "score": 8.6,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金偏冷",
+      "globalMarketLabel": "外盘中性",
+      "contextPositionMultiplier": 0.843,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.0843,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
     {
       "id": "002472-2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
       "code": "002472",
@@ -3492,6 +3524,24 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-601689-2026-12-16T19:59:01+08:00",
+      "at": "2026-12-16T19:59:01+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601689",
+      "name": "拓普集团",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 47.84,
+      "maxBuyPrice": 49.72,
+      "noChasePrice": 59.71,
+      "validUntilDate": "2026-12-17",
+      "score": 8.6
+    },
     {
       "id": "buy_cancelled-601985-2026-12-16T09:58:31+08:00",
       "at": "2026-12-16T09:58:31+08:00",
@@ -5207,24 +5257,6 @@
       "plannedEntryPrice": 7.83,
       "maxBuyPrice": 7.9,
       "score": 8.6
-    },
-    {
-      "id": "buy_plan_created-002343-2026-11-10T14:26:39+08:00",
-      "at": "2026-11-10T14:26:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002343",
-      "name": "慈文传媒",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 8.4,
-      "maxBuyPrice": 8.71,
-      "noChasePrice": 11.55,
-      "validUntilDate": "2026-11-11",
-      "score": 7.5
     }
   ],
   "exitReviews": [
@@ -5245,19 +5277,28 @@
       "entryAt": "2026-11-11T13:26:23+08:00",
       "entryPrice": 5.37,
       "entryReason": "明确可买信号验证通过",
-      "dailyPrices": {},
+      "dailyPrices": {
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 4.67,
+          "returnPct": -2.708,
+          "phase": "evening_watch",
+          "finalized": true
+        }
+      },
       "milestones": {
         "3": null,
         "5": null,
         "20": null,
         "30": null
       },
-      "observedTradingDays": 0,
-      "currentDate": null,
-      "currentPrice": null,
-      "currentReturnPct": null,
-      "maxPostExitReturnPct": null,
-      "minPostExitReturnPct": null,
+      "observedTradingDays": 1,
+      "currentDate": "2026-12-16",
+      "currentPrice": 4.67,
+      "currentReturnPct": -2.708,
+      "maxPostExitReturnPct": -2.708,
+      "minPostExitReturnPct": -2.708,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
       "modelAction": "样本尚未成熟，不调整卖出参数。",
@@ -5296,6 +5337,14 @@
           "returnPct": -4.271,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 66.72,
+          "returnPct": 3.25,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5304,11 +5353,11 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 2,
-      "currentDate": "2026-12-15",
-      "currentPrice": 61.86,
-      "currentReturnPct": -4.271,
-      "maxPostExitReturnPct": -4.271,
+      "observedTradingDays": 3,
+      "currentDate": "2026-12-16",
+      "currentPrice": 66.72,
+      "currentReturnPct": 3.25,
+      "maxPostExitReturnPct": 3.25,
       "minPostExitReturnPct": -6.809,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
@@ -5348,6 +5397,14 @@
           "returnPct": -3.992,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 58.4,
+          "returnPct": -6.38,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5356,12 +5413,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 2,
-      "currentDate": "2026-12-15",
-      "currentPrice": 59.89,
-      "currentReturnPct": -3.992,
+      "observedTradingDays": 3,
+      "currentDate": "2026-12-16",
+      "currentPrice": 58.4,
+      "currentReturnPct": -6.38,
       "maxPostExitReturnPct": 4.056,
-      "minPostExitReturnPct": -3.992,
+      "minPostExitReturnPct": -6.38,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
       "modelAction": "样本尚未成熟，不调整卖出参数。",
@@ -5424,6 +5481,14 @@
           "returnPct": -4.098,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 16.63,
+          "returnPct": -5.35,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5438,12 +5503,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 5,
-      "currentDate": "2026-12-15",
-      "currentPrice": 16.85,
-      "currentReturnPct": -4.098,
+      "observedTradingDays": 6,
+      "currentDate": "2026-12-16",
+      "currentPrice": 16.63,
+      "currentReturnPct": -5.35,
       "maxPostExitReturnPct": -1.366,
-      "minPostExitReturnPct": -4.382,
+      "minPostExitReturnPct": -5.35,
       "latestMatureHorizon": 3,
       "qualityLabel": "卖出合理",
       "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
@@ -5530,6 +5595,14 @@
           "returnPct": 8.864,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 92.63,
+          "returnPct": 6.081,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5548,17 +5621,23 @@
           "returnPct": -1.844
         },
         "20": null,
-        "30": null
+        "30": {
+          "horizon": 30,
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 92.63,
+          "returnPct": 6.081
+        }
       },
-      "observedTradingDays": 8,
-      "currentDate": "2026-12-15",
-      "currentPrice": 95.06,
-      "currentReturnPct": 8.864,
+      "observedTradingDays": 9,
+      "currentDate": "2026-12-16",
+      "currentPrice": 92.63,
+      "currentReturnPct": 6.081,
       "maxPostExitReturnPct": 8.864,
       "minPostExitReturnPct": -2.096,
-      "latestMatureHorizon": 5,
-      "qualityLabel": "卖出合理",
-      "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
+      "latestMatureHorizon": 30,
+      "qualityLabel": "偏早卖出",
+      "modelAction": "同类退出可能偏敏感，成熟样本足够后降低卖出敏感度。",
       "feedbackEligible": true
     },
     {
@@ -5642,6 +5721,14 @@
           "returnPct": 17.587,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-16": {
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 24.42,
+          "returnPct": 13.318,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5660,17 +5747,23 @@
           "returnPct": -3.155
         },
         "20": null,
-        "30": null
+        "30": {
+          "horizon": 30,
+          "date": "2026-12-16",
+          "at": "2026-12-16T19:59:01+08:00",
+          "price": 24.42,
+          "returnPct": 13.318
+        }
       },
-      "observedTradingDays": 8,
-      "currentDate": "2026-12-15",
-      "currentPrice": 25.34,
-      "currentReturnPct": 17.587,
+      "observedTradingDays": 9,
+      "currentDate": "2026-12-16",
+      "currentPrice": 24.42,
+      "currentReturnPct": 13.318,
       "maxPostExitReturnPct": 17.587,
       "minPostExitReturnPct": -4.872,
-      "latestMatureHorizon": 5,
-      "qualityLabel": "卖出合理",
-      "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
+      "latestMatureHorizon": 30,
+      "qualityLabel": "明显卖早",
+      "modelAction": "卖出后继续大幅上涨，成熟样本足够后放宽对应退出条件。",
       "feedbackEligible": true
     },
     {
@@ -18958,11 +19051,11 @@
       },
       {
         "horizon": 30,
-        "sampleCount": 25,
-        "avgPostExitReturnPct": -6.073,
-        "medianPostExitReturnPct": -6.538,
-        "prematureExitRatePct": 24.0,
-        "avoidedLossRatePct": 56.0
+        "sampleCount": 27,
+        "avgPostExitReturnPct": -4.905,
+        "medianPostExitReturnPct": -3.429,
+        "prematureExitRatePct": 29.6,
+        "avoidedLossRatePct": 51.9
       }
     ],
     "reasonStats": [
@@ -19075,11 +19168,11 @@
           },
           {
             "horizon": 30,
-            "sampleCount": 20,
-            "avgPostExitReturnPct": -6.135,
-            "medianPostExitReturnPct": -6.788,
-            "prematureExitRatePct": 25.0,
-            "avoidedLossRatePct": 65.0
+            "sampleCount": 22,
+            "avgPostExitReturnPct": -4.695,
+            "medianPostExitReturnPct": -6.584,
+            "prematureExitRatePct": 31.8,
+            "avoidedLossRatePct": 59.1
           }
         ]
       },
@@ -19152,8 +19245,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 848,
-    "plansCreated": 1497,
+    "snapshotsProcessed": 849,
+    "plansCreated": 1498,
     "buyChecks": 1888,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19170,8 +19263,8 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 241
     },
-    "lastRunAt": "2026-12-16T14:27:53+08:00",
-    "lastRunSummary": "当前没有符合资金和风控约束的新计划；本次买入复检未成交，原因已写入决策复盘",
+    "lastRunAt": "2026-12-16T19:59:01+08:00",
+    "lastRunSummary": "更新云端计划1只：拓普集团(watch)",
     "blockedMarks": []
   }
 }
