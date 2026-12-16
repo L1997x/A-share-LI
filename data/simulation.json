@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+  "lastAutoRunKey": "2026-12-16T20:22:37+08:00|2026-12-16|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-16T20:22:37+08:00|2026-12-16|14:30尾盘风控",
+      "at": "2026-12-16T20:22:37+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：拓普集团(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
       "at": "2026-12-16T19:59:01+08:00",
@@ -2505,44 +2518,23 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-10T09:56:39+08:00|2026-11-10|10点早盘接入",
-      "at": "2026-11-10T09:56:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划8只：日盈电子(executable)、浙江荣泰(executable)、天下秀(trial)、阳光乳业(trial)、万向钱潮(trial)、风语筑(watch)、掌阅科技(watch)、永创智能(watch)"
-        },
-        {
-          "type": "buy",
-          "summary": "云端买入日盈电子300股，成交59.92"
-        },
-        {
-          "type": "buy",
-          "summary": "云端买入浙江荣泰200股，成交67.13"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "601689-2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+      "id": "601689-2026-12-16T20:22:37+08:00|2026-12-16|14:30尾盘风控",
       "code": "601689",
       "name": "拓普集团",
       "status": "pending",
       "signalDate": "2026-12-16",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-16T19:59:01+08:00|2026-12-16|20点次日关注",
+      "signalPhase": "afternoon_risk",
+      "createdRunKey": "2026-12-16T20:22:37+08:00|2026-12-16|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-17",
-      "plannedEntryPrice": 47.84,
-      "maxBuyPrice": 49.72,
+      "plannedEntryPrice": 47.86,
+      "maxBuyPrice": 49.75,
       "noChasePrice": 59.71,
-      "score": 8.6,
+      "score": 8.7,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -3524,6 +3516,24 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-601689-2026-12-16T20:22:37+08:00",
+      "at": "2026-12-16T20:22:37+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601689",
+      "name": "拓普集团",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 47.86,
+      "maxBuyPrice": 49.75,
+      "noChasePrice": 59.71,
+      "validUntilDate": "2026-12-17",
+      "score": 8.7
+    },
     {
       "id": "buy_plan_created-601689-2026-12-16T19:59:01+08:00",
       "at": "2026-12-16T19:59:01+08:00",
@@ -5241,22 +5251,6 @@
       "plannedEntryPrice": 13.03,
       "maxBuyPrice": 13.64,
       "score": 8.0
-    },
-    {
-      "id": "buy_deferred-002354-2026-11-10T14:26:39+08:00",
-      "at": "2026-11-10T14:26:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "002354",
-      "name": "天娱数科",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 7.83,
-      "maxBuyPrice": 7.9,
-      "score": 8.6
     }
   ],
   "exitReviews": [
@@ -19245,8 +19239,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 849,
-    "plansCreated": 1498,
+    "snapshotsProcessed": 850,
+    "plansCreated": 1499,
     "buyChecks": 1888,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19263,7 +19257,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 241
     },
-    "lastRunAt": "2026-12-16T19:59:01+08:00",
+    "lastRunAt": "2026-12-16T20:22:37+08:00",
     "lastRunSummary": "更新云端计划1只：拓普集团(watch)",
     "blockedMarks": []
   }
