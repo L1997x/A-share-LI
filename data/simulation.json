@@ -1791,8 +1791,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
+  "lastAutoRunKey": "2026-12-16T09:58:31+08:00|2026-12-16|10点早盘接入",
   "autoLog": [
+    {
+      "runKey": "2026-12-16T09:58:31+08:00|2026-12-16|10点早盘接入",
+      "at": "2026-12-16T09:58:31+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
       "at": "2026-12-15T23:15:51+08:00",
@@ -2501,19 +2518,6 @@
           "summary": "更新云端计划3只：上海沪工(watch)、雪人集团(watch)、邮储银行(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-09T19:26:19+08:00|2026-11-09|14:30尾盘风控",
-      "at": "2026-11-09T19:26:19+08:00",
-      "tradeDate": "2026-11-09",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
@@ -2521,7 +2525,7 @@
       "id": "002472-2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
       "code": "002472",
       "name": "双环传动",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-15",
       "signalPhase": "overnight_watch",
       "createdRunKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
@@ -2545,7 +2549,7 @@
       "planType": "watch",
       "targetPositionPct": 0.08760000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "模型或接入安全层硬拦截",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2553,7 +2557,7 @@
       "id": "003816-2026-12-15T14:29:19+08:00|2026-12-15|14:30尾盘风控",
       "code": "003816",
       "name": "中国广核",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-15",
       "signalPhase": "afternoon_risk",
       "createdRunKey": "2026-12-15T14:29:19+08:00|2026-12-15|14:30尾盘风控",
@@ -2577,7 +2581,7 @@
       "planType": "watch",
       "targetPositionPct": 0.09060000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2585,7 +2589,7 @@
       "id": "601985-2026-12-15T14:29:19+08:00|2026-12-15|14:30尾盘风控",
       "code": "601985",
       "name": "中国核电",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-15",
       "signalPhase": "afternoon_risk",
       "createdRunKey": "2026-12-15T14:29:19+08:00|2026-12-15|14:30尾盘风控",
@@ -2609,7 +2613,7 @@
       "planType": "watch",
       "targetPositionPct": 0.09060000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3576,6 +3580,38 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-601985-2026-12-16T09:58:31+08:00",
+      "at": "2026-12-16T09:58:31+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "601985",
+      "name": "中国核电",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 9.7,
+      "maxBuyPrice": 9.76,
+      "score": 7.7
+    },
+    {
+      "id": "buy_cancelled-003816-2026-12-16T09:58:31+08:00",
+      "at": "2026-12-16T09:58:31+08:00",
+      "tradeDate": "2026-12-16",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "003816",
+      "name": "中国广核",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 4.68,
+      "maxBuyPrice": 4.72,
+      "score": 7.9
+    },
     {
       "id": "buy_plan_created-002472-2026-12-15T23:15:51+08:00",
       "at": "2026-12-15T23:15:51+08:00",
@@ -5277,42 +5313,6 @@
       "noChasePrice": 11.55,
       "validUntilDate": "2026-11-11",
       "score": 7.5
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T14:26:39+08:00",
-      "at": "2026-11-10T14:26:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 13.03,
-      "maxBuyPrice": 13.64,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.0
-    },
-    {
-      "id": "buy_plan_created-002354-2026-11-10T14:26:39+08:00",
-      "at": "2026-11-10T14:26:39+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002354",
-      "name": "天娱数科",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 7.83,
-      "maxBuyPrice": 7.9,
-      "noChasePrice": 9.36,
-      "validUntilDate": "2026-11-11",
-      "score": 8.6
     }
   ],
   "exitReviews": [
@@ -19240,9 +19240,9 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 845,
+    "snapshotsProcessed": 846,
     "plansCreated": 1497,
-    "buyChecks": 1885,
+    "buyChecks": 1888,
     "buysExecuted": 39,
     "sellsExecuted": 39,
     "waitReasonCounts": {
@@ -19254,12 +19254,12 @@
       "快照价格高于最高买入触发价": 7
     },
     "cancelReasonCounts": {
-      "模型或接入安全层硬拦截": 31,
+      "模型或接入安全层硬拦截": 32,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 239
+      "股票已调出最新池，取消旧买入计划": 241
     },
-    "lastRunAt": "2026-12-15T23:15:51+08:00",
-    "lastRunSummary": "更新云端计划1只：双环传动(watch)",
+    "lastRunAt": "2026-12-16T09:58:31+08:00",
+    "lastRunSummary": "当前没有符合资金和风控约束的新计划；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
