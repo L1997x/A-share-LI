@@ -1791,8 +1791,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-16T23:15:12+08:00|2026-12-16|23:10隔夜外盘复核",
+  "lastAutoRunKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
   "autoLog": [
+    {
+      "runKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
+      "at": "2026-12-17T09:58:09+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：宁波东力(watch)"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-16T23:15:12+08:00|2026-12-16|23:10隔夜外盘复核",
       "at": "2026-12-16T23:15:12+08:00",
@@ -2497,27 +2514,46 @@
           "summary": "更新云端计划4只：天下秀(trial)、风语筑(watch)、城市传媒(watch)、天娱数科(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-10T16:54:20+08:00|2026-11-10|14:30尾盘风控",
-      "at": "2026-11-10T16:54:20+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划4只：天下秀(trial)、风语筑(watch)、城市传媒(watch)、天娱数科(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
+      "id": "002164-2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
+      "code": "002164",
+      "name": "宁波东力",
+      "status": "pending",
+      "signalDate": "2026-12-17",
+      "signalPhase": "morning_entry",
+      "createdRunKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-18",
+      "plannedEntryPrice": 21.04,
+      "maxBuyPrice": 23.42,
+      "noChasePrice": 30.44,
+      "score": 7.9,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金平稳",
+      "globalMarketLabel": "外盘偏暖",
+      "contextPositionMultiplier": 0.989,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.0989,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
+    {
       "id": "601689-2026-12-16T23:15:12+08:00|2026-12-16|23:10隔夜外盘复核",
       "code": "601689",
       "name": "拓普集团",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-16",
       "signalPhase": "overnight_watch",
       "createdRunKey": "2026-12-16T23:15:12+08:00|2026-12-16|23:10隔夜外盘复核",
@@ -2541,7 +2577,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0843,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3508,6 +3544,56 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-601689-2026-12-17T09:58:09+08:00",
+      "at": "2026-12-17T09:58:09+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "601689",
+      "name": "拓普集团",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 47.88,
+      "maxBuyPrice": 49.76,
+      "score": 8.7
+    },
+    {
+      "id": "buy_deferred-002164-2026-12-17T09:58:09+08:00",
+      "at": "2026-12-17T09:58:09+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_deferred",
+      "status": "pending",
+      "code": "002164",
+      "name": "宁波东力",
+      "summary": "继续观察",
+      "reason": "观察计划尚未升级为可执行信号",
+      "plannedEntryPrice": 21.04,
+      "maxBuyPrice": 23.42,
+      "score": 7.9
+    },
+    {
+      "id": "buy_plan_created-002164-2026-12-17T09:58:09+08:00",
+      "at": "2026-12-17T09:58:09+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002164",
+      "name": "宁波东力",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 21.04,
+      "maxBuyPrice": 23.42,
+      "noChasePrice": 30.44,
+      "validUntilDate": "2026-12-18",
+      "score": 7.9
+    },
     {
       "id": "buy_plan_created-601689-2026-12-16T23:15:12+08:00",
       "at": "2026-12-16T23:15:12+08:00",
@@ -5195,60 +5281,6 @@
       "noChasePrice": 11.55,
       "validUntilDate": "2026-11-11",
       "score": 7.5
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T15:50:54+08:00",
-      "at": "2026-11-10T15:50:54+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 13.03,
-      "maxBuyPrice": 13.64,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.0
-    },
-    {
-      "id": "buy_plan_created-600229-2026-11-10T15:50:54+08:00",
-      "at": "2026-11-10T15:50:54+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600229",
-      "name": "城市传媒",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 5.76,
-      "maxBuyPrice": 5.96,
-      "noChasePrice": 7.08,
-      "validUntilDate": "2026-11-11",
-      "score": 8.4
-    },
-    {
-      "id": "buy_plan_created-600556-2026-11-10T15:50:54+08:00",
-      "at": "2026-11-10T15:50:54+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600556",
-      "name": "天下秀",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 4.79,
-      "maxBuyPrice": 5.21,
-      "noChasePrice": 5.8,
-      "validUntilDate": "2026-11-11",
-      "score": 8.9
     }
   ],
   "exitReviews": [
@@ -19237,13 +19269,13 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 853,
-    "plansCreated": 1502,
-    "buyChecks": 1888,
+    "snapshotsProcessed": 854,
+    "plansCreated": 1503,
+    "buyChecks": 1890,
     "buysExecuted": 39,
     "sellsExecuted": 39,
     "waitReasonCounts": {
-      "观察计划尚未升级为可执行信号": 798,
+      "观察计划尚未升级为可执行信号": 799,
       "股票不在最新池，云端继续观察但不执行": 684,
       "价格高于MA20超过5%，避免追涨后回撤": 68,
       "含滑点价格高于最高买入价": 5,
@@ -19253,10 +19285,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 32,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 241
+      "股票已调出最新池，取消旧买入计划": 242
     },
-    "lastRunAt": "2026-12-16T23:15:12+08:00",
-    "lastRunSummary": "更新云端计划1只：拓普集团(watch)",
+    "lastRunAt": "2026-12-17T09:58:09+08:00",
+    "lastRunSummary": "更新云端计划1只：宁波东力(watch)；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
