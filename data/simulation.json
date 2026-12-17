@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
+      "at": "2026-12-17T19:58:14+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：神州信息(watch)、格尔软件(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
       "at": "2026-12-17T19:51:04+08:00",
@@ -2501,38 +2514,21 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-11T13:26:23+08:00|2026-11-11|13:30午后买入复检",
-      "at": "2026-11-11T13:26:23+08:00",
-      "tradeDate": "2026-11-11",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划4只：红旗连锁(executable)、天下秀(trial)、模塑科技(watch)、风语筑(watch)"
-        },
-        {
-          "type": "buy",
-          "summary": "云端买入红旗连锁3400股，成交5.37"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "000555-2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
+      "id": "000555-2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
       "code": "000555",
       "name": "神州信息",
       "status": "pending",
       "signalDate": "2026-12-17",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-18",
-      "plannedEntryPrice": 10.72,
-      "maxBuyPrice": 11.28,
+      "plannedEntryPrice": 10.74,
+      "maxBuyPrice": 11.3,
       "noChasePrice": 17.38,
       "score": 8.0,
       "buySignalKey": "wait",
@@ -2540,31 +2536,31 @@
       "entrySafetyBlockBuy": false,
       "trendTradeEligible": true,
       "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏冷",
+      "marketFundHeatLabel": "资金平稳",
       "globalMarketLabel": "外盘偏暖",
-      "contextPositionMultiplier": 0.834,
+      "contextPositionMultiplier": 0.979,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
-      "targetPositionPct": 0.0834,
+      "targetPositionPct": 0.0979,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "",
       "executedAt": "",
       "executionPrice": null
     },
     {
-      "id": "603232-2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
+      "id": "603232-2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
       "code": "603232",
       "name": "格尔软件",
       "status": "pending",
       "signalDate": "2026-12-17",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-17T19:58:14+08:00|2026-12-17|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-18",
-      "plannedEntryPrice": 16.56,
-      "maxBuyPrice": 17.37,
+      "plannedEntryPrice": 16.59,
+      "maxBuyPrice": 17.4,
       "noChasePrice": 26.16,
       "score": 7.6,
       "buySignalKey": "wait",
@@ -2572,14 +2568,14 @@
       "entrySafetyBlockBuy": false,
       "trendTradeEligible": true,
       "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏冷",
+      "marketFundHeatLabel": "资金平稳",
       "globalMarketLabel": "外盘偏暖",
-      "contextPositionMultiplier": 0.834,
+      "contextPositionMultiplier": 0.979,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
-      "targetPositionPct": 0.0834,
+      "targetPositionPct": 0.0979,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "",
       "executedAt": "",
@@ -3580,6 +3576,42 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-603232-2026-12-17T19:58:14+08:00",
+      "at": "2026-12-17T19:58:14+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603232",
+      "name": "格尔软件",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 16.59,
+      "maxBuyPrice": 17.4,
+      "noChasePrice": 26.16,
+      "validUntilDate": "2026-12-18",
+      "score": 7.6
+    },
+    {
+      "id": "buy_plan_created-000555-2026-12-17T19:58:14+08:00",
+      "at": "2026-12-17T19:58:14+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "000555",
+      "name": "神州信息",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 10.74,
+      "maxBuyPrice": 11.3,
+      "noChasePrice": 17.38,
+      "validUntilDate": "2026-12-18",
+      "score": 8.0
+    },
     {
       "id": "buy_plan_created-603232-2026-12-17T19:51:04+08:00",
       "at": "2026-12-17T19:51:04+08:00",
@@ -5273,42 +5305,6 @@
       "noChasePrice": 7.49,
       "validUntilDate": "2026-11-11",
       "score": 8.5
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T21:59:08+08:00",
-      "at": "2026-11-10T21:59:08+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 13.15,
-      "maxBuyPrice": 15.62,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.8
-    },
-    {
-      "id": "buy_plan_created-600556-2026-11-10T21:59:08+08:00",
-      "at": "2026-11-10T21:59:08+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600556",
-      "name": "天下秀",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 4.8,
-      "maxBuyPrice": 5.27,
-      "noChasePrice": 5.8,
-      "validUntilDate": "2026-11-11",
-      "score": 9.0
     }
   ],
   "exitReviews": [
@@ -5337,6 +5333,14 @@
           "returnPct": -2.708,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-17": {
+          "date": "2026-12-17",
+          "at": "2026-12-17T19:58:14+08:00",
+          "price": 4.71,
+          "returnPct": -1.875,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5345,11 +5349,11 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 1,
-      "currentDate": "2026-12-16",
-      "currentPrice": 4.67,
-      "currentReturnPct": -2.708,
-      "maxPostExitReturnPct": -2.708,
+      "observedTradingDays": 2,
+      "currentDate": "2026-12-17",
+      "currentPrice": 4.71,
+      "currentReturnPct": -1.875,
+      "maxPostExitReturnPct": -1.875,
       "minPostExitReturnPct": -2.708,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
@@ -5397,6 +5401,14 @@
           "returnPct": 3.25,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-17": {
+          "date": "2026-12-17",
+          "at": "2026-12-17T19:58:14+08:00",
+          "price": 67.55,
+          "returnPct": 4.534,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5405,11 +5417,11 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 3,
-      "currentDate": "2026-12-16",
-      "currentPrice": 66.72,
-      "currentReturnPct": 3.25,
-      "maxPostExitReturnPct": 3.25,
+      "observedTradingDays": 4,
+      "currentDate": "2026-12-17",
+      "currentPrice": 67.55,
+      "currentReturnPct": 4.534,
+      "maxPostExitReturnPct": 4.534,
       "minPostExitReturnPct": -6.809,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
@@ -5457,6 +5469,14 @@
           "returnPct": -6.38,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-17": {
+          "date": "2026-12-17",
+          "at": "2026-12-17T19:58:14+08:00",
+          "price": 61.32,
+          "returnPct": -1.699,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5465,10 +5485,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 3,
-      "currentDate": "2026-12-16",
-      "currentPrice": 58.4,
-      "currentReturnPct": -6.38,
+      "observedTradingDays": 4,
+      "currentDate": "2026-12-17",
+      "currentPrice": 61.32,
+      "currentReturnPct": -1.699,
       "maxPostExitReturnPct": 4.056,
       "minPostExitReturnPct": -6.38,
       "latestMatureHorizon": null,
@@ -5541,6 +5561,14 @@
           "returnPct": -5.35,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-17": {
+          "date": "2026-12-17",
+          "at": "2026-12-17T19:58:14+08:00",
+          "price": 16.44,
+          "returnPct": -6.431,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5555,12 +5583,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 6,
-      "currentDate": "2026-12-16",
-      "currentPrice": 16.63,
-      "currentReturnPct": -5.35,
+      "observedTradingDays": 7,
+      "currentDate": "2026-12-17",
+      "currentPrice": 16.44,
+      "currentReturnPct": -6.431,
       "maxPostExitReturnPct": -1.366,
-      "minPostExitReturnPct": -5.35,
+      "minPostExitReturnPct": -6.431,
       "latestMatureHorizon": 3,
       "qualityLabel": "卖出合理",
       "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
@@ -19297,8 +19325,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 859,
-    "plansCreated": 1512,
+    "snapshotsProcessed": 860,
+    "plansCreated": 1514,
     "buyChecks": 1894,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19315,7 +19343,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 243
     },
-    "lastRunAt": "2026-12-17T19:51:04+08:00",
+    "lastRunAt": "2026-12-17T19:58:14+08:00",
     "lastRunSummary": "更新云端计划2只：神州信息(watch)、格尔软件(watch)",
     "blockedMarks": []
   }
