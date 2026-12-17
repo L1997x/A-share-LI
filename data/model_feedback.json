@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T21:48:02+08:00",
+  "generated_at": "2026-12-17T23:15:44+08:00",
   "as_of_date": "2026-12-17",
   "method": "历史推荐快照归因：按主题、买入信号、状态、个股资金流、市场资金热度、全球市场影响、有效筹码、全主板排名、接入价偏离、市场阶段和更新时间段等维度，计算后续收益相对同期推荐池均值的超额收益；样本少时做收缩，单股反馈分封顶；乱码/异常因子与缺失因子不参与惩罚。",
   "horizons": [
@@ -36,8 +36,8 @@
     },
     "update_phase_counts": {
       "14:30尾盘风控": 40,
-      "20点次日关注": 1340,
-      "23:10隔夜外盘复核": 1920
+      "20点次日关注": 1210,
+      "23:10隔夜外盘复核": 2050
     },
     "entry_market_regime_counts": {
       "cautious": 10
@@ -2077,9 +2077,9 @@
       "dimension": "update_phase",
       "value": "23:10隔夜外盘复核",
       "label": "更新时段=23:10隔夜外盘复核",
-      "sample_count": 1920,
-      "weighted_sample_count": 259.47,
-      "avg_return_pct": -0.62,
+      "sample_count": 2050,
+      "weighted_sample_count": 261.6,
+      "avg_return_pct": -0.63,
       "avg_excess_return_pct": 0.0,
       "shrunk_excess_return_pct": 0.0,
       "hit_rate_pct": 46.63,
@@ -2119,29 +2119,6 @@
       ]
     },
     {
-      "id": "update_phase:20点次日关注",
-      "dimension": "update_phase",
-      "value": "20点次日关注",
-      "label": "更新时段=20点次日关注",
-      "sample_count": 1340,
-      "weighted_sample_count": 54.76,
-      "avg_return_pct": -0.61,
-      "avg_excess_return_pct": -0.0,
-      "shrunk_excess_return_pct": -0.0,
-      "hit_rate_pct": 46.99,
-      "confidence": 0.994,
-      "score_effect": -0.0,
-      "evidence_level": "strong",
-      "application_weight": 1.0,
-      "decision_eligible": true,
-      "horizons": [
-        1,
-        3,
-        5,
-        10
-      ]
-    },
-    {
       "id": "market_fund_heat:资金热度未知",
       "dimension": "market_fund_heat",
       "value": "资金热度未知",
@@ -2154,6 +2131,29 @@
       "hit_rate_pct": 46.27,
       "confidence": 0.993,
       "score_effect": 0.0,
+      "evidence_level": "strong",
+      "application_weight": 1.0,
+      "decision_eligible": true,
+      "horizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "update_phase:20点次日关注",
+      "dimension": "update_phase",
+      "value": "20点次日关注",
+      "label": "更新时段=20点次日关注",
+      "sample_count": 1210,
+      "weighted_sample_count": 52.64,
+      "avg_return_pct": -0.55,
+      "avg_excess_return_pct": -0.0,
+      "shrunk_excess_return_pct": -0.0,
+      "hit_rate_pct": 46.97,
+      "confidence": 0.993,
+      "score_effect": -0.0,
       "evidence_level": "strong",
       "application_weight": 1.0,
       "decision_eligible": true,
