@@ -1791,8 +1791,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
+  "lastAutoRunKey": "2026-12-17T13:29:31+08:00|2026-12-17|13:30午后买入复检",
   "autoLog": [
+    {
+      "runKey": "2026-12-17T13:29:31+08:00|2026-12-17|13:30午后买入复检",
+      "at": "2026-12-17T13:29:31+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：格尔软件(watch)"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
       "at": "2026-12-17T09:58:09+08:00",
@@ -2501,27 +2518,46 @@
           "summary": "更新云端计划4只：天下秀(trial)、风语筑(trial)、城市传媒(watch)、天娱数科(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-10T19:04:25+08:00|2026-11-10|14:30尾盘风控",
-      "at": "2026-11-10T19:04:25+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划4只：天下秀(trial)、风语筑(watch)、城市传媒(watch)、天娱数科(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
+      "id": "603232-2026-12-17T13:29:31+08:00|2026-12-17|13:30午后买入复检",
+      "code": "603232",
+      "name": "格尔软件",
+      "status": "pending",
+      "signalDate": "2026-12-17",
+      "signalPhase": "morning_entry",
+      "createdRunKey": "2026-12-17T13:29:31+08:00|2026-12-17|13:30午后买入复检",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-18",
+      "plannedEntryPrice": 16.34,
+      "maxBuyPrice": 16.92,
+      "noChasePrice": 26.16,
+      "score": 7.7,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金偏冷",
+      "globalMarketLabel": "外盘偏暖",
+      "contextPositionMultiplier": 0.852,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.0852,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
+    {
       "id": "002164-2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
       "code": "002164",
       "name": "宁波东力",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-17",
       "signalPhase": "morning_entry",
       "createdRunKey": "2026-12-17T09:58:09+08:00|2026-12-17|10点早盘接入",
@@ -2545,7 +2581,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0989,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3508,42 +3544,60 @@
       "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
-    },
-    {
-      "id": "002639-2026-11-09T23:13:23+08:00|2026-11-09|23:10隔夜外盘复核",
-      "code": "002639",
-      "name": "雪人集团",
-      "status": "cancelled",
-      "signalDate": "2026-11-09",
-      "signalPhase": "overnight_watch",
-      "createdRunKey": "2026-11-09T23:13:23+08:00|2026-11-09|23:10隔夜外盘复核",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-11-10",
-      "plannedEntryPrice": 14.0,
-      "maxBuyPrice": 14.63,
-      "noChasePrice": 17.32,
-      "score": 8.4,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金平稳",
-      "globalMarketLabel": "外盘明显支持",
-      "contextPositionMultiplier": 1.0,
-      "feedbackPositionMultiplier": 1.0,
-      "feedbackEvidenceLevel": "strong",
-      "entryEvidenceLevel": "insufficient",
-      "planType": "watch",
-      "targetPositionPct": 0.1,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
     }
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-002164-2026-12-17T13:29:31+08:00",
+      "at": "2026-12-17T13:29:31+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002164",
+      "name": "宁波东力",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 21.04,
+      "maxBuyPrice": 23.42,
+      "score": 7.9
+    },
+    {
+      "id": "buy_deferred-603232-2026-12-17T13:29:31+08:00",
+      "at": "2026-12-17T13:29:31+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_deferred",
+      "status": "pending",
+      "code": "603232",
+      "name": "格尔软件",
+      "summary": "继续观察",
+      "reason": "观察计划尚未升级为可执行信号",
+      "plannedEntryPrice": 16.34,
+      "maxBuyPrice": 16.92,
+      "score": 7.7
+    },
+    {
+      "id": "buy_plan_created-603232-2026-12-17T13:29:31+08:00",
+      "at": "2026-12-17T13:29:31+08:00",
+      "tradeDate": "2026-12-17",
+      "phase": "13:30午后买入复检",
+      "phaseKey": "morning_entry",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603232",
+      "name": "格尔软件",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 16.34,
+      "maxBuyPrice": 16.92,
+      "noChasePrice": 26.16,
+      "validUntilDate": "2026-12-18",
+      "score": 7.7
+    },
     {
       "id": "buy_cancelled-601689-2026-12-17T09:58:09+08:00",
       "at": "2026-12-17T09:58:09+08:00",
@@ -5227,60 +5281,6 @@
       "noChasePrice": 7.49,
       "validUntilDate": "2026-11-11",
       "score": 8.3
-    },
-    {
-      "id": "buy_plan_created-603466-2026-11-10T16:54:20+08:00",
-      "at": "2026-11-10T16:54:20+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603466",
-      "name": "风语筑",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 13.13,
-      "maxBuyPrice": 13.75,
-      "noChasePrice": 16.95,
-      "validUntilDate": "2026-11-11",
-      "score": 8.7
-    },
-    {
-      "id": "buy_plan_created-600556-2026-11-10T16:54:20+08:00",
-      "at": "2026-11-10T16:54:20+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600556",
-      "name": "天下秀",
-      "summary": "生成小仓试买观察",
-      "reason": "偏暖市场高分候选，等待进入1.5个ATR波动缓冲区且通过止跌过滤后小仓试买",
-      "plannedEntryPrice": 4.79,
-      "maxBuyPrice": 5.26,
-      "noChasePrice": 5.8,
-      "validUntilDate": "2026-11-11",
-      "score": 8.9
-    },
-    {
-      "id": "buy_plan_created-002343-2026-11-10T15:50:54+08:00",
-      "at": "2026-11-10T15:50:54+08:00",
-      "tradeDate": "2026-11-10",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002343",
-      "name": "慈文传媒",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 8.4,
-      "maxBuyPrice": 8.71,
-      "noChasePrice": 11.55,
-      "validUntilDate": "2026-11-11",
-      "score": 7.5
     }
   ],
   "exitReviews": [
@@ -19269,13 +19269,13 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 854,
-    "plansCreated": 1503,
-    "buyChecks": 1890,
+    "snapshotsProcessed": 855,
+    "plansCreated": 1504,
+    "buyChecks": 1892,
     "buysExecuted": 39,
     "sellsExecuted": 39,
     "waitReasonCounts": {
-      "观察计划尚未升级为可执行信号": 799,
+      "观察计划尚未升级为可执行信号": 800,
       "股票不在最新池，云端继续观察但不执行": 684,
       "价格高于MA20超过5%，避免追涨后回撤": 68,
       "含滑点价格高于最高买入价": 5,
@@ -19285,10 +19285,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 32,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 242
+      "股票已调出最新池，取消旧买入计划": 243
     },
-    "lastRunAt": "2026-12-17T09:58:09+08:00",
-    "lastRunSummary": "更新云端计划1只：宁波东力(watch)；本次买入复检未成交，原因已写入决策复盘",
+    "lastRunAt": "2026-12-17T13:29:31+08:00",
+    "lastRunSummary": "更新云端计划1只：格尔软件(watch)；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
