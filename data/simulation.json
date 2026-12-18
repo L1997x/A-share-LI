@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
+  "lastAutoRunKey": "2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
   "autoLog": [
+    {
+      "runKey": "2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
+      "at": "2026-12-18T23:15:17+08:00",
+      "tradeDate": "2026-12-18",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：伊利股份(watch)、大港股份(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
       "at": "2026-12-18T21:04:35+08:00",
@@ -2493,43 +2506,30 @@
           "summary": "当前没有符合资金和风控约束的新计划"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-12T15:47:23+08:00|2026-11-12|14:30尾盘风控",
-      "at": "2026-11-12T15:47:23+08:00",
-      "tradeDate": "2026-11-12",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：中航沈飞(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600887-2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
+      "id": "600887-2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
       "code": "600887",
       "name": "伊利股份",
       "status": "pending",
       "signalDate": "2026-12-18",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
+      "signalPhase": "overnight_watch",
+      "createdRunKey": "2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-21",
-      "plannedEntryPrice": 32.81,
-      "maxBuyPrice": 33.33,
+      "plannedEntryPrice": 32.77,
+      "maxBuyPrice": 33.29,
       "noChasePrice": 37.12,
-      "score": 8.2,
+      "score": 8.1,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
       "trendTradeEligible": true,
       "trendLabel": "上涨趋势",
       "marketFundHeatLabel": "资金偏冷",
-      "globalMarketLabel": "外盘偏暖",
+      "globalMarketLabel": "外盘中性",
       "contextPositionMultiplier": 0.831,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
@@ -2542,26 +2542,26 @@
       "executionPrice": null
     },
     {
-      "id": "002077-2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
+      "id": "002077-2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
       "code": "002077",
       "name": "大港股份",
       "status": "pending",
       "signalDate": "2026-12-18",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-18T21:04:35+08:00|2026-12-18|20点次日关注",
+      "signalPhase": "overnight_watch",
+      "createdRunKey": "2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-21",
-      "plannedEntryPrice": 13.02,
-      "maxBuyPrice": 13.49,
+      "plannedEntryPrice": 13.01,
+      "maxBuyPrice": 13.48,
       "noChasePrice": 15.57,
-      "score": 7.8,
+      "score": 7.7,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
       "trendTradeEligible": true,
       "trendLabel": "上涨趋势",
       "marketFundHeatLabel": "资金偏冷",
-      "globalMarketLabel": "外盘偏暖",
+      "globalMarketLabel": "外盘中性",
       "contextPositionMultiplier": 0.831,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
@@ -3568,6 +3568,42 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002077-2026-12-18T23:15:17+08:00",
+      "at": "2026-12-18T23:15:17+08:00",
+      "tradeDate": "2026-12-18",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002077",
+      "name": "大港股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 13.01,
+      "maxBuyPrice": 13.48,
+      "noChasePrice": 15.57,
+      "validUntilDate": "2026-12-21",
+      "score": 7.7
+    },
+    {
+      "id": "buy_plan_created-600887-2026-12-18T23:15:17+08:00",
+      "at": "2026-12-18T23:15:17+08:00",
+      "tradeDate": "2026-12-18",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 32.77,
+      "maxBuyPrice": 33.29,
+      "noChasePrice": 37.12,
+      "validUntilDate": "2026-12-21",
+      "score": 8.1
+    },
     {
       "id": "buy_plan_created-002077-2026-12-18T21:04:35+08:00",
       "at": "2026-12-18T21:04:35+08:00",
@@ -5245,42 +5281,6 @@
       "noChasePrice": 29.48,
       "validUntilDate": "2026-12-15",
       "score": 7.8
-    },
-    {
-      "id": "buy_plan_created-600089-2026-12-15T07:43:01+08:00",
-      "at": "2026-12-15T07:43:01+08:00",
-      "tradeDate": "2026-12-14",
-      "phase": "08:50开盘前外盘复核",
-      "phaseKey": "preopen_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600089",
-      "name": "特变电工",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 18.13,
-      "maxBuyPrice": 18.29,
-      "noChasePrice": 19.98,
-      "validUntilDate": "2026-12-15",
-      "score": 9.5
-    },
-    {
-      "id": "buy_plan_created-600177-2026-12-15T07:43:01+08:00",
-      "at": "2026-12-15T07:43:01+08:00",
-      "tradeDate": "2026-12-14",
-      "phase": "08:50开盘前外盘复核",
-      "phaseKey": "preopen_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600177",
-      "name": "雅戈尔",
-      "summary": "生成可执行计划",
-      "reason": "明确可买信号：可突破试探",
-      "plannedEntryPrice": 9.93,
-      "maxBuyPrice": 9.93,
-      "noChasePrice": 10.2,
-      "validUntilDate": "2026-12-15",
-      "score": 8.2
     }
   ],
   "exitReviews": [
@@ -5320,10 +5320,10 @@
         },
         "2026-12-18": {
           "date": "2026-12-18",
-          "at": "2026-12-18T21:04:35+08:00",
+          "at": "2026-12-18T23:15:17+08:00",
           "price": 4.69,
           "returnPct": -2.292,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5331,7 +5331,7 @@
         "3": {
           "horizon": 3,
           "date": "2026-12-18",
-          "at": "2026-12-18T21:04:35+08:00",
+          "at": "2026-12-18T23:15:17+08:00",
           "price": 4.69,
           "returnPct": -2.292
         },
@@ -5402,10 +5402,10 @@
         },
         "2026-12-18": {
           "date": "2026-12-18",
-          "at": "2026-12-18T21:04:35+08:00",
+          "at": "2026-12-18T23:15:17+08:00",
           "price": 65.29,
           "returnPct": 1.037,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5478,10 +5478,10 @@
         },
         "2026-12-18": {
           "date": "2026-12-18",
-          "at": "2026-12-18T21:04:35+08:00",
+          "at": "2026-12-18T23:15:17+08:00",
           "price": 57.3,
           "returnPct": -8.144,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -5578,10 +5578,10 @@
         },
         "2026-12-18": {
           "date": "2026-12-18",
-          "at": "2026-12-18T21:04:35+08:00",
+          "at": "2026-12-18T23:15:17+08:00",
           "price": 16.47,
           "returnPct": -6.261,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -19339,8 +19339,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 871,
-    "plansCreated": 1539,
+    "snapshotsProcessed": 872,
+    "plansCreated": 1541,
     "buyChecks": 1917,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19357,7 +19357,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 253
     },
-    "lastRunAt": "2026-12-18T21:04:35+08:00",
+    "lastRunAt": "2026-12-18T23:15:17+08:00",
     "lastRunSummary": "更新云端计划2只：伊利股份(watch)、大港股份(watch)",
     "blockedMarks": []
   }
