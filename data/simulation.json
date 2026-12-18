@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-18T15:26:40+08:00|2026-12-18|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-18T17:32:19+08:00|2026-12-18|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-18T17:32:19+08:00|2026-12-18|14:30尾盘风控",
+      "at": "2026-12-18T17:32:19+08:00",
+      "tradeDate": "2026-12-18",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：伊利股份(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-18T15:26:40+08:00|2026-12-18|14:30尾盘风控",
       "at": "2026-12-18T15:26:40+08:00",
@@ -2513,22 +2526,41 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-11T23:13:19+08:00|2026-11-11|23:10隔夜外盘复核",
-      "at": "2026-11-11T23:13:19+08:00",
-      "tradeDate": "2026-11-11",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
+    {
+      "id": "600887-2026-12-18T17:32:19+08:00|2026-12-18|14:30尾盘风控",
+      "code": "600887",
+      "name": "伊利股份",
+      "status": "pending",
+      "signalDate": "2026-12-18",
+      "signalPhase": "afternoon_risk",
+      "createdRunKey": "2026-12-18T17:32:19+08:00|2026-12-18|14:30尾盘风控",
+      "plannedExecutionPhase": "morning_entry",
+      "validUntilDate": "2026-12-21",
+      "plannedEntryPrice": 32.78,
+      "maxBuyPrice": 33.3,
+      "noChasePrice": 37.12,
+      "score": 7.6,
+      "buySignalKey": "wait",
+      "statusKey": "wait",
+      "entrySafetyBlockBuy": false,
+      "trendTradeEligible": true,
+      "trendLabel": "上涨趋势",
+      "marketFundHeatLabel": "资金平稳",
+      "globalMarketLabel": "外盘明显支持",
+      "contextPositionMultiplier": 0.986,
+      "feedbackPositionMultiplier": 1.0,
+      "feedbackEvidenceLevel": "insufficient",
+      "entryEvidenceLevel": "insufficient",
+      "planType": "watch",
+      "targetPositionPct": 0.09860000000000001,
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "cancelReason": "",
+      "executedAt": "",
+      "executionPrice": null
+    },
     {
       "id": "601919-2026-12-18T14:35:43+08:00|2026-12-18|13:30午后买入复检",
       "code": "601919",
@@ -2543,38 +2575,6 @@
       "maxBuyPrice": 17.39,
       "noChasePrice": 19.45,
       "score": 8.1,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏冷",
-      "globalMarketLabel": "外盘偏暖",
-      "contextPositionMultiplier": 0.832,
-      "feedbackPositionMultiplier": 1.0,
-      "feedbackEvidenceLevel": "insufficient",
-      "entryEvidenceLevel": "insufficient",
-      "planType": "watch",
-      "targetPositionPct": 0.0832,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "600887-2026-12-18T14:35:43+08:00|2026-12-18|13:30午后买入复检",
-      "code": "600887",
-      "name": "伊利股份",
-      "status": "pending",
-      "signalDate": "2026-12-18",
-      "signalPhase": "morning_entry",
-      "createdRunKey": "2026-12-18T14:35:43+08:00|2026-12-18|13:30午后买入复检",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-12-21",
-      "plannedEntryPrice": 32.72,
-      "maxBuyPrice": 33.17,
-      "noChasePrice": 37.12,
-      "score": 7.9,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -3588,6 +3588,24 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-600887-2026-12-18T17:32:19+08:00",
+      "at": "2026-12-18T17:32:19+08:00",
+      "tradeDate": "2026-12-18",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 32.78,
+      "maxBuyPrice": 33.3,
+      "noChasePrice": 37.12,
+      "validUntilDate": "2026-12-21",
+      "score": 7.6
+    },
     {
       "id": "buy_cancelled-000555-2026-12-18T14:35:43+08:00",
       "at": "2026-12-18T14:35:43+08:00",
@@ -5283,24 +5301,6 @@
       "noChasePrice": 59.24,
       "validUntilDate": "2026-11-14",
       "score": 7.7
-    },
-    {
-      "id": "buy_plan_created-000333-2026-11-13T18:53:50+08:00",
-      "at": "2026-11-13T18:53:50+08:00",
-      "tradeDate": "2026-11-13",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "000333",
-      "name": "美的集团",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 85.94,
-      "maxBuyPrice": 87.01,
-      "noChasePrice": 95.31,
-      "validUntilDate": "2026-11-14",
-      "score": 7.6
     }
   ],
   "exitReviews": [
@@ -19321,8 +19321,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 867,
-    "plansCreated": 1532,
+    "snapshotsProcessed": 868,
+    "plansCreated": 1533,
     "buyChecks": 1917,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19339,8 +19339,8 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 253
     },
-    "lastRunAt": "2026-12-18T15:26:40+08:00",
-    "lastRunSummary": "当前没有符合资金和风控约束的新计划",
+    "lastRunAt": "2026-12-18T17:32:19+08:00",
+    "lastRunSummary": "更新云端计划1只：伊利股份(watch)",
     "blockedMarks": []
   }
 }
