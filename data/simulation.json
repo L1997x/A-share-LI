@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划5只：埃斯顿(watch)、拓普集团(watch)、科森科技(watch)、恒生电子(watch)、双环传动(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
       "at": "2026-12-21T18:28:30+08:00",
@@ -2505,40 +2518,23 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-13T09:55:38+08:00|2026-11-13|10点早盘接入",
-      "at": "2026-11-13T09:55:38+08:00",
-      "tradeDate": "2026-11-13",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：航发科技(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "002747-2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "id": "002747-2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "code": "002747",
       "name": "埃斯顿",
       "status": "pending",
       "signalDate": "2026-12-21",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-22",
-      "plannedEntryPrice": 26.82,
-      "maxBuyPrice": 27.82,
+      "plannedEntryPrice": 26.85,
+      "maxBuyPrice": 27.86,
       "noChasePrice": 32.75,
-      "score": 9.6,
+      "score": 9.7,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2558,19 +2554,19 @@
       "executionPrice": null
     },
     {
-      "id": "601689-2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "id": "601689-2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "code": "601689",
       "name": "拓普集团",
       "status": "pending",
       "signalDate": "2026-12-21",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-22",
-      "plannedEntryPrice": 48.35,
-      "maxBuyPrice": 50.27,
+      "plannedEntryPrice": 48.41,
+      "maxBuyPrice": 50.33,
       "noChasePrice": 59.71,
-      "score": 9.1,
+      "score": 9.2,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2590,19 +2586,19 @@
       "executionPrice": null
     },
     {
-      "id": "603626-2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "id": "603626-2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "code": "603626",
       "name": "科森科技",
       "status": "pending",
       "signalDate": "2026-12-21",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-22",
-      "plannedEntryPrice": 27.49,
-      "maxBuyPrice": 28.98,
+      "plannedEntryPrice": 27.52,
+      "maxBuyPrice": 29.02,
       "noChasePrice": 36.04,
-      "score": 8.8,
+      "score": 8.9,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2622,19 +2618,19 @@
       "executionPrice": null
     },
     {
-      "id": "600570-2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "id": "600570-2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "code": "600570",
       "name": "恒生电子",
       "status": "pending",
       "signalDate": "2026-12-21",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-22",
-      "plannedEntryPrice": 21.16,
-      "maxBuyPrice": 21.76,
+      "plannedEntryPrice": 21.19,
+      "maxBuyPrice": 21.79,
       "noChasePrice": 25.77,
-      "score": 8.1,
+      "score": 8.2,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2654,19 +2650,19 @@
       "executionPrice": null
     },
     {
-      "id": "002472-2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "id": "002472-2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "code": "002472",
       "name": "双环传动",
       "status": "pending",
       "signalDate": "2026-12-21",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-21T19:59:17+08:00|2026-12-21|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-22",
-      "plannedEntryPrice": 41.31,
-      "maxBuyPrice": 42.5,
+      "plannedEntryPrice": 41.36,
+      "maxBuyPrice": 42.55,
       "noChasePrice": 54.35,
-      "score": 8.0,
+      "score": 8.1,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -3712,6 +3708,96 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002472-2026-12-21T19:59:17+08:00",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002472",
+      "name": "双环传动",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 41.36,
+      "maxBuyPrice": 42.55,
+      "noChasePrice": 54.35,
+      "validUntilDate": "2026-12-22",
+      "score": 8.1
+    },
+    {
+      "id": "buy_plan_created-600570-2026-12-21T19:59:17+08:00",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600570",
+      "name": "恒生电子",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 21.19,
+      "maxBuyPrice": 21.79,
+      "noChasePrice": 25.77,
+      "validUntilDate": "2026-12-22",
+      "score": 8.2
+    },
+    {
+      "id": "buy_plan_created-603626-2026-12-21T19:59:17+08:00",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603626",
+      "name": "科森科技",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 27.52,
+      "maxBuyPrice": 29.02,
+      "noChasePrice": 36.04,
+      "validUntilDate": "2026-12-22",
+      "score": 8.9
+    },
+    {
+      "id": "buy_plan_created-601689-2026-12-21T19:59:17+08:00",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601689",
+      "name": "拓普集团",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 48.41,
+      "maxBuyPrice": 50.33,
+      "noChasePrice": 59.71,
+      "validUntilDate": "2026-12-22",
+      "score": 9.2
+    },
+    {
+      "id": "buy_plan_created-002747-2026-12-21T19:59:17+08:00",
+      "at": "2026-12-21T19:59:17+08:00",
+      "tradeDate": "2026-12-21",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002747",
+      "name": "埃斯顿",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 26.85,
+      "maxBuyPrice": 27.86,
+      "noChasePrice": 32.75,
+      "validUntilDate": "2026-12-22",
+      "score": 9.7
+    },
     {
       "id": "buy_plan_created-002472-2026-12-21T18:28:30+08:00",
       "at": "2026-12-21T18:28:30+08:00",
@@ -5337,96 +5423,6 @@
       "noChasePrice": 26.16,
       "validUntilDate": "2026-12-18",
       "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-000555-2026-12-17T19:58:14+08:00",
-      "at": "2026-12-17T19:58:14+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "000555",
-      "name": "神州信息",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 10.74,
-      "maxBuyPrice": 11.3,
-      "noChasePrice": 17.38,
-      "validUntilDate": "2026-12-18",
-      "score": 8.0
-    },
-    {
-      "id": "buy_plan_created-603232-2026-12-17T19:51:04+08:00",
-      "at": "2026-12-17T19:51:04+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603232",
-      "name": "格尔软件",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 16.56,
-      "maxBuyPrice": 17.37,
-      "noChasePrice": 26.16,
-      "validUntilDate": "2026-12-18",
-      "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-000555-2026-12-17T19:51:04+08:00",
-      "at": "2026-12-17T19:51:04+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "000555",
-      "name": "神州信息",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 10.72,
-      "maxBuyPrice": 11.28,
-      "noChasePrice": 17.38,
-      "validUntilDate": "2026-12-18",
-      "score": 8.0
-    },
-    {
-      "id": "buy_plan_created-603232-2026-12-17T18:19:08+08:00",
-      "at": "2026-12-17T18:19:08+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603232",
-      "name": "格尔软件",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 16.56,
-      "maxBuyPrice": 17.37,
-      "noChasePrice": 26.16,
-      "validUntilDate": "2026-12-18",
-      "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-000555-2026-12-17T18:19:08+08:00",
-      "at": "2026-12-17T18:19:08+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "000555",
-      "name": "神州信息",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 10.72,
-      "maxBuyPrice": 11.28,
-      "noChasePrice": 17.38,
-      "validUntilDate": "2026-12-18",
-      "score": 8.0
     }
   ],
   "exitReviews": [
@@ -5471,6 +5467,14 @@
           "returnPct": -2.292,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-21": {
+          "date": "2026-12-21",
+          "at": "2026-12-21T19:59:17+08:00",
+          "price": 4.68,
+          "returnPct": -2.5,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5485,10 +5489,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 3,
-      "currentDate": "2026-12-18",
-      "currentPrice": 4.69,
-      "currentReturnPct": -2.292,
+      "observedTradingDays": 4,
+      "currentDate": "2026-12-21",
+      "currentPrice": 4.68,
+      "currentReturnPct": -2.5,
       "maxPostExitReturnPct": -1.875,
       "minPostExitReturnPct": -2.708,
       "latestMatureHorizon": 3,
@@ -5553,6 +5557,14 @@
           "returnPct": 1.037,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-21": {
+          "date": "2026-12-21",
+          "at": "2026-12-21T19:59:17+08:00",
+          "price": 71.82,
+          "returnPct": 11.142,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5561,11 +5573,11 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 5,
-      "currentDate": "2026-12-18",
-      "currentPrice": 65.29,
-      "currentReturnPct": 1.037,
-      "maxPostExitReturnPct": 4.534,
+      "observedTradingDays": 6,
+      "currentDate": "2026-12-21",
+      "currentPrice": 71.82,
+      "currentReturnPct": 11.142,
+      "maxPostExitReturnPct": 11.142,
       "minPostExitReturnPct": -6.809,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
@@ -5629,6 +5641,14 @@
           "returnPct": -8.144,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-21": {
+          "date": "2026-12-21",
+          "at": "2026-12-21T19:59:17+08:00",
+          "price": 59.46,
+          "returnPct": -4.681,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5637,10 +5657,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 5,
-      "currentDate": "2026-12-18",
-      "currentPrice": 57.3,
-      "currentReturnPct": -8.144,
+      "observedTradingDays": 6,
+      "currentDate": "2026-12-21",
+      "currentPrice": 59.46,
+      "currentReturnPct": -4.681,
       "maxPostExitReturnPct": 4.056,
       "minPostExitReturnPct": -8.144,
       "latestMatureHorizon": null,
@@ -5729,6 +5749,14 @@
           "returnPct": -6.261,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-21": {
+          "date": "2026-12-21",
+          "at": "2026-12-21T19:59:17+08:00",
+          "price": 16.49,
+          "returnPct": -6.147,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5741,17 +5769,23 @@
         },
         "5": null,
         "20": null,
-        "30": null
+        "30": {
+          "horizon": 30,
+          "date": "2026-12-21",
+          "at": "2026-12-21T19:59:17+08:00",
+          "price": 16.49,
+          "returnPct": -6.147
+        }
       },
-      "observedTradingDays": 8,
-      "currentDate": "2026-12-18",
-      "currentPrice": 16.47,
-      "currentReturnPct": -6.261,
+      "observedTradingDays": 9,
+      "currentDate": "2026-12-21",
+      "currentPrice": 16.49,
+      "currentReturnPct": -6.147,
       "maxPostExitReturnPct": -1.366,
       "minPostExitReturnPct": -6.431,
-      "latestMatureHorizon": 3,
-      "qualityLabel": "卖出合理",
-      "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
+      "latestMatureHorizon": 30,
+      "qualityLabel": "及时避险",
+      "modelAction": "卖出后继续明显下跌，同类退出规则获得正反馈。",
       "feedbackEligible": true
     },
     {
@@ -19291,11 +19325,11 @@
       },
       {
         "horizon": 30,
-        "sampleCount": 27,
-        "avgPostExitReturnPct": -4.905,
-        "medianPostExitReturnPct": -3.429,
-        "prematureExitRatePct": 29.6,
-        "avoidedLossRatePct": 51.9
+        "sampleCount": 28,
+        "avgPostExitReturnPct": -4.949,
+        "medianPostExitReturnPct": -4.788,
+        "prematureExitRatePct": 28.6,
+        "avoidedLossRatePct": 53.6
       }
     ],
     "reasonStats": [
@@ -19408,11 +19442,11 @@
           },
           {
             "horizon": 30,
-            "sampleCount": 22,
-            "avgPostExitReturnPct": -4.695,
-            "medianPostExitReturnPct": -6.584,
-            "prematureExitRatePct": 31.8,
-            "avoidedLossRatePct": 59.1
+            "sampleCount": 23,
+            "avgPostExitReturnPct": -4.758,
+            "medianPostExitReturnPct": -6.538,
+            "prematureExitRatePct": 30.4,
+            "avoidedLossRatePct": 60.9
           }
         ]
       },
@@ -19485,8 +19519,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 878,
-    "plansCreated": 1566,
+    "snapshotsProcessed": 879,
+    "plansCreated": 1571,
     "buyChecks": 1936,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19503,7 +19537,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 256
     },
-    "lastRunAt": "2026-12-21T18:28:30+08:00",
+    "lastRunAt": "2026-12-21T19:59:17+08:00",
     "lastRunSummary": "更新云端计划5只：埃斯顿(watch)、拓普集团(watch)、科森科技(watch)、恒生电子(watch)、双环传动(watch)",
     "blockedMarks": []
   }
