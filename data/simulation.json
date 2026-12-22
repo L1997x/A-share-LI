@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+      "at": "2026-12-22T16:48:38+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
       "at": "2026-12-22T15:32:50+08:00",
@@ -2513,30 +2526,17 @@
           "summary": "更新云端计划1只：云南白药(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-13T22:45:26+08:00|2026-11-13|20点次日关注",
-      "at": "2026-11-13T22:45:26+08:00",
-      "tradeDate": "2026-11-13",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600406-2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
+      "id": "600406-2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
       "code": "600406",
       "name": "国电南瑞",
       "status": "pending",
       "signalDate": "2026-12-22",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
+      "createdRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-23",
       "plannedEntryPrice": 24.4,
@@ -2562,17 +2562,17 @@
       "executionPrice": null
     },
     {
-      "id": "600887-2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
+      "id": "600887-2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
       "code": "600887",
       "name": "伊利股份",
       "status": "pending",
       "signalDate": "2026-12-22",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-22T15:32:50+08:00|2026-12-22|14:30尾盘风控",
+      "createdRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-23",
       "plannedEntryPrice": 32.72,
-      "maxBuyPrice": 33.28,
+      "maxBuyPrice": 33.29,
       "noChasePrice": 37.12,
       "score": 7.5,
       "buySignalKey": "wait",
@@ -3556,6 +3556,42 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-600887-2026-12-22T16:48:38+08:00",
+      "at": "2026-12-22T16:48:38+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 32.72,
+      "maxBuyPrice": 33.29,
+      "noChasePrice": 37.12,
+      "validUntilDate": "2026-12-23",
+      "score": 7.5
+    },
+    {
+      "id": "buy_plan_created-600406-2026-12-22T16:48:38+08:00",
+      "at": "2026-12-22T16:48:38+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600406",
+      "name": "国电南瑞",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 24.4,
+      "maxBuyPrice": 24.55,
+      "noChasePrice": 26.92,
+      "validUntilDate": "2026-12-23",
+      "score": 8.5
+    },
     {
       "id": "buy_plan_created-600887-2026-12-22T15:32:50+08:00",
       "at": "2026-12-22T15:32:50+08:00",
@@ -5242,38 +5278,6 @@
       "noChasePrice": 19.45,
       "validUntilDate": "2026-12-21",
       "score": 8.1
-    },
-    {
-      "id": "buy_cancelled-600312-2026-12-18T14:29:01+08:00",
-      "at": "2026-12-18T14:29:01+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "600312",
-      "name": "平高电气",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 22.71,
-      "maxBuyPrice": 23.2,
-      "score": 8.4
-    },
-    {
-      "id": "buy_deferred-600887-2026-12-18T14:29:01+08:00",
-      "at": "2026-12-18T14:29:01+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "600887",
-      "name": "伊利股份",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 32.66,
-      "maxBuyPrice": 33.09,
-      "score": 7.8
     }
   ],
   "exitReviews": [
@@ -19370,8 +19374,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 885,
-    "plansCreated": 1588,
+    "snapshotsProcessed": 886,
+    "plansCreated": 1590,
     "buyChecks": 1953,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19388,7 +19392,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 265
     },
-    "lastRunAt": "2026-12-22T15:32:50+08:00",
+    "lastRunAt": "2026-12-22T16:48:38+08:00",
     "lastRunSummary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)",
     "blockedMarks": []
   }
