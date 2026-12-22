@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
+      "at": "2026-12-22T19:59:07+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
       "at": "2026-12-22T16:48:38+08:00",
@@ -2513,30 +2526,17 @@
           "summary": "更新云端计划4只：中国建筑(executable)、雅戈尔(executable)、特变电工(watch)、双汇发展(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-11-13T23:12:56+08:00|2026-11-13|23:10隔夜外盘复核",
-      "at": "2026-11-13T23:12:56+08:00",
-      "tradeDate": "2026-11-13",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：云南白药(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600406-2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+      "id": "600406-2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
       "code": "600406",
       "name": "国电南瑞",
       "status": "pending",
       "signalDate": "2026-12-22",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-23",
       "plannedEntryPrice": 24.4,
@@ -2562,17 +2562,17 @@
       "executionPrice": null
     },
     {
-      "id": "600887-2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+      "id": "600887-2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
       "code": "600887",
       "name": "伊利股份",
       "status": "pending",
       "signalDate": "2026-12-22",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-22T19:59:07+08:00|2026-12-22|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-23",
-      "plannedEntryPrice": 32.72,
-      "maxBuyPrice": 33.29,
+      "plannedEntryPrice": 32.71,
+      "maxBuyPrice": 33.28,
       "noChasePrice": 37.12,
       "score": 7.5,
       "buySignalKey": "wait",
@@ -3556,6 +3556,42 @@
   ],
   "sellPlans": {},
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-600887-2026-12-22T19:59:07+08:00",
+      "at": "2026-12-22T19:59:07+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 32.71,
+      "maxBuyPrice": 33.28,
+      "noChasePrice": 37.12,
+      "validUntilDate": "2026-12-23",
+      "score": 7.5
+    },
+    {
+      "id": "buy_plan_created-600406-2026-12-22T19:59:07+08:00",
+      "at": "2026-12-22T19:59:07+08:00",
+      "tradeDate": "2026-12-22",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600406",
+      "name": "国电南瑞",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 24.4,
+      "maxBuyPrice": 24.55,
+      "noChasePrice": 26.92,
+      "validUntilDate": "2026-12-23",
+      "score": 8.5
+    },
     {
       "id": "buy_plan_created-600887-2026-12-22T16:48:38+08:00",
       "at": "2026-12-22T16:48:38+08:00",
@@ -5242,42 +5278,6 @@
       "noChasePrice": 15.57,
       "validUntilDate": "2026-12-21",
       "score": 7.7
-    },
-    {
-      "id": "buy_plan_created-600887-2026-12-18T14:35:43+08:00",
-      "at": "2026-12-18T14:35:43+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600887",
-      "name": "伊利股份",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 32.72,
-      "maxBuyPrice": 33.17,
-      "noChasePrice": 37.12,
-      "validUntilDate": "2026-12-21",
-      "score": 7.9
-    },
-    {
-      "id": "buy_plan_created-601919-2026-12-18T14:35:43+08:00",
-      "at": "2026-12-18T14:35:43+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "601919",
-      "name": "中远海控",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 16.76,
-      "maxBuyPrice": 17.39,
-      "noChasePrice": 19.45,
-      "validUntilDate": "2026-12-21",
-      "score": 8.1
     }
   ],
   "exitReviews": [
@@ -5330,6 +5330,14 @@
           "returnPct": -2.5,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-22": {
+          "date": "2026-12-22",
+          "at": "2026-12-22T19:59:07+08:00",
+          "price": 4.64,
+          "returnPct": -3.333,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5340,17 +5348,23 @@
           "price": 4.69,
           "returnPct": -2.292
         },
-        "5": null,
+        "5": {
+          "horizon": 5,
+          "date": "2026-12-22",
+          "at": "2026-12-22T19:59:07+08:00",
+          "price": 4.64,
+          "returnPct": -3.333
+        },
         "20": null,
         "30": null
       },
-      "observedTradingDays": 4,
-      "currentDate": "2026-12-21",
-      "currentPrice": 4.68,
-      "currentReturnPct": -2.5,
+      "observedTradingDays": 5,
+      "currentDate": "2026-12-22",
+      "currentPrice": 4.64,
+      "currentReturnPct": -3.333,
       "maxPostExitReturnPct": -1.875,
-      "minPostExitReturnPct": -2.708,
-      "latestMatureHorizon": 3,
+      "minPostExitReturnPct": -3.333,
+      "latestMatureHorizon": 5,
       "qualityLabel": "卖出合理",
       "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
       "feedbackEligible": true
@@ -5420,6 +5434,14 @@
           "returnPct": 11.142,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-22": {
+          "date": "2026-12-22",
+          "at": "2026-12-22T19:59:07+08:00",
+          "price": 71.78,
+          "returnPct": 11.08,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5428,10 +5450,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 6,
-      "currentDate": "2026-12-21",
-      "currentPrice": 71.82,
-      "currentReturnPct": 11.142,
+      "observedTradingDays": 7,
+      "currentDate": "2026-12-22",
+      "currentPrice": 71.78,
+      "currentReturnPct": 11.08,
       "maxPostExitReturnPct": 11.142,
       "minPostExitReturnPct": -6.809,
       "latestMatureHorizon": null,
@@ -5504,6 +5526,14 @@
           "returnPct": -4.681,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-22": {
+          "date": "2026-12-22",
+          "at": "2026-12-22T19:59:07+08:00",
+          "price": 58.31,
+          "returnPct": -6.525,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5512,10 +5542,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 6,
-      "currentDate": "2026-12-21",
-      "currentPrice": 59.46,
-      "currentReturnPct": -4.681,
+      "observedTradingDays": 7,
+      "currentDate": "2026-12-22",
+      "currentPrice": 58.31,
+      "currentReturnPct": -6.525,
       "maxPostExitReturnPct": 4.056,
       "minPostExitReturnPct": -8.144,
       "latestMatureHorizon": null,
@@ -19164,11 +19194,11 @@
       },
       {
         "horizon": 5,
-        "sampleCount": 35,
-        "avgPostExitReturnPct": -1.645,
-        "medianPostExitReturnPct": -2.154,
-        "prematureExitRatePct": 22.9,
-        "avoidedLossRatePct": 40.0
+        "sampleCount": 36,
+        "avgPostExitReturnPct": -1.692,
+        "medianPostExitReturnPct": -2.192,
+        "prematureExitRatePct": 22.2,
+        "avoidedLossRatePct": 41.7
       },
       {
         "horizon": 20,
@@ -19203,11 +19233,11 @@
           },
           {
             "horizon": 5,
-            "sampleCount": 3,
-            "avgPostExitReturnPct": -8.684,
-            "medianPostExitReturnPct": -6.069,
+            "sampleCount": 4,
+            "avgPostExitReturnPct": -7.346,
+            "medianPostExitReturnPct": -4.701,
             "prematureExitRatePct": 0.0,
-            "avoidedLossRatePct": 66.7
+            "avoidedLossRatePct": 75.0
           },
           {
             "horizon": 20,
@@ -19374,8 +19404,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 886,
-    "plansCreated": 1590,
+    "snapshotsProcessed": 887,
+    "plansCreated": 1592,
     "buyChecks": 1953,
     "buysExecuted": 39,
     "sellsExecuted": 39,
@@ -19392,7 +19422,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 265
     },
-    "lastRunAt": "2026-12-22T16:48:38+08:00",
+    "lastRunAt": "2026-12-22T19:59:07+08:00",
     "lastRunSummary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)",
     "blockedMarks": []
   }
