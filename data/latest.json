@@ -6011,14 +6011,9 @@
   "update_phase_label": "14:30尾盘风控",
   "market": "A股主板",
   "source_status": {
-    "quotes": "AKShare 新浪主板快照与前复权日线 / Sina + Eastmoney/Tonghuashun fund flow + Sina turnover chip estimate + Sina global indices/futures/FX",
-    "fallback": false,
-    "degraded": true,
-    "note": "免费数据源可能延迟或限流；关键决策请复核实时行情。",
-    "warnings": [
-      "资金流Eastmoney-today获取失败：502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?fid=f62&po=1&pz=500&pn=4&np=1&fltt=2&invt=2&ut=b2884a393a59ad64002292a3e90d46a5&fs=m%3A0%2Bt%3A6...",
-      "资金流Eastmoney-5d获取失败：502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?fid=f164&po=1&pz=500&pn=1&np=1&fltt=2&invt=2&ut=b2884a393a59ad64002292a3e90d46a5&fs=m%3A0%2Bt%3A..."
-    ]
+    "quotes": "fallback seeded/latest json",
+    "fallback": true,
+    "note": "自动刷新失败，沿用上一版数据。错误：全主板扫描不完整，暂停决策 全主板第一层扫描失败，回退到战略主题库：HTTPConnectionPool(host='vip.stock.finance.sina.com.cn', port=80): Read timed out. (read timeout=60)"
   },
   "model": {
     "name": "Two-layer Serenity main-board screen",
@@ -69953,5 +69948,6 @@
       "lastRunSummary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)",
       "blockedMarks": []
     }
-  }
+  },
+  "last_attempt_at": "2026-12-22T18:06:05+08:00"
 }
