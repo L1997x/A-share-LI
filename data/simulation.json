@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-23T17:55:29+08:00|2026-12-23|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-23T19:59:17+08:00|2026-12-23|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-23T19:59:17+08:00|2026-12-23|20点次日关注",
+      "at": "2026-12-23T19:59:17+08:00",
+      "tradeDate": "2026-12-23",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-23T17:55:29+08:00|2026-12-23|14:30尾盘风控",
       "at": "2026-12-23T17:55:29+08:00",
@@ -2499,19 +2512,6 @@
         {
           "type": "buy_wait",
           "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-15T23:15:51+08:00|2026-12-15|23:10隔夜外盘复核",
-      "at": "2026-12-15T23:15:51+08:00",
-      "tradeDate": "2026-12-15",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：双环传动(watch)"
         }
       ]
     }
@@ -5326,6 +5326,14 @@
           "returnPct": -3.333,
           "phase": "evening_watch",
           "finalized": true
+        },
+        "2026-12-23": {
+          "date": "2026-12-23",
+          "at": "2026-12-23T19:59:17+08:00",
+          "price": 4.59,
+          "returnPct": -4.375,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5346,12 +5354,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 5,
-      "currentDate": "2026-12-22",
-      "currentPrice": 4.64,
-      "currentReturnPct": -3.333,
+      "observedTradingDays": 6,
+      "currentDate": "2026-12-23",
+      "currentPrice": 4.59,
+      "currentReturnPct": -4.375,
       "maxPostExitReturnPct": -1.875,
-      "minPostExitReturnPct": -3.333,
+      "minPostExitReturnPct": -4.375,
       "latestMatureHorizon": 5,
       "qualityLabel": "卖出合理",
       "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
@@ -5430,6 +5438,14 @@
           "returnPct": 11.08,
           "phase": "evening_watch",
           "finalized": true
+        },
+        "2026-12-23": {
+          "date": "2026-12-23",
+          "at": "2026-12-23T19:59:17+08:00",
+          "price": 69.8,
+          "returnPct": 8.016,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5438,10 +5454,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 7,
-      "currentDate": "2026-12-22",
-      "currentPrice": 71.78,
-      "currentReturnPct": 11.08,
+      "observedTradingDays": 8,
+      "currentDate": "2026-12-23",
+      "currentPrice": 69.8,
+      "currentReturnPct": 8.016,
       "maxPostExitReturnPct": 11.142,
       "minPostExitReturnPct": -6.809,
       "latestMatureHorizon": null,
@@ -5522,6 +5538,14 @@
           "returnPct": -6.525,
           "phase": "evening_watch",
           "finalized": true
+        },
+        "2026-12-23": {
+          "date": "2026-12-23",
+          "at": "2026-12-23T19:59:17+08:00",
+          "price": 55.31,
+          "returnPct": -11.334,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5530,12 +5554,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 7,
-      "currentDate": "2026-12-22",
-      "currentPrice": 58.31,
-      "currentReturnPct": -6.525,
+      "observedTradingDays": 8,
+      "currentDate": "2026-12-23",
+      "currentPrice": 55.31,
+      "currentReturnPct": -11.334,
       "maxPostExitReturnPct": 4.056,
-      "minPostExitReturnPct": -8.144,
+      "minPostExitReturnPct": -11.334,
       "latestMatureHorizon": null,
       "qualityLabel": "等待3个交易日样本",
       "modelAction": "样本尚未成熟，不调整卖出参数。",
@@ -19392,7 +19416,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 894,
+    "snapshotsProcessed": 895,
     "plansCreated": 1598,
     "buyChecks": 1957,
     "buysExecuted": 39,
@@ -19410,7 +19434,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 267
     },
-    "lastRunAt": "2026-12-23T17:55:29+08:00",
+    "lastRunAt": "2026-12-23T19:59:17+08:00",
     "lastRunSummary": "当前没有符合资金和风控约束的新计划",
     "blockedMarks": []
   }
