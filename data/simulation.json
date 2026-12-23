@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-23T14:29:48+08:00|2026-12-23|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-23T16:45:30+08:00|2026-12-23|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-23T16:45:30+08:00|2026-12-23|14:30尾盘风控",
+      "at": "2026-12-23T16:45:30+08:00",
+      "tradeDate": "2026-12-23",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-23T14:29:48+08:00|2026-12-23|14:30尾盘风控",
       "at": "2026-12-23T14:29:48+08:00",
@@ -2499,23 +2512,6 @@
         {
           "type": "buy_plan",
           "summary": "更新云端计划1只：双环传动(watch)"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-15T14:29:19+08:00|2026-12-15|14:30尾盘风控",
-      "at": "2026-12-15T14:29:19+08:00",
-      "tradeDate": "2026-12-15",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：中国广核(watch)、中国核电(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
     }
@@ -3540,70 +3536,6 @@
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
       "targetPositionPct": 0.09060000000000001,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "002415-2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
-      "code": "002415",
-      "name": "海康威视",
-      "status": "cancelled",
-      "signalDate": "2026-12-15",
-      "signalPhase": "morning_entry",
-      "createdRunKey": "2026-12-15T12:31:07+08:00|2026-12-15|11:20午前买入复检",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-12-16",
-      "plannedEntryPrice": 34.16,
-      "maxBuyPrice": 34.57,
-      "noChasePrice": 37.97,
-      "score": 7.8,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金偏冷",
-      "globalMarketLabel": "外盘偏弱",
-      "contextPositionMultiplier": 0.87,
-      "feedbackPositionMultiplier": 1.0,
-      "feedbackEvidenceLevel": "insufficient",
-      "entryEvidenceLevel": "insufficient",
-      "planType": "watch",
-      "targetPositionPct": 0.08700000000000001,
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "股票已调出最新池，取消旧买入计划",
-      "executedAt": "",
-      "executionPrice": null
-    },
-    {
-      "id": "000651-2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
-      "code": "000651",
-      "name": "格力电器",
-      "status": "cancelled",
-      "signalDate": "2026-12-15",
-      "signalPhase": "morning_entry",
-      "createdRunKey": "2026-12-15T09:56:53+08:00|2026-12-15|10点早盘接入",
-      "plannedExecutionPhase": "morning_entry",
-      "validUntilDate": "2026-12-16",
-      "plannedEntryPrice": 39.38,
-      "maxBuyPrice": 39.6,
-      "noChasePrice": 43.9,
-      "score": 7.9,
-      "buySignalKey": "wait",
-      "statusKey": "wait",
-      "entrySafetyBlockBuy": false,
-      "trendTradeEligible": true,
-      "trendLabel": "上涨趋势",
-      "marketFundHeatLabel": "资金平稳",
-      "globalMarketLabel": "外盘偏弱",
-      "contextPositionMultiplier": 0.884,
-      "feedbackPositionMultiplier": 1.0,
-      "feedbackEvidenceLevel": "insufficient",
-      "entryEvidenceLevel": "insufficient",
-      "planType": "watch",
-      "targetPositionPct": 0.0884,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
@@ -19460,7 +19392,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 892,
+    "snapshotsProcessed": 893,
     "plansCreated": 1598,
     "buyChecks": 1957,
     "buysExecuted": 39,
@@ -19478,8 +19410,8 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 267
     },
-    "lastRunAt": "2026-12-23T14:29:48+08:00",
-    "lastRunSummary": "更新云端计划2只：张江高科(watch)、神州信息(watch)；本次买入复检未成交，原因已写入决策复盘",
+    "lastRunAt": "2026-12-23T16:45:30+08:00",
+    "lastRunSummary": "当前没有符合资金和风控约束的新计划",
     "blockedMarks": []
   }
 }
