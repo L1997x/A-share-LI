@@ -1791,8 +1791,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-23T16:45:30+08:00|2026-12-23|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-23T17:55:29+08:00|2026-12-23|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-23T17:55:29+08:00|2026-12-23|14:30尾盘风控",
+      "at": "2026-12-23T17:55:29+08:00",
+      "tradeDate": "2026-12-23",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-23T16:45:30+08:00|2026-12-23|14:30尾盘风控",
       "at": "2026-12-23T16:45:30+08:00",
@@ -2495,19 +2508,6 @@
       "tradeDate": "2026-12-15",
       "phase": "23:10隔夜外盘复核",
       "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：双环传动(watch)"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-15T19:58:10+08:00|2026-12-15|20点次日关注",
-      "at": "2026-12-15T19:58:10+08:00",
-      "tradeDate": "2026-12-15",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
       "events": [
         {
           "type": "buy_plan",
@@ -19392,7 +19392,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 893,
+    "snapshotsProcessed": 894,
     "plansCreated": 1598,
     "buyChecks": 1957,
     "buysExecuted": 39,
@@ -19410,7 +19410,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 267
     },
-    "lastRunAt": "2026-12-23T16:45:30+08:00",
+    "lastRunAt": "2026-12-23T17:55:29+08:00",
     "lastRunSummary": "当前没有符合资金和风控约束的新计划",
     "blockedMarks": []
   }
