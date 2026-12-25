@@ -1847,8 +1847,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
+  "lastAutoRunKey": "2026-12-25T09:58:58+08:00|2026-12-25|10点早盘接入",
   "autoLog": [
+    {
+      "runKey": "2026-12-25T09:58:58+08:00|2026-12-25|10点早盘接入",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "at": "2026-12-24T22:09:37+08:00",
@@ -2541,23 +2558,6 @@
           "summary": "更新云端计划2只：神州信息(watch)、格尔软件(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-17T14:28:42+08:00|2026-12-17|14:30尾盘风控",
-      "at": "2026-12-17T14:28:42+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：吉大正元(watch)、格尔软件(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
@@ -2565,7 +2565,7 @@
       "id": "002050-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "002050",
       "name": "三花智控",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2589,7 +2589,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2597,7 +2597,7 @@
       "id": "002747-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "002747",
       "name": "埃斯顿",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2621,7 +2621,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2629,7 +2629,7 @@
       "id": "601689-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "601689",
       "name": "拓普集团",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2653,7 +2653,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2661,7 +2661,7 @@
       "id": "000555-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "000555",
       "name": "神州信息",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2685,7 +2685,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2693,7 +2693,7 @@
       "id": "603667-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "603667",
       "name": "五洲新春",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2717,7 +2717,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2725,7 +2725,7 @@
       "id": "603583-2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
       "code": "603583",
       "name": "捷昌驱动",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-24T22:09:37+08:00|2026-12-24|20点次日关注",
@@ -2749,7 +2749,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0872,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2757,7 +2757,7 @@
       "id": "002467-2026-12-24T13:29:21+08:00|2026-12-24|13:30午后买入复检",
       "code": "002467",
       "name": "二六三",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "morning_entry",
       "createdRunKey": "2026-12-24T13:29:21+08:00|2026-12-24|13:30午后买入复检",
@@ -2781,7 +2781,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0993,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2789,7 +2789,7 @@
       "id": "002472-2026-12-24T09:59:11+08:00|2026-12-24|10点早盘接入",
       "code": "002472",
       "name": "双环传动",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-24",
       "signalPhase": "morning_entry",
       "createdRunKey": "2026-12-24T09:59:11+08:00|2026-12-24|10点早盘接入",
@@ -2813,7 +2813,7 @@
       "planType": "watch",
       "targetPositionPct": 0.0903,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3778,8 +3778,152 @@
       "executionPrice": null
     }
   ],
-  "sellPlans": {},
+  "sellPlans": {
+    "002139": {
+      "code": "002139",
+      "name": "拓邦股份",
+      "status": "pending",
+      "createdRunKey": "2026-12-25T09:58:58+08:00|2026-12-25|10点早盘接入",
+      "updatedRunKey": "2026-12-25T09:58:58+08:00|2026-12-25|10点早盘接入",
+      "plannedCheckPhase": "afternoon_risk",
+      "hardStopPrice": 11.96,
+      "takeProfitPrice": 14.25,
+      "trailingStopPct": 0.06,
+      "maxHoldDays": 10,
+      "sellPriority": "normal",
+      "warning": "",
+      "lastDecision": "继续持有"
+    }
+  },
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-002472-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002472",
+      "name": "双环传动",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 42.14,
+      "maxBuyPrice": 43.89,
+      "score": 7.8
+    },
+    {
+      "id": "buy_cancelled-002467-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002467",
+      "name": "二六三",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 5.17,
+      "maxBuyPrice": 5.53,
+      "score": 7.7
+    },
+    {
+      "id": "buy_cancelled-603583-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "603583",
+      "name": "捷昌驱动",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 27.13,
+      "maxBuyPrice": 27.41,
+      "score": 7.8
+    },
+    {
+      "id": "buy_cancelled-603667-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "603667",
+      "name": "五洲新春",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 53.51,
+      "maxBuyPrice": 57.24,
+      "score": 8.2
+    },
+    {
+      "id": "buy_cancelled-000555-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "000555",
+      "name": "神州信息",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 11.37,
+      "maxBuyPrice": 12.49,
+      "score": 8.3
+    },
+    {
+      "id": "buy_cancelled-601689-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "601689",
+      "name": "拓普集团",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 48.6,
+      "maxBuyPrice": 50.57,
+      "score": 9.2
+    },
+    {
+      "id": "buy_cancelled-002747-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002747",
+      "name": "埃斯顿",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 27.99,
+      "maxBuyPrice": 28.19,
+      "score": 9.7
+    },
+    {
+      "id": "buy_cancelled-002050-2026-12-25T09:58:58+08:00",
+      "at": "2026-12-25T09:58:58+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "10点早盘接入",
+      "phaseKey": "morning_entry",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "002050",
+      "name": "三花智控",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 34.12,
+      "maxBuyPrice": 34.4,
+      "score": 10.3
+    },
     {
       "id": "buy_plan_created-603583-2026-12-24T22:09:37+08:00",
       "at": "2026-12-24T22:09:37+08:00",
@@ -5383,137 +5527,6 @@
       "plannedEntryPrice": 8.76,
       "maxBuyPrice": 8.77,
       "score": 9.1
-    },
-    {
-      "id": "buy_deferred-002472-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "002472",
-      "name": "双环传动",
-      "summary": "价格未触发",
-      "reason": "快照价格高于最高买入触发价",
-      "plannedEntryPrice": 41.36,
-      "maxBuyPrice": 42.55,
-      "snapshotPrice": 53.08,
-      "score": 8.1
-    },
-    {
-      "id": "buy_cancelled-600570-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "600570",
-      "name": "恒生电子",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 21.19,
-      "maxBuyPrice": 21.79,
-      "score": 8.2
-    },
-    {
-      "id": "buy_cancelled-603626-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "603626",
-      "name": "科森科技",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 27.48,
-      "maxBuyPrice": 28.98,
-      "score": 8.2
-    },
-    {
-      "id": "buy_cancelled-002747-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "002747",
-      "name": "埃斯顿",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 26.81,
-      "maxBuyPrice": 27.81,
-      "score": 9.0
-    },
-    {
-      "id": "buy_deferred-002642-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "002642",
-      "name": "荣联科技",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 10.27,
-      "maxBuyPrice": 11.26,
-      "score": 7.5
-    },
-    {
-      "id": "buy_deferred-603236-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603236",
-      "name": "移远通信",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 80.74,
-      "maxBuyPrice": 82.1,
-      "score": 8.1
-    },
-    {
-      "id": "buy_deferred-601689-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "601689",
-      "name": "拓普集团",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 48.21,
-      "maxBuyPrice": 50.12,
-      "score": 9.2
-    },
-    {
-      "id": "buy_plan_created-002642-2026-12-22T09:57:25+08:00",
-      "at": "2026-12-22T09:57:25+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002642",
-      "name": "荣联科技",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 10.27,
-      "maxBuyPrice": 11.26,
-      "noChasePrice": 16.12,
-      "validUntilDate": "2026-12-23",
-      "score": 7.5
     }
   ],
   "exitReviews": [
@@ -19700,9 +19713,9 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 905,
+    "snapshotsProcessed": 906,
     "plansCreated": 1646,
-    "buyChecks": 1973,
+    "buyChecks": 1981,
     "buysExecuted": 40,
     "sellsExecuted": 39,
     "waitReasonCounts": {
@@ -19716,10 +19729,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 33,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 270
+      "股票已调出最新池，取消旧买入计划": 278
     },
-    "lastRunAt": "2026-12-24T22:09:37+08:00",
-    "lastRunSummary": "更新云端计划6只：三花智控(watch)、埃斯顿(watch)、拓普集团(watch)、神州信息(watch)、五洲新春(watch)、捷昌驱动(watch)",
+    "lastRunAt": "2026-12-25T09:58:58+08:00",
+    "lastRunSummary": "当前没有符合资金和风控约束的新计划；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
