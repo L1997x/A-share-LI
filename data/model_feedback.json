@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T13:28:34+08:00",
+  "generated_at": "2026-12-25T15:04:43+08:00",
   "as_of_date": "2026-12-25",
   "method": "历史推荐快照归因：按主题、买入信号、状态、个股资金流、市场资金热度、全球市场影响、有效筹码、全主板排名、接入价偏离、市场阶段和更新时间段等维度，计算后续收益相对同期推荐池均值的超额收益；样本少时做收缩，单股反馈分封顶；乱码/异常因子与缺失因子不参与惩罚。",
   "horizons": [
@@ -35,9 +35,8 @@
       "warm": 450
     },
     "update_phase_counts": {
-      "13:30午后买入复检": 130,
       "14:30尾盘风控": 40,
-      "20点次日关注": 1220,
+      "20点次日关注": 1350,
       "23:10隔夜外盘复核": 2050
     },
     "entry_market_regime_counts": {
@@ -51,7 +50,7 @@
     }
   },
   "summary": {
-    "factor_count": 68,
+    "factor_count": 67,
     "positive_factor_count": 20,
     "negative_factor_count": 25,
     "top_positive": [
@@ -2619,17 +2618,17 @@
       ]
     },
     {
-      "id": "market_fund_heat:资金热度未知",
-      "dimension": "market_fund_heat",
-      "value": "资金热度未知",
-      "label": "市场资金热度=资金热度未知",
-      "sample_count": 1220,
-      "weighted_sample_count": 32.73,
-      "avg_return_pct": -0.53,
+      "id": "update_phase:20点次日关注",
+      "dimension": "update_phase",
+      "value": "20点次日关注",
+      "label": "更新时段=20点次日关注",
+      "sample_count": 1350,
+      "weighted_sample_count": 55.03,
+      "avg_return_pct": -0.63,
       "avg_excess_return_pct": 0.0,
       "shrunk_excess_return_pct": 0.0,
-      "hit_rate_pct": 46.27,
-      "confidence": 0.993,
+      "hit_rate_pct": 50.93,
+      "confidence": 0.994,
       "score_effect": 0.0,
       "evidence_level": "strong",
       "application_weight": 1.0,
@@ -2642,16 +2641,16 @@
       ]
     },
     {
-      "id": "update_phase:20点次日关注",
-      "dimension": "update_phase",
-      "value": "20点次日关注",
-      "label": "更新时段=20点次日关注",
+      "id": "market_fund_heat:资金热度未知",
+      "dimension": "market_fund_heat",
+      "value": "资金热度未知",
+      "label": "市场资金热度=资金热度未知",
       "sample_count": 1220,
-      "weighted_sample_count": 53.26,
-      "avg_return_pct": -0.59,
+      "weighted_sample_count": 32.73,
+      "avg_return_pct": -0.53,
       "avg_excess_return_pct": 0.0,
       "shrunk_excess_return_pct": 0.0,
-      "hit_rate_pct": 51.04,
+      "hit_rate_pct": 46.27,
       "confidence": 0.993,
       "score_effect": 0.0,
       "evidence_level": "strong",
@@ -2910,29 +2909,6 @@
       "evidence_level": "usable",
       "application_weight": 0.65,
       "decision_eligible": true,
-      "horizons": [
-        1,
-        3,
-        5,
-        10
-      ]
-    },
-    {
-      "id": "update_phase:13:30午后买入复检",
-      "dimension": "update_phase",
-      "value": "13:30午后买入复检",
-      "label": "更新时段=13:30午后买入复检",
-      "sample_count": 130,
-      "weighted_sample_count": 1.77,
-      "avg_return_pct": -2.02,
-      "avg_excess_return_pct": 0.0,
-      "shrunk_excess_return_pct": 0.0,
-      "hit_rate_pct": 47.65,
-      "confidence": 0.209,
-      "score_effect": 0.0,
-      "evidence_level": "insufficient",
-      "application_weight": 0.0,
-      "decision_eligible": false,
       "horizons": [
         1,
         3,
