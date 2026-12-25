@@ -1847,8 +1847,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-25T15:04:43+08:00|2026-12-25|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-25T16:16:13+08:00|2026-12-25|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-25T16:16:13+08:00|2026-12-25|14:30尾盘风控",
+      "at": "2026-12-25T16:16:13+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：云南白药(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-25T15:04:43+08:00|2026-12-25|14:30尾盘风控",
       "at": "2026-12-25T15:04:43+08:00",
@@ -2549,36 +2562,23 @@
           "summary": "更新云端计划2只：神州信息(watch)、格尔软件(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-17T19:51:04+08:00|2026-12-17|14:30尾盘风控",
-      "at": "2026-12-17T19:51:04+08:00",
-      "tradeDate": "2026-12-17",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：神州信息(watch)、格尔软件(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "000538-2026-12-25T15:04:43+08:00|2026-12-25|14:30尾盘风控",
+      "id": "000538-2026-12-25T16:16:13+08:00|2026-12-25|14:30尾盘风控",
       "code": "000538",
       "name": "云南白药",
       "status": "pending",
       "signalDate": "2026-12-25",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-25T15:04:43+08:00|2026-12-25|14:30尾盘风控",
+      "createdRunKey": "2026-12-25T16:16:13+08:00|2026-12-25|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-28",
       "plannedEntryPrice": 55.57,
       "maxBuyPrice": 56.67,
       "noChasePrice": 63.35,
-      "score": 8.2,
+      "score": 8.1,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2586,12 +2586,12 @@
       "trendLabel": "上涨趋势",
       "marketFundHeatLabel": "资金偏冷",
       "globalMarketLabel": "外盘中性",
-      "contextPositionMultiplier": 0.814,
+      "contextPositionMultiplier": 0.808,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
-      "targetPositionPct": 0.0814,
+      "targetPositionPct": 0.08080000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "",
       "executedAt": "",
@@ -3608,6 +3608,24 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-000538-2026-12-25T16:16:13+08:00",
+      "at": "2026-12-25T16:16:13+08:00",
+      "tradeDate": "2026-12-25",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "000538",
+      "name": "云南白药",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 55.57,
+      "maxBuyPrice": 56.67,
+      "noChasePrice": 63.35,
+      "validUntilDate": "2026-12-28",
+      "score": 8.1
+    },
     {
       "id": "buy_plan_created-000538-2026-12-25T15:04:43+08:00",
       "at": "2026-12-25T15:04:43+08:00",
@@ -5325,22 +5343,6 @@
       "plannedEntryPrice": 80.74,
       "maxBuyPrice": 82.1,
       "score": 8.1
-    },
-    {
-      "id": "buy_cancelled-601689-2026-12-22T13:28:26+08:00",
-      "at": "2026-12-22T13:28:26+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "601689",
-      "name": "拓普集团",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 48.21,
-      "maxBuyPrice": 50.12,
-      "score": 9.2
     }
   ],
   "exitReviews": [
@@ -19527,8 +19529,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 908,
-    "plansCreated": 1649,
+    "snapshotsProcessed": 909,
+    "plansCreated": 1650,
     "buyChecks": 1983,
     "buysExecuted": 40,
     "sellsExecuted": 39,
@@ -19545,7 +19547,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 278
     },
-    "lastRunAt": "2026-12-25T15:04:43+08:00",
+    "lastRunAt": "2026-12-25T16:16:13+08:00",
     "lastRunSummary": "更新云端计划1只：云南白药(watch)",
     "blockedMarks": []
   }
