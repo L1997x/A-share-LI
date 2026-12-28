@@ -32,7 +32,9 @@
       "industry": "27",
       "strategy": null,
       "themeGroup": "动态强势候选",
-      "updatedAt": "2026-12-24T09:59:11+08:00"
+      "updatedAt": "2026-12-24T09:59:11+08:00",
+      "scoreExitStreak": 0,
+      "scoreExitDate": "2026-12-28"
     }
   },
   "trades": [
@@ -1847,8 +1849,25 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
+  "lastAutoRunKey": "2026-12-28T14:29:43+08:00|2026-12-28|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-28T14:29:43+08:00|2026-12-28|14:30尾盘风控",
+      "at": "2026-12-28T14:29:43+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "当前没有符合资金和风控约束的新计划"
+        },
+        {
+          "type": "buy_wait",
+          "summary": "本次买入复检未成交，原因已写入决策复盘"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
       "at": "2026-12-25T23:21:17+08:00",
@@ -2545,23 +2564,6 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-18T09:57:33+08:00|2026-12-18|10点早盘接入",
-      "at": "2026-12-18T09:57:33+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划4只：华东数控(watch)、锋龙股份(watch)、证通电子(watch)、峨眉山Ａ(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
@@ -2569,7 +2571,7 @@
       "id": "000538-2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
       "code": "000538",
       "name": "云南白药",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-25",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
@@ -2593,7 +2595,7 @@
       "planType": "watch",
       "targetPositionPct": 0.08080000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -2601,7 +2603,7 @@
       "id": "600887-2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
       "code": "600887",
       "name": "伊利股份",
-      "status": "pending",
+      "status": "cancelled",
       "signalDate": "2026-12-25",
       "signalPhase": "evening_watch",
       "createdRunKey": "2026-12-25T23:21:17+08:00|2026-12-25|20点次日关注",
@@ -2625,7 +2627,7 @@
       "planType": "watch",
       "targetPositionPct": 0.08080000000000001,
       "reason": "观察计划，尚未升级为可执行买入信号",
-      "cancelReason": "",
+      "cancelReason": "股票已调出最新池，取消旧买入计划",
       "executedAt": "",
       "executionPrice": null
     },
@@ -3596,7 +3598,7 @@
       "name": "拓邦股份",
       "status": "pending",
       "createdRunKey": "2026-12-25T09:58:58+08:00|2026-12-25|10点早盘接入",
-      "updatedRunKey": "2026-12-25T13:28:42+08:00|2026-12-25|13:30午后买入复检",
+      "updatedRunKey": "2026-12-28T14:29:43+08:00|2026-12-28|14:30尾盘风控",
       "plannedCheckPhase": "afternoon_risk",
       "hardStopPrice": 11.96,
       "takeProfitPrice": 14.25,
@@ -3608,6 +3610,38 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_cancelled-600887-2026-12-28T14:29:43+08:00",
+      "at": "2026-12-28T14:29:43+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 32.92,
+      "maxBuyPrice": 33.54,
+      "score": 7.5
+    },
+    {
+      "id": "buy_cancelled-000538-2026-12-28T14:29:43+08:00",
+      "at": "2026-12-28T14:29:43+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_cancelled",
+      "status": "cancelled",
+      "code": "000538",
+      "name": "云南白药",
+      "summary": "调出股票池后取消买入",
+      "reason": "股票已调出最新池，取消旧买入计划",
+      "plannedEntryPrice": 55.67,
+      "maxBuyPrice": 56.88,
+      "score": 8.2
+    },
     {
       "id": "buy_plan_created-600887-2026-12-25T23:21:17+08:00",
       "at": "2026-12-25T23:21:17+08:00",
@@ -5303,42 +5337,6 @@
     {
       "id": "buy_plan_created-600406-2026-12-22T16:48:38+08:00",
       "at": "2026-12-22T16:48:38+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600406",
-      "name": "国电南瑞",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 24.4,
-      "maxBuyPrice": 24.55,
-      "noChasePrice": 26.92,
-      "validUntilDate": "2026-12-23",
-      "score": 8.5
-    },
-    {
-      "id": "buy_plan_created-600887-2026-12-22T15:32:50+08:00",
-      "at": "2026-12-22T15:32:50+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600887",
-      "name": "伊利股份",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 32.72,
-      "maxBuyPrice": 33.28,
-      "noChasePrice": 37.12,
-      "validUntilDate": "2026-12-23",
-      "score": 7.5
-    },
-    {
-      "id": "buy_plan_created-600406-2026-12-22T15:32:50+08:00",
-      "at": "2026-12-22T15:32:50+08:00",
       "tradeDate": "2026-12-22",
       "phase": "14:30尾盘风控",
       "phaseKey": "afternoon_risk",
@@ -19547,9 +19545,9 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 912,
+    "snapshotsProcessed": 913,
     "plansCreated": 1656,
-    "buyChecks": 1983,
+    "buyChecks": 1985,
     "buysExecuted": 40,
     "sellsExecuted": 39,
     "waitReasonCounts": {
@@ -19563,10 +19561,10 @@
     "cancelReasonCounts": {
       "模型或接入安全层硬拦截": 33,
       "未满足上涨趋势门槛，取消旧买入计划": 7,
-      "股票已调出最新池，取消旧买入计划": 278
+      "股票已调出最新池，取消旧买入计划": 280
     },
-    "lastRunAt": "2026-12-25T23:21:17+08:00",
-    "lastRunSummary": "更新云端计划2只：云南白药(watch)、伊利股份(watch)",
+    "lastRunAt": "2026-12-28T14:29:43+08:00",
+    "lastRunSummary": "当前没有符合资金和风控约束的新计划；本次买入复检未成交，原因已写入决策复盘",
     "blockedMarks": []
   }
 }
