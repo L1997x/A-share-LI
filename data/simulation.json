@@ -1849,8 +1849,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-28T19:58:24+08:00|2026-12-28|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-28T19:58:24+08:00|2026-12-28|20点次日关注",
+      "at": "2026-12-28T19:58:24+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划1只：国电南瑞(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "at": "2026-12-28T19:18:22+08:00",
@@ -2539,36 +2552,23 @@
           "summary": "更新云端计划1只：伊利股份(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-18T15:26:40+08:00|2026-12-18|14:30尾盘风控",
-      "at": "2026-12-18T15:26:40+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600406-2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
+      "id": "600406-2026-12-28T19:58:24+08:00|2026-12-28|20点次日关注",
       "code": "600406",
       "name": "国电南瑞",
       "status": "pending",
       "signalDate": "2026-12-28",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-28T19:58:24+08:00|2026-12-28|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-29",
-      "plannedEntryPrice": 24.46,
-      "maxBuyPrice": 24.56,
+      "plannedEntryPrice": 24.45,
+      "maxBuyPrice": 24.55,
       "noChasePrice": 26.92,
-      "score": 9.2,
+      "score": 8.7,
       "buySignalKey": "wait",
       "statusKey": "wait",
       "entrySafetyBlockBuy": false,
@@ -2576,12 +2576,12 @@
       "trendLabel": "上涨趋势",
       "marketFundHeatLabel": "资金平稳",
       "globalMarketLabel": "外盘中性",
-      "contextPositionMultiplier": 0.971,
+      "contextPositionMultiplier": 0.969,
       "feedbackPositionMultiplier": 1.0,
       "feedbackEvidenceLevel": "insufficient",
       "entryEvidenceLevel": "insufficient",
       "planType": "watch",
-      "targetPositionPct": 0.0971,
+      "targetPositionPct": 0.0969,
       "reason": "观察计划，尚未升级为可执行买入信号",
       "cancelReason": "",
       "executedAt": "",
@@ -3630,6 +3630,24 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-600406-2026-12-28T19:58:24+08:00",
+      "at": "2026-12-28T19:58:24+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600406",
+      "name": "国电南瑞",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 24.45,
+      "maxBuyPrice": 24.55,
+      "noChasePrice": 26.92,
+      "validUntilDate": "2026-12-29",
+      "score": 8.7
+    },
     {
       "id": "buy_plan_created-601668-2026-12-28T19:18:22+08:00",
       "at": "2026-12-28T19:18:22+08:00",
@@ -5353,24 +5371,6 @@
       "plannedEntryPrice": 26.8,
       "maxBuyPrice": 27.4,
       "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-000555-2026-12-23T14:29:48+08:00",
-      "at": "2026-12-23T14:29:48+08:00",
-      "tradeDate": "2026-12-23",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "000555",
-      "name": "神州信息",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 11.09,
-      "maxBuyPrice": 12.03,
-      "noChasePrice": 17.38,
-      "validUntilDate": "2026-12-24",
-      "score": 7.6
     }
   ],
   "exitReviews": [
@@ -5455,6 +5455,14 @@
           "returnPct": -7.083,
           "phase": "evening_watch",
           "finalized": true
+        },
+        "2026-12-28": {
+          "date": "2026-12-28",
+          "at": "2026-12-28T19:58:24+08:00",
+          "price": 4.43,
+          "returnPct": -7.708,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5475,12 +5483,12 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 8,
-      "currentDate": "2026-12-25",
-      "currentPrice": 4.46,
-      "currentReturnPct": -7.083,
+      "observedTradingDays": 9,
+      "currentDate": "2026-12-28",
+      "currentPrice": 4.43,
+      "currentReturnPct": -7.708,
       "maxPostExitReturnPct": -1.875,
-      "minPostExitReturnPct": -7.083,
+      "minPostExitReturnPct": -7.708,
       "latestMatureHorizon": 5,
       "qualityLabel": "卖出合理",
       "modelAction": "卖出后未出现明显机会损失，保持当前退出纪律。",
@@ -19565,8 +19573,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 916,
-    "plansCreated": 1665,
+    "snapshotsProcessed": 917,
+    "plansCreated": 1666,
     "buyChecks": 1985,
     "buysExecuted": 40,
     "sellsExecuted": 39,
@@ -19583,8 +19591,8 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 280
     },
-    "lastRunAt": "2026-12-28T19:18:22+08:00",
-    "lastRunSummary": "更新云端计划3只：国电南瑞(watch)、中国化学(watch)、中国建筑(watch)",
+    "lastRunAt": "2026-12-28T19:58:24+08:00",
+    "lastRunSummary": "更新云端计划1只：国电南瑞(watch)",
     "blockedMarks": []
   }
 }
