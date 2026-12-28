@@ -1849,8 +1849,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
+      "at": "2026-12-28T19:18:22+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划3只：国电南瑞(watch)、中国化学(watch)、中国建筑(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
       "at": "2026-12-28T16:57:10+08:00",
@@ -2539,34 +2552,17 @@
           "summary": "当前没有符合资金和风控约束的新计划"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-18T14:35:43+08:00|2026-12-18|13:30午后买入复检",
-      "at": "2026-12-18T14:35:43+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：中远海控(watch)、伊利股份(watch)、大港股份(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600406-2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "id": "600406-2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "code": "600406",
       "name": "国电南瑞",
       "status": "pending",
       "signalDate": "2026-12-28",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "createdRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-29",
       "plannedEntryPrice": 24.46,
@@ -2592,13 +2588,13 @@
       "executionPrice": null
     },
     {
-      "id": "601117-2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "id": "601117-2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "code": "601117",
       "name": "中国化学",
       "status": "pending",
       "signalDate": "2026-12-28",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "createdRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-29",
       "plannedEntryPrice": 7.12,
@@ -2624,13 +2620,13 @@
       "executionPrice": null
     },
     {
-      "id": "601668-2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "id": "601668-2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "code": "601668",
       "name": "中国建筑",
       "status": "pending",
       "signalDate": "2026-12-28",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-28T16:57:10+08:00|2026-12-28|14:30尾盘风控",
+      "createdRunKey": "2026-12-28T19:18:22+08:00|2026-12-28|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-29",
       "plannedEntryPrice": 4.66,
@@ -3634,6 +3630,60 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-601668-2026-12-28T19:18:22+08:00",
+      "at": "2026-12-28T19:18:22+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601668",
+      "name": "中国建筑",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 4.66,
+      "maxBuyPrice": 4.71,
+      "noChasePrice": 5.2,
+      "validUntilDate": "2026-12-29",
+      "score": 7.9
+    },
+    {
+      "id": "buy_plan_created-601117-2026-12-28T19:18:22+08:00",
+      "at": "2026-12-28T19:18:22+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "601117",
+      "name": "中国化学",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 7.12,
+      "maxBuyPrice": 7.16,
+      "noChasePrice": 7.83,
+      "validUntilDate": "2026-12-29",
+      "score": 8.1
+    },
+    {
+      "id": "buy_plan_created-600406-2026-12-28T19:18:22+08:00",
+      "at": "2026-12-28T19:18:22+08:00",
+      "tradeDate": "2026-12-28",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600406",
+      "name": "国电南瑞",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 24.46,
+      "maxBuyPrice": 24.56,
+      "noChasePrice": 26.92,
+      "validUntilDate": "2026-12-29",
+      "score": 9.2
+    },
     {
       "id": "buy_plan_created-601668-2026-12-28T16:57:10+08:00",
       "at": "2026-12-28T16:57:10+08:00",
@@ -5321,60 +5371,6 @@
       "noChasePrice": 17.38,
       "validUntilDate": "2026-12-24",
       "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-600895-2026-12-23T14:29:48+08:00",
-      "at": "2026-12-23T14:29:48+08:00",
-      "tradeDate": "2026-12-23",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600895",
-      "name": "张江高科",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 26.8,
-      "maxBuyPrice": 27.4,
-      "noChasePrice": 33.32,
-      "validUntilDate": "2026-12-24",
-      "score": 7.6
-    },
-    {
-      "id": "buy_plan_created-600406-2026-12-22T23:22:14+08:00",
-      "at": "2026-12-22T23:22:14+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600406",
-      "name": "国电南瑞",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 24.39,
-      "maxBuyPrice": 24.54,
-      "noChasePrice": 26.92,
-      "validUntilDate": "2026-12-23",
-      "score": 8.4
-    },
-    {
-      "id": "buy_plan_created-600406-2026-12-22T23:15:49+08:00",
-      "at": "2026-12-22T23:15:49+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "600406",
-      "name": "国电南瑞",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 24.38,
-      "maxBuyPrice": 24.53,
-      "noChasePrice": 26.92,
-      "validUntilDate": "2026-12-23",
-      "score": 8.4
     }
   ],
   "exitReviews": [
@@ -19569,8 +19565,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 915,
-    "plansCreated": 1662,
+    "snapshotsProcessed": 916,
+    "plansCreated": 1665,
     "buyChecks": 1985,
     "buysExecuted": 40,
     "sellsExecuted": 39,
@@ -19587,7 +19583,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 280
     },
-    "lastRunAt": "2026-12-28T16:57:10+08:00",
+    "lastRunAt": "2026-12-28T19:18:22+08:00",
     "lastRunSummary": "更新云端计划3只：国电南瑞(watch)、中国化学(watch)、中国建筑(watch)",
     "blockedMarks": []
   }
