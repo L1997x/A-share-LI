@@ -1904,8 +1904,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+      "at": "2026-12-29T21:47:07+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：中科软(executable)、宁波银行(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
       "at": "2026-12-29T18:54:16+08:00",
@@ -2594,34 +2607,17 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-21T09:58:42+08:00|2026-12-21|10点早盘接入",
-      "at": "2026-12-21T09:58:42+08:00",
-      "tradeDate": "2026-12-21",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划3只：拓普集团(watch)、双环传动(watch)、恒生电子(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "603927-2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+      "id": "603927-2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
       "code": "603927",
       "name": "中科软",
       "status": "pending",
       "signalDate": "2026-12-29",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
       "plannedEntryPrice": 15.05,
@@ -2647,13 +2643,13 @@
       "executionPrice": null
     },
     {
-      "id": "002142-2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+      "id": "002142-2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
       "code": "002142",
       "name": "宁波银行",
       "status": "pending",
       "signalDate": "2026-12-29",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
       "plannedEntryPrice": 34.98,
@@ -3721,6 +3717,42 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002142-2026-12-29T21:47:07+08:00",
+      "at": "2026-12-29T21:47:07+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002142",
+      "name": "宁波银行",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 34.98,
+      "maxBuyPrice": 35.24,
+      "noChasePrice": 38.38,
+      "validUntilDate": "2026-12-30",
+      "score": 8.4
+    },
+    {
+      "id": "buy_plan_created-603927-2026-12-29T21:47:07+08:00",
+      "at": "2026-12-29T21:47:07+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603927",
+      "name": "中科软",
+      "summary": "生成可执行计划",
+      "reason": "明确可买信号：可突破试探",
+      "plannedEntryPrice": 15.05,
+      "maxBuyPrice": 15.05,
+      "noChasePrice": 15.39,
+      "validUntilDate": "2026-12-30",
+      "score": 7.7
+    },
     {
       "id": "buy_plan_created-002142-2026-12-29T18:54:16+08:00",
       "at": "2026-12-29T18:54:16+08:00",
@@ -5440,38 +5472,6 @@
       "noChasePrice": 39.11,
       "validUntilDate": "2026-12-25",
       "score": 10.0
-    },
-    {
-      "id": "buy_cancelled-000555-2026-12-24T09:59:11+08:00",
-      "at": "2026-12-24T09:59:11+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "000555",
-      "name": "神州信息",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 11.09,
-      "maxBuyPrice": 12.03,
-      "score": 7.6
-    },
-    {
-      "id": "buy_cancelled-600895-2026-12-24T09:59:11+08:00",
-      "at": "2026-12-24T09:59:11+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_cancelled",
-      "status": "cancelled",
-      "code": "600895",
-      "name": "张江高科",
-      "summary": "调出股票池后取消买入",
-      "reason": "股票已调出最新池，取消旧买入计划",
-      "plannedEntryPrice": 26.8,
-      "maxBuyPrice": 27.4,
-      "score": 7.6
     }
   ],
   "exitReviews": [
@@ -5564,6 +5564,14 @@
           "returnPct": -7.708,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-29": {
+          "date": "2026-12-29",
+          "at": "2026-12-29T21:47:07+08:00",
+          "price": 4.47,
+          "returnPct": -6.875,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5584,10 +5592,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 9,
-      "currentDate": "2026-12-28",
-      "currentPrice": 4.43,
-      "currentReturnPct": -7.708,
+      "observedTradingDays": 10,
+      "currentDate": "2026-12-29",
+      "currentPrice": 4.47,
+      "currentReturnPct": -6.875,
       "maxPostExitReturnPct": -1.875,
       "minPostExitReturnPct": -7.708,
       "latestMatureHorizon": 5,
@@ -19674,8 +19682,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 922,
-    "plansCreated": 1678,
+    "snapshotsProcessed": 923,
+    "plansCreated": 1680,
     "buyChecks": 1992,
     "buysExecuted": 41,
     "sellsExecuted": 39,
@@ -19693,7 +19701,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 283
     },
-    "lastRunAt": "2026-12-29T18:54:16+08:00",
+    "lastRunAt": "2026-12-29T21:47:07+08:00",
     "lastRunSummary": "更新云端计划2只：中科软(executable)、宁波银行(watch)",
     "blockedMarks": []
   }
