@@ -1904,8 +1904,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
+      "at": "2026-12-29T18:54:16+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：中科软(executable)、宁波银行(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
       "at": "2026-12-29T16:56:36+08:00",
@@ -2598,30 +2611,17 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-18T23:15:17+08:00|2026-12-18|23:10隔夜外盘复核",
-      "at": "2026-12-18T23:15:17+08:00",
-      "tradeDate": "2026-12-18",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：伊利股份(watch)、大港股份(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "603927-2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
+      "id": "603927-2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
       "code": "603927",
       "name": "中科软",
       "status": "pending",
       "signalDate": "2026-12-29",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
+      "createdRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
       "plannedEntryPrice": 15.05,
@@ -2647,13 +2647,13 @@
       "executionPrice": null
     },
     {
-      "id": "002142-2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
+      "id": "002142-2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
       "code": "002142",
       "name": "宁波银行",
       "status": "pending",
       "signalDate": "2026-12-29",
       "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-29T16:56:36+08:00|2026-12-29|14:30尾盘风控",
+      "createdRunKey": "2026-12-29T18:54:16+08:00|2026-12-29|14:30尾盘风控",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
       "plannedEntryPrice": 34.98,
@@ -3721,6 +3721,42 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002142-2026-12-29T18:54:16+08:00",
+      "at": "2026-12-29T18:54:16+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002142",
+      "name": "宁波银行",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 34.98,
+      "maxBuyPrice": 35.24,
+      "noChasePrice": 38.38,
+      "validUntilDate": "2026-12-30",
+      "score": 8.4
+    },
+    {
+      "id": "buy_plan_created-603927-2026-12-29T18:54:16+08:00",
+      "at": "2026-12-29T18:54:16+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603927",
+      "name": "中科软",
+      "summary": "生成可执行计划",
+      "reason": "明确可买信号：可突破试探",
+      "plannedEntryPrice": 15.05,
+      "maxBuyPrice": 15.05,
+      "noChasePrice": 15.39,
+      "validUntilDate": "2026-12-30",
+      "score": 7.7
+    },
     {
       "id": "buy_plan_created-002142-2026-12-29T16:56:36+08:00",
       "at": "2026-12-29T16:56:36+08:00",
@@ -5436,38 +5472,6 @@
       "plannedEntryPrice": 26.8,
       "maxBuyPrice": 27.4,
       "score": 7.6
-    },
-    {
-      "id": "buy_deferred-002472-2026-12-24T09:59:11+08:00",
-      "at": "2026-12-24T09:59:11+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "002472",
-      "name": "双环传动",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 42.14,
-      "maxBuyPrice": 43.89,
-      "score": 7.8
-    },
-    {
-      "id": "buy_deferred-603626-2026-12-24T09:59:11+08:00",
-      "at": "2026-12-24T09:59:11+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "10点早盘接入",
-      "phaseKey": "morning_entry",
-      "type": "buy_deferred",
-      "status": "pending",
-      "code": "603626",
-      "name": "科森科技",
-      "summary": "继续观察",
-      "reason": "观察计划尚未升级为可执行信号",
-      "plannedEntryPrice": 27.73,
-      "maxBuyPrice": 29.33,
-      "score": 8.3
     }
   ],
   "exitReviews": [
@@ -19670,8 +19674,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 921,
-    "plansCreated": 1676,
+    "snapshotsProcessed": 922,
+    "plansCreated": 1678,
     "buyChecks": 1992,
     "buysExecuted": 41,
     "sellsExecuted": 39,
@@ -19689,7 +19693,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 283
     },
-    "lastRunAt": "2026-12-29T16:56:36+08:00",
+    "lastRunAt": "2026-12-29T18:54:16+08:00",
     "lastRunSummary": "更新云端计划2只：中科软(executable)、宁波银行(watch)",
     "blockedMarks": []
   }
