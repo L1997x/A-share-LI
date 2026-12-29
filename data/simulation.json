@@ -1904,8 +1904,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+  "lastAutoRunKey": "2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
   "autoLog": [
+    {
+      "runKey": "2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
+      "at": "2026-12-29T23:15:40+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划2只：中科软(executable)、宁波银行(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
       "at": "2026-12-29T21:47:07+08:00",
@@ -2590,34 +2603,17 @@
           "summary": "本次买入复检未成交，原因已写入决策复盘"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-21T13:28:58+08:00|2026-12-21|13:30午后买入复检",
-      "at": "2026-12-21T13:28:58+08:00",
-      "tradeDate": "2026-12-21",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划4只：拓普集团(watch)、广电运通(watch)、双环传动(watch)、恒生电子(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "603927-2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+      "id": "603927-2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
       "code": "603927",
       "name": "中科软",
       "status": "pending",
       "signalDate": "2026-12-29",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+      "signalPhase": "overnight_watch",
+      "createdRunKey": "2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
       "plannedEntryPrice": 15.05,
@@ -2643,17 +2639,17 @@
       "executionPrice": null
     },
     {
-      "id": "002142-2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+      "id": "002142-2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
       "code": "002142",
       "name": "宁波银行",
       "status": "pending",
       "signalDate": "2026-12-29",
-      "signalPhase": "evening_watch",
-      "createdRunKey": "2026-12-29T21:47:07+08:00|2026-12-29|20点次日关注",
+      "signalPhase": "overnight_watch",
+      "createdRunKey": "2026-12-29T23:15:40+08:00|2026-12-29|23:10隔夜外盘复核",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-30",
-      "plannedEntryPrice": 34.98,
-      "maxBuyPrice": 35.24,
+      "plannedEntryPrice": 34.99,
+      "maxBuyPrice": 35.25,
       "noChasePrice": 38.38,
       "score": 8.4,
       "buySignalKey": "wait",
@@ -3717,6 +3713,42 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-002142-2026-12-29T23:15:40+08:00",
+      "at": "2026-12-29T23:15:40+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "002142",
+      "name": "宁波银行",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 34.99,
+      "maxBuyPrice": 35.25,
+      "noChasePrice": 38.38,
+      "validUntilDate": "2026-12-30",
+      "score": 8.4
+    },
+    {
+      "id": "buy_plan_created-603927-2026-12-29T23:15:40+08:00",
+      "at": "2026-12-29T23:15:40+08:00",
+      "tradeDate": "2026-12-29",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "603927",
+      "name": "中科软",
+      "summary": "生成可执行计划",
+      "reason": "明确可买信号：可突破试探",
+      "plannedEntryPrice": 15.05,
+      "maxBuyPrice": 15.05,
+      "noChasePrice": 15.39,
+      "validUntilDate": "2026-12-30",
+      "score": 7.7
+    },
     {
       "id": "buy_plan_created-002142-2026-12-29T21:47:07+08:00",
       "at": "2026-12-29T21:47:07+08:00",
@@ -5436,42 +5468,6 @@
       "noChasePrice": 58.44,
       "validUntilDate": "2026-12-25",
       "score": 9.0
-    },
-    {
-      "id": "buy_plan_created-002747-2026-12-24T13:29:21+08:00",
-      "at": "2026-12-24T13:29:21+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002747",
-      "name": "埃斯顿",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 28.03,
-      "maxBuyPrice": 28.23,
-      "noChasePrice": 32.75,
-      "validUntilDate": "2026-12-25",
-      "score": 9.5
-    },
-    {
-      "id": "buy_plan_created-002050-2026-12-24T13:29:21+08:00",
-      "at": "2026-12-24T13:29:21+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002050",
-      "name": "三花智控",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 34.05,
-      "maxBuyPrice": 34.17,
-      "noChasePrice": 39.11,
-      "validUntilDate": "2026-12-25",
-      "score": 10.0
     }
   ],
   "exitReviews": [
@@ -5567,10 +5563,10 @@
         },
         "2026-12-29": {
           "date": "2026-12-29",
-          "at": "2026-12-29T21:47:07+08:00",
+          "at": "2026-12-29T23:15:40+08:00",
           "price": 4.47,
           "returnPct": -6.875,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -19682,8 +19678,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 923,
-    "plansCreated": 1680,
+    "snapshotsProcessed": 924,
+    "plansCreated": 1682,
     "buyChecks": 1992,
     "buysExecuted": 41,
     "sellsExecuted": 39,
@@ -19701,7 +19697,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 283
     },
-    "lastRunAt": "2026-12-29T21:47:07+08:00",
+    "lastRunAt": "2026-12-29T23:15:40+08:00",
     "lastRunSummary": "更新云端计划2只：中科软(executable)、宁波银行(watch)",
     "blockedMarks": []
   }
