@@ -1960,8 +1960,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
+      "at": "2026-12-30T21:11:10+08:00",
+      "tradeDate": "2026-12-30",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "更新云端计划3只：国电南瑞(watch)、五粮液(watch)、伊利股份(watch)"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
       "at": "2026-12-30T18:40:57+08:00",
@@ -2646,30 +2659,17 @@
           "summary": "更新云端计划5只：埃斯顿(watch)、拓普集团(watch)、科森科技(watch)、恒生电子(watch)、双环传动(watch)"
         }
       ]
-    },
-    {
-      "runKey": "2026-12-21T18:28:30+08:00|2026-12-21|14:30尾盘风控",
-      "at": "2026-12-21T18:28:30+08:00",
-      "tradeDate": "2026-12-21",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划5只：埃斯顿(watch)、拓普集团(watch)、科森科技(watch)、恒生电子(watch)、双环传动(watch)"
-        }
-      ]
     }
   ],
   "pendingBuyOrders": [
     {
-      "id": "600406-2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "id": "600406-2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "code": "600406",
       "name": "国电南瑞",
       "status": "pending",
       "signalDate": "2026-12-30",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-31",
       "plannedEntryPrice": 24.51,
@@ -2695,17 +2695,17 @@
       "executionPrice": null
     },
     {
-      "id": "000858-2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "id": "000858-2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "code": "000858",
       "name": "五粮液",
       "status": "pending",
       "signalDate": "2026-12-30",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-31",
-      "plannedEntryPrice": 74.99,
-      "maxBuyPrice": 75.59,
+      "plannedEntryPrice": 75.01,
+      "maxBuyPrice": 75.61,
       "noChasePrice": 84.25,
       "score": 8.7,
       "buySignalKey": "wait",
@@ -2727,17 +2727,17 @@
       "executionPrice": null
     },
     {
-      "id": "600887-2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "id": "600887-2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "code": "600887",
       "name": "伊利股份",
       "status": "pending",
       "signalDate": "2026-12-30",
-      "signalPhase": "afternoon_risk",
-      "createdRunKey": "2026-12-30T18:40:57+08:00|2026-12-30|14:30尾盘风控",
+      "signalPhase": "evening_watch",
+      "createdRunKey": "2026-12-30T21:11:10+08:00|2026-12-30|20点次日关注",
       "plannedExecutionPhase": "morning_entry",
       "validUntilDate": "2026-12-31",
-      "plannedEntryPrice": 33.19,
-      "maxBuyPrice": 33.88,
+      "plannedEntryPrice": 33.2,
+      "maxBuyPrice": 33.89,
       "noChasePrice": 37.12,
       "score": 7.5,
       "buySignalKey": "wait",
@@ -3784,6 +3784,60 @@
     }
   },
   "decisionJournal": [
+    {
+      "id": "buy_plan_created-600887-2026-12-30T21:11:10+08:00",
+      "at": "2026-12-30T21:11:10+08:00",
+      "tradeDate": "2026-12-30",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600887",
+      "name": "伊利股份",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 33.2,
+      "maxBuyPrice": 33.89,
+      "noChasePrice": 37.12,
+      "validUntilDate": "2026-12-31",
+      "score": 7.5
+    },
+    {
+      "id": "buy_plan_created-000858-2026-12-30T21:11:10+08:00",
+      "at": "2026-12-30T21:11:10+08:00",
+      "tradeDate": "2026-12-30",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "000858",
+      "name": "五粮液",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 75.01,
+      "maxBuyPrice": 75.61,
+      "noChasePrice": 84.25,
+      "validUntilDate": "2026-12-31",
+      "score": 8.7
+    },
+    {
+      "id": "buy_plan_created-600406-2026-12-30T21:11:10+08:00",
+      "at": "2026-12-30T21:11:10+08:00",
+      "tradeDate": "2026-12-30",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "type": "buy_plan_created",
+      "status": "pending",
+      "code": "600406",
+      "name": "国电南瑞",
+      "summary": "生成观察计划",
+      "reason": "观察计划，尚未升级为可执行买入信号",
+      "plannedEntryPrice": 24.51,
+      "maxBuyPrice": 24.78,
+      "noChasePrice": 26.92,
+      "validUntilDate": "2026-12-31",
+      "score": 9.0
+    },
     {
       "id": "buy_plan_created-600887-2026-12-30T18:40:57+08:00",
       "at": "2026-12-30T18:40:57+08:00",
@@ -5475,60 +5529,6 @@
       "noChasePrice": 32.75,
       "validUntilDate": "2026-12-25",
       "score": 9.7
-    },
-    {
-      "id": "buy_plan_created-002050-2026-12-24T19:58:41+08:00",
-      "at": "2026-12-24T19:58:41+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "002050",
-      "name": "三花智控",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 34.12,
-      "maxBuyPrice": 34.39,
-      "noChasePrice": 39.11,
-      "validUntilDate": "2026-12-25",
-      "score": 10.3
-    },
-    {
-      "id": "buy_plan_created-603583-2026-12-24T18:14:22+08:00",
-      "at": "2026-12-24T18:14:22+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603583",
-      "name": "捷昌驱动",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 27.11,
-      "maxBuyPrice": 27.39,
-      "noChasePrice": 32.49,
-      "validUntilDate": "2026-12-25",
-      "score": 7.8
-    },
-    {
-      "id": "buy_plan_created-603667-2026-12-24T18:14:22+08:00",
-      "at": "2026-12-24T18:14:22+08:00",
-      "tradeDate": "2026-12-24",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
-      "type": "buy_plan_created",
-      "status": "pending",
-      "code": "603667",
-      "name": "五洲新春",
-      "summary": "生成观察计划",
-      "reason": "观察计划，尚未升级为可执行买入信号",
-      "plannedEntryPrice": 53.47,
-      "maxBuyPrice": 57.2,
-      "noChasePrice": 73.05,
-      "validUntilDate": "2026-12-25",
-      "score": 8.2
     }
   ],
   "exitReviews": [
@@ -5629,6 +5629,14 @@
           "returnPct": -6.875,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-30": {
+          "date": "2026-12-30",
+          "at": "2026-12-30T21:11:10+08:00",
+          "price": 4.44,
+          "returnPct": -7.5,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5649,10 +5657,10 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 10,
-      "currentDate": "2026-12-29",
-      "currentPrice": 4.47,
-      "currentReturnPct": -6.875,
+      "observedTradingDays": 11,
+      "currentDate": "2026-12-30",
+      "currentPrice": 4.44,
+      "currentReturnPct": -7.5,
       "maxPostExitReturnPct": -1.875,
       "minPostExitReturnPct": -7.708,
       "latestMatureHorizon": 5,
@@ -19739,8 +19747,8 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 927,
-    "plansCreated": 1693,
+    "snapshotsProcessed": 928,
+    "plansCreated": 1696,
     "buyChecks": 2007,
     "buysExecuted": 42,
     "sellsExecuted": 39,
@@ -19758,7 +19766,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 290
     },
-    "lastRunAt": "2026-12-30T18:40:57+08:00",
+    "lastRunAt": "2026-12-30T21:11:10+08:00",
     "lastRunSummary": "更新云端计划3只：国电南瑞(watch)、五粮液(watch)、伊利股份(watch)",
     "blockedMarks": []
   }
