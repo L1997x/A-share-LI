@@ -2071,8 +2071,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-31T13:27:56+08:00|2026-12-31|13:30午后买入复检",
+  "lastAutoRunKey": "2026-12-31T15:32:03+08:00|2026-12-31|14:30尾盘风控",
   "autoLog": [
+    {
+      "runKey": "2026-12-31T15:32:03+08:00|2026-12-31|14:30尾盘风控",
+      "at": "2026-12-31T15:32:03+08:00",
+      "tradeDate": "2026-12-31",
+      "phase": "14:30尾盘风控",
+      "phaseKey": "afternoon_risk",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "持仓数量已达上限，不生成新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-31T13:27:56+08:00|2026-12-31|13:30午后买入复检",
       "at": "2026-12-31T13:27:56+08:00",
@@ -2755,23 +2768,6 @@
         {
           "type": "buy_plan",
           "summary": "更新云端计划1只：国电南瑞(watch)"
-        },
-        {
-          "type": "buy_wait",
-          "summary": "本次买入复检未成交，原因已写入决策复盘"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-22T13:28:26+08:00|2026-12-22|13:30午后买入复检",
-      "at": "2026-12-22T13:28:26+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "13:30午后买入复检",
-      "phaseKey": "morning_entry",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：鸣志电器(watch)、好想你(watch)"
         },
         {
           "type": "buy_wait",
@@ -19949,7 +19945,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 932,
+    "snapshotsProcessed": 933,
     "plansCreated": 1709,
     "buyChecks": 2020,
     "buysExecuted": 44,
@@ -19968,8 +19964,8 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 295
     },
-    "lastRunAt": "2026-12-31T13:27:56+08:00",
-    "lastRunSummary": "更新云端计划5只：中国软件(executable)、新 大 陆(executable)、三花智控(watch)、双环传动(watch)、恒生电子(executable)；云端买入中国软件500股，成交32.88；云端买入新 大 陆800股，成交20.17",
+    "lastRunAt": "2026-12-31T15:32:03+08:00",
+    "lastRunSummary": "持仓数量已达上限，不生成新计划",
     "blockedMarks": []
   }
 }
