@@ -2071,8 +2071,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-31T22:47:49+08:00|2026-12-31|20点次日关注",
+  "lastAutoRunKey": "2026-12-31T23:14:28+08:00|2026-12-31|23:10隔夜外盘复核",
   "autoLog": [
+    {
+      "runKey": "2026-12-31T23:14:28+08:00|2026-12-31|23:10隔夜外盘复核",
+      "at": "2026-12-31T23:14:28+08:00",
+      "tradeDate": "2026-12-31",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "持仓数量已达上限，不生成新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-31T22:47:49+08:00|2026-12-31|20点次日关注",
       "at": "2026-12-31T22:47:49+08:00",
@@ -2751,19 +2764,6 @@
       "tradeDate": "2026-12-22",
       "phase": "23:10隔夜外盘复核",
       "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划1只：国电南瑞(watch)"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-22T22:28:01+08:00|2026-12-22|20点次日关注",
-      "at": "2026-12-22T22:28:01+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "20点次日关注",
-      "phaseKey": "evening_watch",
       "events": [
         {
           "type": "buy_plan",
@@ -5834,10 +5834,10 @@
         },
         "2026-12-31": {
           "date": "2026-12-31",
-          "at": "2026-12-31T22:47:49+08:00",
+          "at": "2026-12-31T23:14:28+08:00",
           "price": 4.44,
           "returnPct": -7.5,
-          "phase": "evening_watch",
+          "phase": "overnight_watch",
           "finalized": true
         }
       },
@@ -19949,7 +19949,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 938,
+    "snapshotsProcessed": 939,
     "plansCreated": 1709,
     "buyChecks": 2020,
     "buysExecuted": 44,
@@ -19968,7 +19968,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 295
     },
-    "lastRunAt": "2026-12-31T22:47:49+08:00",
+    "lastRunAt": "2026-12-31T23:14:28+08:00",
     "lastRunSummary": "持仓数量已达上限，不生成新计划",
     "blockedMarks": []
   }
