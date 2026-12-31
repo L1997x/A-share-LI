@@ -2071,8 +2071,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2026-12-31T19:27:43+08:00|2026-12-31|14:30尾盘风控",
+  "lastAutoRunKey": "2026-12-31T19:59:01+08:00|2026-12-31|20点次日关注",
   "autoLog": [
+    {
+      "runKey": "2026-12-31T19:59:01+08:00|2026-12-31|20点次日关注",
+      "at": "2026-12-31T19:59:01+08:00",
+      "tradeDate": "2026-12-31",
+      "phase": "20点次日关注",
+      "phaseKey": "evening_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "持仓数量已达上限，不生成新计划"
+        }
+      ]
+    },
     {
       "runKey": "2026-12-31T19:27:43+08:00|2026-12-31|14:30尾盘风控",
       "at": "2026-12-31T19:27:43+08:00",
@@ -2751,19 +2764,6 @@
       "tradeDate": "2026-12-22",
       "phase": "20点次日关注",
       "phaseKey": "evening_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "更新云端计划2只：国电南瑞(watch)、伊利股份(watch)"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-22T16:48:38+08:00|2026-12-22|14:30尾盘风控",
-      "at": "2026-12-22T16:48:38+08:00",
-      "tradeDate": "2026-12-22",
-      "phase": "14:30尾盘风控",
-      "phaseKey": "afternoon_risk",
       "events": [
         {
           "type": "buy_plan",
@@ -5831,6 +5831,14 @@
           "returnPct": -7.5,
           "phase": "overnight_watch",
           "finalized": true
+        },
+        "2026-12-31": {
+          "date": "2026-12-31",
+          "at": "2026-12-31T19:59:01+08:00",
+          "price": 4.44,
+          "returnPct": -7.5,
+          "phase": "evening_watch",
+          "finalized": true
         }
       },
       "milestones": {
@@ -5851,8 +5859,8 @@
         "20": null,
         "30": null
       },
-      "observedTradingDays": 11,
-      "currentDate": "2026-12-30",
+      "observedTradingDays": 12,
+      "currentDate": "2026-12-31",
       "currentPrice": 4.44,
       "currentReturnPct": -7.5,
       "maxPostExitReturnPct": -1.875,
@@ -19941,7 +19949,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 935,
+    "snapshotsProcessed": 936,
     "plansCreated": 1709,
     "buyChecks": 2020,
     "buysExecuted": 44,
@@ -19960,7 +19968,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 295
     },
-    "lastRunAt": "2026-12-31T19:27:43+08:00",
+    "lastRunAt": "2026-12-31T19:59:01+08:00",
     "lastRunSummary": "持仓数量已达上限，不生成新计划",
     "blockedMarks": []
   }
