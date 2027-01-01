@@ -2071,8 +2071,21 @@
     "stampDutyRate": 0.0005,
     "transferFeeRate": 1e-05
   },
-  "lastAutoRunKey": "2027-01-01T21:52:11+08:00|2026-12-31|20点次日关注",
+  "lastAutoRunKey": "2027-01-01T23:13:28+08:00|2026-12-31|23:10隔夜外盘复核",
   "autoLog": [
+    {
+      "runKey": "2027-01-01T23:13:28+08:00|2026-12-31|23:10隔夜外盘复核",
+      "at": "2027-01-01T23:13:28+08:00",
+      "tradeDate": "2026-12-31",
+      "phase": "23:10隔夜外盘复核",
+      "phaseKey": "overnight_watch",
+      "events": [
+        {
+          "type": "buy_plan",
+          "summary": "持仓数量已达上限，不生成新计划"
+        }
+      ]
+    },
     {
       "runKey": "2027-01-01T21:52:11+08:00|2026-12-31|20点次日关注",
       "at": "2027-01-01T21:52:11+08:00",
@@ -2751,19 +2764,6 @@
         {
           "type": "buy",
           "summary": "云端买入拓邦股份1200股，成交12.73"
-        }
-      ]
-    },
-    {
-      "runKey": "2026-12-23T23:15:41+08:00|2026-12-23|23:10隔夜外盘复核",
-      "at": "2026-12-23T23:15:41+08:00",
-      "tradeDate": "2026-12-23",
-      "phase": "23:10隔夜外盘复核",
-      "phaseKey": "overnight_watch",
-      "events": [
-        {
-          "type": "buy_plan",
-          "summary": "当前没有符合资金和风控约束的新计划"
         }
       ]
     }
@@ -19945,7 +19945,7 @@
     "maxHoldDays": 10
   },
   "diagnostics": {
-    "snapshotsProcessed": 946,
+    "snapshotsProcessed": 947,
     "plansCreated": 1709,
     "buyChecks": 2020,
     "buysExecuted": 44,
@@ -19964,7 +19964,7 @@
       "未满足上涨趋势门槛，取消旧买入计划": 7,
       "股票已调出最新池，取消旧买入计划": 295
     },
-    "lastRunAt": "2027-01-01T21:52:11+08:00",
+    "lastRunAt": "2027-01-01T23:13:28+08:00",
     "lastRunSummary": "持仓数量已达上限，不生成新计划",
     "blockedMarks": []
   }
